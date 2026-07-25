@@ -11,5 +11,6 @@ export { default as ControlChip } from './ControlChip';
 export { default as Stat, StatValue, StatDefinition } from './Stat';
 export { default as StatusText } from './StatusText';
 export { default as Reveal } from './Reveal';
+export { default as KineticText } from './KineticText';
 export { default as DetailItem, DetailList } from './DetailItem';
 export { default as SearchField } from './SearchField';

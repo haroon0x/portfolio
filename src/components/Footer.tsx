@@ -15,10 +15,10 @@ export default function Footer() {
     <footer id="contact" className="border-t border-border bg-surface">
       <div className="border-b border-border">
         <div className="h-[clamp(5rem,9vw,8rem)]">
-          <DitherField scene="bloom" palette="mono" pixelSize={3} speed={0.4} levels={4} />
+          <DitherField scene="bloom" palette="mono" pixelSize={3} speed={0.9} levels={4} />
         </div>
         <div className="h-[clamp(7rem,14vw,12rem)] bg-background">
-          <DitherField scene="stars" palette="mono" pixelSize={3} speed={0.6} levels={3} />
+          <DitherField scene="stars" palette="mono" pixelSize={3} speed={1.2} levels={3} />
         </div>
       </div>
       <Section as="div" className="py-16 sm:py-24 lg:py-28">

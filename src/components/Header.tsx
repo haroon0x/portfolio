@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { GitPullRequest, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import DitherField from './DitherField';
 import ThemeToggle from './ThemeToggle';
+import { PixelPullRequestIcon } from './icons/PixelPullRequestIcon';
 import { ControlChip, MonoLabel, Section } from '../ds';
 
 const navItems = [
@@ -137,10 +139,13 @@ export default function Header() {
           ))}
           <Link
             to="/pull-requests"
-            className="flex min-h-11 items-center gap-2 px-4 font-mono text-label-xs uppercase tracking-label-wide text-text-secondary transition-[color,transform] duration-150 hover:text-text-primary active:scale-[0.97]"
+            className="group relative ml-1 flex min-h-11 items-center gap-2.5 overflow-hidden border border-border-strong px-4 font-mono text-label-xs uppercase tracking-label-wide text-text-primary transition-[border-color,transform] duration-150 hover:border-accent active:scale-[0.97]"
           >
-            <GitPullRequest aria-hidden="true" className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
-            Pull requests
+            <span aria-hidden="true" className="pr-field pointer-events-none absolute inset-0 opacity-60 transition-opacity duration-300 group-hover:opacity-85">
+              <DitherField scene="plasma" palette="accent" pixelSize={4} levels={2} speed={1.6} scale={2.6} />
+            </span>
+            <PixelPullRequestIcon className="relative h-[18px] w-[18px] text-accent" />
+            <span className="relative">Pull requests</span>
           </Link>
           <ControlChip href="mailto:haroonbmc0@gmail.com" hover="primary" className="ml-3 px-5 text-label-xs tracking-label-wide">
             Let&apos;s talk ↗
@@ -194,7 +199,7 @@ export default function Header() {
                 className="flex min-h-14 items-center justify-between border-b border-border font-mono text-label-lg uppercase tracking-label-wide text-text-primary transition-[color,transform] duration-150 active:scale-[0.97]"
               >
                 <span className="flex items-center gap-3">
-                  <GitPullRequest aria-hidden="true" className="h-4 w-4 text-accent" strokeWidth={1.75} />
+                  <PixelPullRequestIcon className="h-4 w-4 text-accent" />
                   Pull requests
                 </span>
                 <span className="text-accent">↗</span>

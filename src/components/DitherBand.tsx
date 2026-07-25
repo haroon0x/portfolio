@@ -10,6 +10,7 @@ interface DitherBandProps {
   pixelSize?: number;
   speed?: number;
   interactive?: boolean;
+  fps?: number;
 }
 
 export default function DitherBand({
@@ -19,8 +20,9 @@ export default function DitherBand({
   caption,
   height = 'h-[clamp(11rem,26vw,22rem)]',
   pixelSize = 4,
-  speed = 0.5,
+  speed = 0.9,
   interactive = false,
+  fps = 60,
 }: DitherBandProps) {
   return (
     <Section as="div" bleed className="relative max-w-none overflow-hidden border-y border-border">
@@ -31,6 +33,7 @@ export default function DitherBand({
           pixelSize={pixelSize}
           speed={speed}
           interactive={interactive}
+          fps={fps}
           parallax={0.18}
         />
       </div>

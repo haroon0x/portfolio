@@ -161,17 +161,48 @@ The only pictures on the site are generated, never photographic: a 2-bit ordered
 
 | Prop | Choices | Note |
 |---|---|---|
-| `scene` | `plasma`, `bloom`, `stars` | the field function |
+| `scene` | `plasma`, `terrain`, `bloom`, `stars` | the field function |
 | `palette` | `accent`, `spectrum`, `mono` | levels above 0 read from the colour tokens; level 0 is transparent |
 | `levels` | 3 or 4 | how many tones the Bayer 8×8 matrix quantises to |
+| `fps` | 24–45 | frame cap; drop it for heavy scenes |
+| `scale` | 1–3 | packs more of the pattern into a small element |
 
 `accent` is the default and the only palette used on the home page. `spectrum` reaches into `status-merged`
 and is reserved for pages that carry no pull-request state. In light theme every field is scaled to 0.55 so
 paper stays the dominant tone.
 
-Each canvas draws at 30fps, stops when scrolled out of view, and falls back to a single static frame under
-`prefers-reduced-motion`. `DitherBand` is the full-bleed wrapper: hairline top and bottom, optional mono
-label and caption on an opaque chip so they stay readable over the field.
+Every field runs at 60fps in a shared web worker. The canvases hand themselves over with
+`transferControlToOffscreen`, so the pixel loops never touch the main thread and never fight scrolling —
+the whole reason the fine-grained plate can move at all. The main thread only measures: size, visibility,
+scroll offset for parallax, pointer position. The scene maths lives in `src/lib/ditherScenes.ts` so the
+worker and the fallback path share one copy; browsers without OffscreenCanvas draw on the main thread
+from the same code.
+
+`terrain` is the costly one: four ridge layers, lit faces, rock grain, and a star field above the horizon.
+Everything that varies only across a column — crest height and slope — is computed once per column and
+reused down the rows, and the nearest range that covers a pixel wins, so no pixel shades twice. Rock grain
+reads a 128×128 lattice instead of hashing per pixel. Together those took the plate from 520ms a frame to
+17ms. Any new scene that thinks in ranges or columns should do the same.
+
+Parallax reads the element's distance from the centre of the viewport, clamped to ±1. Anything unbounded
+(a raw `getBoundingClientRect().top`) pushes the field far off its own composition long before the element
+scrolls into view.
+
+Each canvas stops when scrolled out of view and falls back to a single static frame under
+`prefers-reduced-motion`. Two wrappers carry the scenes:
+
+- `DitherBand` — full bleed, hairline top and bottom, optional mono label and caption on an opaque chip
+  so they stay readable over the field.
+- `DitherPlate` — a framed still with a figure number and caption below, for scenes meant to be looked
+  at rather than passed over.
+
+Headings that carry the page open with `KineticText`, which lifts each word out of a clipped line.
+
+One control breaks the rule that navigation stays quiet: the pull-requests link. It carries a true 1-bit
+field (`levels={2}`, so every lit cell is full accent) behind a pixel-drawn icon whose arrow fills left to
+right on a loop. It is the loudest thing in the header on purpose, and it is the only one — a second would
+cost the first its pull. The field runs at 60% in dark and 30% in light (`.pr-field` in `index.css`) so the
+label keeps its contrast, and hover stops at 85% rather than full for the same reason.
 
 ---
 

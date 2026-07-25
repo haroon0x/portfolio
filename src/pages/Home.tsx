@@ -2,9 +2,11 @@ import { useEffect } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
 import DitherBand from '../components/DitherBand';
+import DitherPlate from '../components/DitherPlate';
 import Hero from '../components/Hero';
 import OpenSourceProof from '../components/OpenSourceProof';
 import Work from '../components/Work';
+import { Section } from '../ds';
 
 const sectionHashes = new Set(['#hero', '#work', '#about']);
 
@@ -27,6 +29,13 @@ export default function Home() {
   return (
     <main id="main-content">
       <Hero />
+      <DitherBand
+        scene="terrain"
+        palette="accent"
+        height="h-[clamp(9rem,19vw,16rem)]"
+        pixelSize={3}
+        speed={1.1}
+      />
       <OpenSourceProof />
       <DitherBand
         scene="plasma"
@@ -36,6 +45,16 @@ export default function Home() {
         interactive
       />
       <Work />
+      <Section as="div" className="pb-24 pt-4 sm:pb-32">
+        <DitherPlate
+          scene="terrain"
+          palette="mono"
+          index="Fig. 01"
+          caption="Terrain, drawn one pixel at a time in your browser."
+          pixelSize={2}
+          speed={0.7}
+        />
+      </Section>
     </main>
   );
 }

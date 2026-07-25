@@ -1,6 +1,6 @@
 import { useReducedMotion } from 'framer-motion';
 import AsciiHands from './AsciiHands';
-import { ActionLink, Heading, MonoLabel, Reveal, Section, Text } from '../ds';
+import { ActionLink, Heading, KineticText, MonoLabel, Reveal, Section, Text } from '../ds';
 
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
@@ -15,11 +15,11 @@ export default function Hero() {
     <Section id="hero" className="relative flex min-h-[100svh] items-center pt-28 sm:pt-32">
       <div className="w-full border-b border-border pb-14 pt-10 sm:pb-20 lg:pb-24 lg:pt-12">
         <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(30rem,1.05fr)] lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-8 xl:gap-x-12">
-          <Reveal trigger="mount" y={0} duration={0.8} delay={0.15} className="lg:col-start-1 lg:row-start-1">
+          <div className="lg:col-start-1 lg:row-start-1">
             <Heading level={1} size="hero" uppercase className="max-w-5xl">
-              Building ambitious systems, end to end.
+              <KineticText text="Building ambitious systems, end to end." delay={0.12} />
             </Heading>
-          </Reveal>
+          </div>
           <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <AsciiHands onExplore={scrollToWork} />
           </div>
