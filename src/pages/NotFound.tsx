@@ -1,34 +1,25 @@
-import { ArrowUpRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ActionLink, Heading, MonoLabel, Section, Text } from '../ds';
 
 export default function NotFound() {
   return (
-    <main id="main-content" className="safe-x mx-auto flex min-h-[100svh] max-w-[96rem] items-center pt-28 sm:px-8 sm:pt-32 lg:px-12">
+    <Section as="main" id="main-content" className="flex min-h-[100svh] items-center pt-28 sm:pt-32">
       <div className="w-full border-y border-border py-14 sm:py-20">
-        <p className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-text-muted">Error 404</p>
-        <h1 className="mt-5 max-w-4xl text-[clamp(2.6rem,6vw,6rem)] font-medium leading-none tracking-[-0.05em] text-text-primary">
+        <MonoLabel as="p" tracking="widest">
+          Error 404
+        </MonoLabel>
+        <Heading level={1} size="subtitle" className="mt-5 max-w-4xl">
           This page does not exist.
-        </h1>
-        <p className="mt-8 max-w-xl text-lg leading-8 text-text-secondary">
+        </Heading>
+        <Text size="lead" className="mt-8 max-w-xl">
           The address you followed is wrong, or the page it pointed to has moved.
-        </p>
+        </Text>
         <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4">
-          <Link
-            to="/"
-            className="group inline-flex min-h-11 items-center gap-2 border-b border-accent pb-2 font-mono text-xs uppercase tracking-[0.16em] text-accent transition-colors hover:text-text-primary"
-          >
+          <ActionLink to="/" tone="accent" underline>
             Back to the homepage
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </Link>
-          <Link
-            to="/pull-requests"
-            className="group inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-text-secondary transition-colors hover:text-text-primary"
-          >
-            Open-source contributions
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </Link>
+          </ActionLink>
+          <ActionLink to="/pull-requests">Open-source contributions</ActionLink>
         </div>
       </div>
-    </main>
+    </Section>
   );
 }

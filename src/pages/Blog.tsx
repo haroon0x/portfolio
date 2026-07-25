@@ -1,63 +1,51 @@
-import { ArrowUpRight } from 'lucide-react';
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { ActionLink, Heading, MonoLabel, Reveal, Section, Text } from '../ds';
 
 export default function Blog() {
   return (
-    <main id="main-content" className="safe-x mx-auto min-h-[100svh] max-w-[96rem] px-4 pb-24 pt-36 sm:px-8 sm:pb-32 sm:pt-44 lg:px-12 lg:pb-40">
+    <Section as="main" id="main-content" className="min-h-[100svh] px-4 pb-24 pt-36 sm:pb-32 sm:pt-44 lg:pb-40">
       <section aria-labelledby="blog-title">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, ease: EASE }}
-          className="grid gap-10 border-b border-border pb-14 sm:pb-20 lg:grid-cols-[minmax(0,1.45fr)_minmax(20rem,0.55fr)] lg:items-end lg:gap-20"
-        >
+        <Reveal trigger="mount" y={0} className="grid gap-10 border-b border-border pb-14 sm:pb-20 lg:grid-cols-[minmax(0,1.45fr)_minmax(20rem,0.55fr)] lg:items-end lg:gap-20">
           <div>
-            <p className="mb-7 font-mono text-[0.68rem] uppercase tracking-[0.22em] text-accent">Writing / 00</p>
-            <h1 id="blog-title" className="text-[clamp(4rem,10vw,10rem)] font-medium uppercase leading-[0.82] tracking-[-0.07em] [word-spacing:0.12em] text-text-primary">
+            <MonoLabel as="p" size="xs" tracking="widest" tone="accent" className="mb-7">
+              Writing / 00
+            </MonoLabel>
+            <Heading level={1} size="mega" uppercase id="blog-title" className="[word-spacing:0.12em]">
               Notes from the work.
-            </h1>
+            </Heading>
           </div>
-          <p className="max-w-lg text-lg leading-8 text-text-secondary sm:text-xl sm:leading-9">
+          <Text size="lead" className="max-w-lg">
             Technical essays, build notes, and the decisions behind systems that have to survive contact with the real world.
-          </p>
-        </motion.div>
+          </Text>
+        </Reveal>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
-          className="grid gap-10 border-b border-border py-14 sm:py-20 lg:grid-cols-[5rem_minmax(0,0.8fr)_minmax(20rem,1.2fr)] lg:gap-12"
-        >
-          <span className="font-mono text-xs tabular-nums tracking-[0.14em] text-text-muted">00</span>
+        <Reveal trigger="mount" y={0} delay={0.1} className="grid gap-10 border-b border-border py-14 sm:py-20 lg:grid-cols-[5rem_minmax(0,0.8fr)_minmax(20rem,1.2fr)] lg:gap-12">
+          <MonoLabel size="md" tracking="base" numeric>
+            00
+          </MonoLabel>
           <div>
-            <p className="font-mono text-[0.64rem] uppercase tracking-[0.17em] text-text-muted">Publication status</p>
-            <h2 className="mt-4 text-[clamp(2.2rem,4vw,4.5rem)] font-medium leading-[0.95] tracking-[-0.05em] [word-spacing:0.1em] text-text-primary">
+            <MonoLabel as="p" size="xs" tracking="wide">
+              Publication status
+            </MonoLabel>
+            <Heading level={2} size="subtitle" className="mt-4 [word-spacing:0.1em]">
               No published notes yet.
-            </h2>
+            </Heading>
           </div>
           <div className="lg:border-l lg:border-border lg:pl-10">
-            <p className="max-w-2xl text-lg leading-8 text-text-secondary">
+            <Text size="lead" className="max-w-2xl">
               This space is ready, but the writing is not being backfilled for appearances. Entries will arrive when there is something useful and complete to say.
-            </p>
-            <p className="mt-5 max-w-2xl leading-7 text-text-muted">
+            </Text>
+            <Text tone="muted" className="mt-5 max-w-2xl">
               Until then, the open-source archive is the working record: shipped code, review history, and engineering decisions in public.
-            </p>
+            </Text>
             <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4">
-              <Link to="/pull-requests" className="group inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-accent transition-colors hover:text-text-primary">
+              <ActionLink to="/pull-requests" tone="accent">
                 Browse open-source work
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </Link>
-              <Link to="/#work" className="group inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-text-secondary transition-colors hover:text-text-primary">
-                Selected projects
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </Link>
+              </ActionLink>
+              <ActionLink to="/#work">Selected projects</ActionLink>
             </div>
           </div>
-        </motion.div>
+        </Reveal>
       </section>
-    </main>
+    </Section>
   );
 }

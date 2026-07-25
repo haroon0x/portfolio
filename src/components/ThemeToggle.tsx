@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTheme } from '../contexts/ThemeContext';
+import { IconButton } from '../ds';
 
 export default function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
@@ -21,11 +22,10 @@ export default function ThemeToggle() {
   };
 
   return (
-    <button
-      type="button"
+    <IconButton
       onClick={handleToggle}
       aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-      className="flex h-11 w-11 items-center justify-center rounded-control border border-border text-text-secondary transition-colors hover:border-accent hover:text-accent"
+      className="text-text-secondary"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
@@ -38,6 +38,6 @@ export default function ThemeToggle() {
           {theme === 'dark' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
         </motion.span>
       </AnimatePresence>
-    </button>
+    </IconButton>
   );
 }

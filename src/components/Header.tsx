@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { GitPullRequest, Menu, X } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import ThemeToggle from './ThemeToggle';
+import { ControlChip, MonoLabel, Section } from '../ds';
 
 const navItems = [
   { label: 'Work', id: 'work' },
@@ -46,9 +47,9 @@ function IstClock() {
   }, []);
 
   return (
-    <time aria-label="Current time in India" className="hidden w-[7.5rem] font-mono text-[0.66rem] tabular-nums uppercase tracking-[0.12em] text-text-muted sm:block">
+    <MonoLabel as="time" size="xs" tracking="tight" numeric aria-label="Current time in India" className="hidden w-[7.5rem] sm:block">
       {time}
-    </time>
+    </MonoLabel>
   );
 }
 
@@ -108,17 +109,17 @@ export default function Header() {
 
   return (
     <header ref={headerRef} className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${isScrolled ? 'border-border bg-background/90 shadow-header backdrop-blur-xl' : 'border-transparent bg-background/0'}`}>
-      <nav aria-label="Primary navigation" className="safe-x mx-auto flex h-20 max-w-[96rem] items-center justify-between sm:px-8 lg:h-24 lg:px-12">
+      <Section as="nav" aria-label="Primary navigation" className="flex h-20 items-center justify-between lg:h-24">
         <div className="flex items-center gap-4 lg:gap-6">
           <button
             type="button"
             onClick={() => scrollToSection('hero')}
-            className="group flex min-h-11 items-center gap-3 text-left"
+            className="group flex min-h-11 items-center gap-3 text-left transition-transform duration-150 active:scale-[0.97]"
             aria-label="Go to top"
           >
-            <span className="font-mono text-[0.66rem] uppercase tracking-[0.2em] text-text-secondary transition-colors group-hover:text-text-primary">
+            <MonoLabel size="xs" tracking="widest" tone="secondary" className="transition-colors group-hover:text-text-primary">
               Muhammed Haroon
-            </span>
+            </MonoLabel>
           </button>
           <IstClock />
         </div>
@@ -129,24 +130,21 @@ export default function Header() {
               key={item.id}
               type="button"
               onClick={() => scrollToSection(item.id)}
-              className="min-h-11 px-4 font-mono text-[0.66rem] uppercase tracking-[0.17em] text-text-secondary transition-colors hover:text-text-primary"
+              className="min-h-11 px-4 font-mono text-label-xs uppercase tracking-label-wide text-text-secondary transition-[color,transform] duration-150 hover:text-text-primary active:scale-[0.97]"
             >
               {item.label}
             </button>
           ))}
           <Link
             to="/pull-requests"
-            className="flex min-h-11 items-center gap-2 px-4 font-mono text-[0.66rem] uppercase tracking-[0.17em] text-text-secondary transition-colors hover:text-text-primary"
+            className="flex min-h-11 items-center gap-2 px-4 font-mono text-label-xs uppercase tracking-label-wide text-text-secondary transition-[color,transform] duration-150 hover:text-text-primary active:scale-[0.97]"
           >
             <GitPullRequest aria-hidden="true" className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
             Pull requests
           </Link>
-          <a
-            href="mailto:haroonbmc0@gmail.com"
-            className="ml-3 inline-flex min-h-11 items-center rounded-control border border-border px-5 font-mono text-[0.66rem] uppercase tracking-[0.17em] text-text-primary transition-colors hover:border-accent hover:text-accent"
-          >
+          <ControlChip href="mailto:haroonbmc0@gmail.com" hover="primary" className="ml-3 px-5 text-label-xs tracking-label-wide">
             Let&apos;s talk ↗
-          </a>
+          </ControlChip>
           <div className="ml-2">
             <ThemeToggle />
           </div>
@@ -161,12 +159,12 @@ export default function Header() {
             aria-expanded={isMenuOpen}
             aria-controls="mobile-nav"
             aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-            className="flex h-11 w-11 items-center justify-center rounded-control border border-border text-text-primary"
+            className="flex h-11 w-11 items-center justify-center rounded-control border border-border text-text-primary transition-transform duration-150 active:scale-[0.97]"
           >
             {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
-      </nav>
+      </Section>
 
       <AnimatePresence>
         {isMenuOpen && (
@@ -184,7 +182,7 @@ export default function Header() {
                   key={item.id}
                   type="button"
                   onClick={() => scrollToSection(item.id)}
-                  className="flex min-h-14 items-center justify-between border-b border-border font-mono text-xs uppercase tracking-[0.16em] text-text-primary"
+                  className="flex min-h-14 items-center justify-between border-b border-border font-mono text-label-lg uppercase tracking-label-wide text-text-primary transition-[color,transform] duration-150 active:scale-[0.97]"
                 >
                   {item.label}
                   <span className="text-accent">↘</span>
@@ -193,7 +191,7 @@ export default function Header() {
               <Link
                 to="/pull-requests"
                 onClick={() => setIsMenuOpen(false)}
-                className="flex min-h-14 items-center justify-between border-b border-border font-mono text-xs uppercase tracking-[0.16em] text-text-primary"
+                className="flex min-h-14 items-center justify-between border-b border-border font-mono text-label-lg uppercase tracking-label-wide text-text-primary transition-[color,transform] duration-150 active:scale-[0.97]"
               >
                 <span className="flex items-center gap-3">
                   <GitPullRequest aria-hidden="true" className="h-4 w-4 text-accent" strokeWidth={1.75} />
@@ -204,7 +202,7 @@ export default function Header() {
               <a
                 href="mailto:haroonbmc0@gmail.com"
                 onClick={() => setIsMenuOpen(false)}
-                className="mt-6 flex min-h-12 items-center justify-center rounded-control bg-accent px-5 font-mono text-xs uppercase tracking-[0.16em] text-accent-foreground"
+                className="mt-6 flex min-h-12 items-center justify-center rounded-control bg-accent px-5 font-mono text-label-lg uppercase tracking-label-wide text-accent-foreground transition-transform duration-150 active:scale-[0.97]"
               >
                 Let&apos;s talk ↗
               </a>

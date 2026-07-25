@@ -214,6 +214,7 @@ html.theme-transition *::after {
   border-radius: 2px;
   outline: 2px solid rgb(var(--color-accent));
   outline-offset: 3px;
+  transition: outline-color 200ms ease, outline-offset 200ms ease;
 }
 
 ::-webkit-scrollbar {

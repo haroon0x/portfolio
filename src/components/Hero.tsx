@@ -1,8 +1,6 @@
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 import AsciiHands from './AsciiHands';
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { ActionLink, Heading, MonoLabel, Reveal, Section, Text } from '../ds';
 
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
@@ -14,50 +12,41 @@ export default function Hero() {
   };
 
   return (
-    <section id="hero" className="safe-x relative mx-auto flex min-h-[100svh] max-w-[96rem] items-center pt-28 sm:px-8 sm:pt-32 lg:px-12">
+    <Section id="hero" className="relative flex min-h-[100svh] items-center pt-28 sm:pt-32">
       <div className="w-full border-b border-border pb-14 pt-10 sm:pb-20 lg:pb-24 lg:pt-12">
         <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(30rem,1.05fr)] lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-8 xl:gap-x-12">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.15, ease: EASE }}
-            className="lg:col-start-1 lg:row-start-1"
-          >
-            <h1 className="max-w-5xl text-[clamp(3.1rem,6.4vw,7rem)] font-medium uppercase leading-[0.93] tracking-[-0.055em] text-text-primary text-balance">
+          <Reveal trigger="mount" y={0} duration={0.8} delay={0.15} className="lg:col-start-1 lg:row-start-1">
+            <Heading level={1} size="hero" uppercase className="max-w-5xl">
               Building ambitious systems, end to end.
-            </h1>
-          </motion.div>
+            </Heading>
+          </Reveal>
           <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <AsciiHands onExplore={scrollToWork} />
           </div>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.12, ease: EASE }}
-            className="lg:col-start-1 lg:row-start-2"
-          >
+          <Reveal trigger="mount" y={0} duration={0.8} delay={0.12} className="lg:col-start-1 lg:row-start-2">
             <div className="grid gap-8 border-t border-border pt-7 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end sm:gap-10">
-              <p className="max-w-xl text-lg leading-8 text-text-secondary sm:text-xl sm:leading-9">
+              <Text size="lead" className="max-w-xl">
                 I&apos;m Muhammed Haroon, an independent engineer focused on turning difficult ideas into reliable products.
-              </p>
-              <div className="flex items-center gap-3 font-mono text-[0.7rem] uppercase tracking-[0.17em] text-text-secondary sm:justify-end">
+              </Text>
+              <MonoLabel
+                size="sm"
+                tracking="wide"
+                tone="secondary"
+                className="flex items-center gap-3 sm:justify-end"
+              >
                 <span className="h-2 w-2 rounded-full bg-accent" />
                 Available for work
-              </div>
+              </MonoLabel>
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <button type="button" onClick={scrollToWork} className="group inline-flex min-h-11 items-center gap-3 border-b border-accent pb-2 font-mono text-xs uppercase tracking-[0.16em] text-accent transition-colors hover:text-text-primary">
+              <ActionLink onClick={scrollToWork} tone="accent" arrow="down" underline className="gap-3">
                 Explore selected work
-                <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-1" />
-              </button>
-              <a href="https://github.com/haroon0x" target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-text-secondary transition-colors hover:text-text-primary">
-                GitHub
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
+              </ActionLink>
+              <ActionLink href="https://github.com/haroon0x">GitHub</ActionLink>
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

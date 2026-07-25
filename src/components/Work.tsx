@@ -1,7 +1,5 @@
-import type { ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { ActionLink, DetailItem, DetailList, Heading, MonoLabel, Reveal, Section, Text } from '../ds';
 
 interface Project {
   title: string;
@@ -87,19 +85,15 @@ const archiveProjects: Project[] = [
 export default function Work() {
   return (
     <>
-      <section id="work" className="safe-x mx-auto max-w-[96rem] scroll-mt-24 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-10 sm:mb-14"
-        >
-          <p className="mb-4 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-text-muted">Selected work</p>
-          <h2 className="max-w-4xl text-[clamp(2.25rem,4vw,4.75rem)] font-medium leading-none tracking-[-0.045em] text-text-primary">
+      <Section id="work" className="scroll-mt-24 py-20 sm:py-28 lg:py-36">
+        <Reveal amount={0.35} className="mb-10 sm:mb-14">
+          <MonoLabel as="p" tracking="widest" className="mb-4">
+            Selected work
+          </MonoLabel>
+          <Heading level={2} size="subtitle" className="max-w-4xl">
             Built to work in the real world.
-          </h2>
-        </motion.div>
+          </Heading>
+        </Reveal>
 
         <div className="space-y-16 sm:space-y-24">
           {featuredProjects.map((project, index) => (
@@ -108,66 +102,57 @@ export default function Work() {
         </div>
 
         <div className="mt-24 sm:mt-32">
-          <h3 className="mb-6 text-2xl font-medium tracking-[-0.03em] text-text-primary sm:text-3xl">Everything else</h3>
+          <Heading level={3} size="section" className="mb-6">
+            Everything else
+          </Heading>
           <div className="border-t border-border">
             {archiveProjects.map((project, index) => (
               <ProjectRow key={project.title} project={project} index={index + featuredProjects.length} />
             ))}
           </div>
         </div>
-      </section>
+      </Section>
 
-      <section id="about" aria-label="About" className="safe-x mx-auto max-w-[96rem] scroll-mt-24 pb-24 sm:px-8 sm:pb-32 lg:px-12 lg:pb-40">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="border-y border-border py-14 sm:py-20"
-        >
+      <Section id="about" aria-label="About" className="scroll-mt-24 pb-24 sm:pb-32 lg:pb-40">
+        <Reveal className="border-y border-border py-14 sm:py-20">
           <div>
             <figure>
               <blockquote cite="https://www.nba.com/watch/video/2017/12/19/20171218-kobe-jersey-retirement-ceremony-kobe-bryant">
-                <p className="max-w-5xl text-[clamp(1.7rem,3.2vw,3.75rem)] font-medium leading-[1.08] tracking-[-0.04em] text-text-primary">
+                <p className="max-w-5xl text-quote font-medium text-text-primary">
                   Those times when you don’t feel like working, you’re too tired, you don’t want to push yourself, but you do it anyway.
-                  <span className="mt-5 block text-[clamp(2.35rem,5.4vw,6.5rem)] leading-[0.94] tracking-[-0.055em] text-accent">
+                  <span className="mt-5 block text-quote-lead text-accent">
                     That is actually the dream. That’s the dream.
                   </span>
                 </p>
               </blockquote>
-              <figcaption className="mt-8 flex items-center gap-4 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-text-muted">
+              <figcaption className="mt-8 flex items-center gap-4">
                 <span aria-hidden="true" className="h-px w-10 bg-border-strong" />
-                <a
+                <MonoLabel
+                  as="a"
+                  tracking="wide"
                   href="https://www.nba.com/watch/video/2017/12/19/20171218-kobe-jersey-retirement-ceremony-kobe-bryant"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="transition-colors hover:text-text-primary"
                 >
                   Kobe Bryant, 2017
-                </a>
+                </MonoLabel>
               </figcaption>
             </figure>
             <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4">
-              <a
+              <ActionLink
                 href="https://drive.google.com/file/d/1fcm8Z6ul2k97JCTBcJoufh6UHVeSKiOv/view?usp=sharing"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-text-secondary transition-colors hover:text-accent"
+                hover="accent"
               >
                 Read résumé
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
-              <Link
-                to="/pull-requests"
-                className="group inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-text-secondary transition-colors hover:text-accent"
-              >
+              </ActionLink>
+              <ActionLink to="/pull-requests" hover="accent">
                 Open-source contributions
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </Link>
+              </ActionLink>
             </div>
           </div>
-        </motion.div>
-      </section>
+        </Reveal>
+      </Section>
     </>
   );
 }
@@ -178,87 +163,74 @@ function ProjectLinks({ project }: { project: FeaturedProject }) {
   return (
     <div className="flex items-center gap-5">
       {project.link && (
-        <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-mono text-[0.7rem] uppercase tracking-[0.14em] text-text-secondary transition-colors hover:text-accent">
+        <ActionLink href={project.github} size="sm" hover="accent" arrow="none">
           View code
-        </a>
+        </ActionLink>
       )}
-      <a href={primaryUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-11 items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-text-primary transition-colors hover:text-accent">
+      <ActionLink href={primaryUrl} size="sm" tone="primary" hover="accent">
         {project.link ? 'Open project' : 'View repository'}
-        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-      </a>
+      </ActionLink>
     </div>
   );
 }
-
-function ProofList({ items }: { items: string[] }) {
-  return (
-    <ul className="mt-3 space-y-2">
-      {items.map((item) => (
-        <li key={item} className="font-mono text-[0.7rem] uppercase leading-5 tracking-[0.1em] text-text-secondary">{item}</li>
-      ))}
-    </ul>
-  );
-}
-
-const detailLabel = 'font-mono text-[0.7rem] uppercase tracking-[0.16em] text-text-muted';
 
 function FeaturedProjectCaseStudy({ project, index }: { project: FeaturedProject; index: number }) {
   const number = String(index + 1).padStart(2, '0');
   const mirrored = index === 2;
 
-  const article = (children: ReactNode) => (
-    <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-      className="border-t border-border pt-7 sm:pt-9"
-    >
-      {children}
-    </motion.article>
-  );
-
   if (index === 0) {
-    return article(
-      <>
+    return (
+      <Reveal as="article" y={24} duration={0.65} amount={0.2} className="border-t border-border pt-7 sm:pt-9">
         <div className="flex items-baseline gap-5 sm:gap-8">
-          <span className="font-mono text-xs tabular-nums tracking-[0.12em] text-text-muted">{number}</span>
-          <h3 className="text-[clamp(2.6rem,6vw,6rem)] font-medium leading-none tracking-[-0.05em] text-text-primary">{project.title}</h3>
+          <MonoLabel size="md" tracking="tight" numeric>
+            {number}
+          </MonoLabel>
+          <Heading level={3} size="display">
+            {project.title}
+          </Heading>
         </div>
         <div className="mt-7 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
           <div>
-            <p className="max-w-lg text-xl leading-9 text-text-secondary sm:text-2xl sm:leading-10">{project.description}</p>
-            <p className="mt-6 font-mono text-[0.7rem] uppercase leading-5 tracking-[0.16em] text-text-muted">{project.tags.join(', ')}</p>
+            <Text size="lead" className="max-w-lg sm:text-2xl sm:leading-10">
+              {project.description}
+            </Text>
+            <MonoLabel as="p" tracking="wide" className="mt-6 leading-5">
+              {project.tags.join(', ')}
+            </MonoLabel>
             <div className="mt-8">
               <ProjectLinks project={project} />
             </div>
           </div>
           <dl className="grid gap-8 sm:grid-cols-2 lg:gap-10">
-            <div className="sm:col-span-2">
-              <dt className={detailLabel}>Problem</dt>
-              <dd className="mt-3 leading-7 text-text-secondary">{project.problem}</dd>
-            </div>
+            <DetailItem term="Problem" className="sm:col-span-2">
+              {project.problem}
+            </DetailItem>
+            <DetailItem term="System">{project.system}</DetailItem>
             <div>
-              <dt className={detailLabel}>System</dt>
-              <dd className="mt-3 leading-7 text-text-secondary">{project.system}</dd>
-            </div>
-            <div>
-              <dt className={detailLabel}>Engineering proof</dt>
+              <MonoLabel as="dt" tracking="wide">
+                Engineering proof
+              </MonoLabel>
               <dd>
-                <ProofList items={project.proof} />
+                <DetailList items={project.proof} />
               </dd>
             </div>
           </dl>
         </div>
-      </>,
+      </Reveal>
     );
   }
 
   const summary = (
     <div className={mirrored ? 'lg:col-start-3' : ''}>
-      <h3 className="text-[clamp(2rem,3.4vw,4rem)] font-medium leading-none tracking-[-0.045em] text-text-primary">{project.title}</h3>
-      <p className="mt-5 max-w-md text-lg leading-8 text-text-secondary">{project.description}</p>
-      <p className="mt-5 font-mono text-[0.7rem] uppercase leading-5 tracking-[0.16em] text-text-muted">{project.tags.join(', ')}</p>
+      <Heading level={3} size="heading">
+        {project.title}
+      </Heading>
+      <Text size="lead" className="mt-5 max-w-md">
+        {project.description}
+      </Text>
+      <MonoLabel as="p" tracking="wide" className="mt-5 leading-5">
+        {project.tags.join(', ')}
+      </MonoLabel>
       <div className="mt-8">
         <ProjectLinks project={project} />
       </div>
@@ -268,30 +240,34 @@ function FeaturedProjectCaseStudy({ project, index }: { project: FeaturedProject
   const detail = (
     <div className={mirrored ? 'lg:col-start-2 lg:row-start-1 lg:border-r lg:border-border lg:pr-8' : 'lg:border-l lg:border-border lg:pl-8'}>
       <dl className="space-y-8">
+        <DetailItem term="Problem" bodyClassName="max-w-2xl">
+          {project.problem}
+        </DetailItem>
+        <DetailItem term="System" bodyClassName="max-w-2xl">
+          {project.system}
+        </DetailItem>
         <div>
-          <dt className={detailLabel}>Problem</dt>
-          <dd className="mt-3 max-w-2xl leading-7 text-text-secondary">{project.problem}</dd>
-        </div>
-        <div>
-          <dt className={detailLabel}>System</dt>
-          <dd className="mt-3 max-w-2xl leading-7 text-text-secondary">{project.system}</dd>
-        </div>
-        <div>
-          <dt className={detailLabel}>Engineering proof</dt>
+          <MonoLabel as="dt" tracking="wide">
+            Engineering proof
+          </MonoLabel>
           <dd>
-            <ProofList items={project.proof} />
+            <DetailList items={project.proof} />
           </dd>
         </div>
       </dl>
     </div>
   );
 
-  return article(
-    <div className={`grid gap-8 lg:gap-10 ${mirrored ? 'lg:grid-cols-[4rem_minmax(0,1.2fr)_minmax(16rem,0.8fr)]' : 'lg:grid-cols-[4rem_minmax(16rem,0.8fr)_minmax(0,1.2fr)]'}`}>
-      <span className="font-mono text-xs tabular-nums tracking-[0.12em] text-text-muted lg:col-start-1 lg:row-start-1">{number}</span>
-      {mirrored ? detail : summary}
-      {mirrored ? summary : detail}
-    </div>,
+  return (
+    <Reveal as="article" y={24} duration={0.65} amount={0.2} className="border-t border-border pt-7 sm:pt-9">
+      <div className={`grid gap-8 lg:gap-10 ${mirrored ? 'lg:grid-cols-[4rem_minmax(0,1.2fr)_minmax(16rem,0.8fr)]' : 'lg:grid-cols-[4rem_minmax(16rem,0.8fr)_minmax(0,1.2fr)]'}`}>
+        <MonoLabel size="md" tracking="tight" numeric className="lg:col-start-1 lg:row-start-1">
+          {number}
+        </MonoLabel>
+        {mirrored ? detail : summary}
+        {mirrored ? summary : detail}
+      </div>
+    </Reveal>
   );
 }
 
@@ -299,38 +275,45 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
   const primaryUrl = project.link ?? project.github;
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.35 }}
-      transition={{ duration: 0.55, delay: Math.min((index - featuredProjects.length) * 0.04, 0.2), ease: [0.16, 1, 0.3, 1] }}
+    <Reveal
+      as="article"
+      y={18}
+      duration={0.55}
+      delay={Math.min((index - featuredProjects.length) * 0.04, 0.2)}
+      amount={0.35}
       className="group relative border-b border-border py-8 transition-colors sm:py-10"
     >
       <div className="absolute inset-0 -z-10 origin-left scale-x-0 bg-surface transition-transform duration-500 ease-out group-hover:scale-x-100" />
       <div className="grid items-start gap-5 sm:grid-cols-[3rem_minmax(12rem,1fr)_minmax(16rem,1.15fr)_auto] sm:gap-8">
-        <span className="font-mono text-xs tabular-nums tracking-[0.12em] text-text-muted">{String(index + 1).padStart(2, '0')}</span>
-        <h4 className="text-2xl font-medium tracking-[-0.035em] text-text-primary sm:text-3xl">{project.title}</h4>
+        <MonoLabel size="md" tracking="tight" numeric>
+          {String(index + 1).padStart(2, '0')}
+        </MonoLabel>
+        <Heading level={4} size="section">
+          {project.title}
+        </Heading>
         <div>
-          <p className="max-w-lg leading-7 text-text-secondary">{project.description}</p>
-          <p className="mt-4 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-text-muted">{project.tags.join(', ')}</p>
+          <Text className="max-w-lg">{project.description}</Text>
+          <MonoLabel as="p" tracking="wide" className="mt-4">
+            {project.tags.join(', ')}
+          </MonoLabel>
         </div>
         <div className="flex items-center gap-4 sm:justify-end">
           {project.link && (
-            <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center font-mono text-[0.7rem] uppercase tracking-[0.14em] text-text-muted transition-colors hover:text-text-primary">
+            <ActionLink href={project.github} size="sm" tone="muted" arrow="none" className="flex">
               Code
-            </a>
+            </ActionLink>
           )}
           <a
             href={primaryUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Open ${project.title}`}
-            className="flex h-11 w-11 items-center justify-center rounded-control border border-border text-text-primary transition-[border-color,color,transform] duration-300 hover:border-accent hover:text-accent group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            className="flex h-11 w-11 items-center justify-center rounded-control border border-border text-text-primary transition-[border-color,color,transform] duration-150 hover:border-accent hover:text-accent group-hover:-translate-y-0.5 group-hover:translate-x-0.5 active:scale-[0.97]"
           >
             <ArrowUpRight className="h-5 w-5" />
           </a>
         </div>
       </div>
-    </motion.article>
+    </Reveal>
   );
 }
