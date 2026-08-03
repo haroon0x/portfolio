@@ -12,49 +12,6 @@ const navItems = [
   { label: 'About', id: 'about' },
 ];
 
-const istTimeFormatter = new Intl.DateTimeFormat('en-GB', {
-  hour: '2-digit',
-  minute: '2-digit',
-  second: '2-digit',
-  hour12: true,
-  timeZone: 'Asia/Kolkata',
-});
-
-function IstClock() {
-  const [time, setTime] = useState('--:--:-- IST');
-
-  useEffect(() => {
-    let intervalId: number | undefined;
-
-    const updateTime = () => setTime(`${istTimeFormatter.format(new Date())} IST`);
-    const startClock = () => {
-      updateTime();
-      window.clearInterval(intervalId);
-      intervalId = window.setInterval(updateTime, 1000);
-    };
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        window.clearInterval(intervalId);
-      } else {
-        startClock();
-      }
-    };
-
-    startClock();
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-    return () => {
-      window.clearInterval(intervalId);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-    };
-  }, []);
-
-  return (
-    <MonoLabel as="time" size="xs" tracking="tight" numeric aria-label="Current time in India" className="hidden w-[7.5rem] sm:block">
-      {time}
-    </MonoLabel>
-  );
-}
-
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -123,7 +80,6 @@ export default function Header() {
               Muhammed Haroon
             </MonoLabel>
           </button>
-          <IstClock />
         </div>
 
         <div className="hidden items-center gap-1 md:flex">

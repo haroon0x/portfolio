@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 test.describe('core routes', () => {
   test('home renders and has no critical accessibility violations', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1, name: /building ambitious systems, end to end/i })).toBeVisible();
+    await expect(page.getByText(/i'm haroon, an engineer focused on/i)).toBeVisible();
     await page.waitForTimeout(1400);
     await page.addStyleTag({
       content: `
