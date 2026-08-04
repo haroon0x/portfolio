@@ -1,6 +1,21 @@
 {
   "prs": [
     {
+      "title": "feat(ai-sdk): re-export @supermemory/tools/ai-sdk",
+      "repo": "supermemoryai/supermemory",
+      "url": "https://github.com/supermemoryai/supermemory/pull/1402",
+      "description": "Deprecate the duplicated implementation in @supermemory/ai-sdk (2.0.0). The package now re-exports @supermemory/tools/ai-sdk and inherits its container-scoping and coercion sema...",
+      "status": "Open",
+      "date": "Aug 3, 2026",
+      "additions": 79,
+      "deletions": 705,
+      "languages": [
+        "TypeScript",
+        "MDX",
+        "Python"
+      ]
+    },
+    {
       "title": "fix(tools): coerce limit/offset in ai-sdk schemas",
       "repo": "supermemoryai/supermemory",
       "url": "https://github.com/supermemoryai/supermemory/pull/1202",
@@ -777,8 +792,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-07-30T08:32:16.223Z",
-  "total": 52,
-  "open": 19,
+  "lastUpdated": "2026-08-04T08:42:59.842Z",
+  "total": 53,
+  "open": 20,
   "merged": 9
 }
