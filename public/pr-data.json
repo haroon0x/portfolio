@@ -80,8 +80,8 @@
       "description": "First thing: this is not a vibe coded AI slop PR. I have added the initial benchmark suite for trainer MCP tools as mentioned in #10 . This PR focuses only on latency benchmarks...",
       "status": "Open",
       "date": "May 18, 2026",
-      "additions": 861,
-      "deletions": 2,
+      "additions": 860,
+      "deletions": 3,
       "languages": [
         "Python",
         "Makefile",
@@ -792,7 +792,7 @@
       ]
     }
   ],
-  "lastUpdated": "2026-08-04T08:42:59.842Z",
+  "lastUpdated": "2026-08-06T08:42:22.836Z",
   "total": 53,
   "open": 20,
   "merged": 9
