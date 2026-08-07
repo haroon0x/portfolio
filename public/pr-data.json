@@ -1,6 +1,21 @@
 {
   "prs": [
     {
+      "title": "feat: add command code agent support",
+      "repo": "herdrdev/herdr",
+      "url": "https://github.com/herdrdev/herdr/pull/2431",
+      "description": "Adds support for the [Command Code](https://commandcode.ai/) Detection: - screen manifest for idle, working, and blocked states (trust prompt, question selectors, status row, in...",
+      "status": "Closed",
+      "date": "Aug 6, 2026",
+      "additions": 360,
+      "deletions": 4,
+      "languages": [
+        "Rust",
+        "Python",
+        "TypeScript"
+      ]
+    },
+    {
       "title": "feat(ai-sdk): re-export @supermemory/tools/ai-sdk",
       "repo": "supermemoryai/supermemory",
       "url": "https://github.com/supermemoryai/supermemory/pull/1402",
@@ -792,8 +807,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-08-06T08:42:22.836Z",
-  "total": 53,
+  "lastUpdated": "2026-08-07T07:21:03.178Z",
+  "total": 54,
   "open": 20,
   "merged": 9
 }
