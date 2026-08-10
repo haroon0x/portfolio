@@ -93,7 +93,7 @@
       "repo": "kubeflow/mcp-server",
       "url": "https://github.com/kubeflow/mcp-server/pull/26",
       "description": "First thing: this is not a vibe coded AI slop PR. I have added the initial benchmark suite for trainer MCP tools as mentioned in #10 . This PR focuses only on latency benchmarks...",
-      "status": "Open",
+      "status": "Merged",
       "date": "May 18, 2026",
       "additions": 860,
       "deletions": 3,
@@ -280,7 +280,7 @@
       "languages": [
         "TypeScript",
         "Swift",
-        "JavaScript"
+        "Kotlin"
       ]
     },
     {
@@ -295,7 +295,7 @@
       "languages": [
         "TypeScript",
         "Swift",
-        "JavaScript"
+        "Kotlin"
       ]
     },
     {
@@ -807,8 +807,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-08-07T07:21:03.178Z",
+  "lastUpdated": "2026-08-10T07:47:41.747Z",
   "total": 54,
-  "open": 20,
-  "merged": 9
+  "open": 19,
+  "merged": 10
 }
