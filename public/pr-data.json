@@ -1,11 +1,41 @@
 {
   "prs": [
     {
+      "title": "fix: Handle clipboard write rejections in public site copy buttons",
+      "repo": "quran/quran-mcp",
+      "url": "https://github.com/quran/quran-mcp/pull/7",
+      "description": "Fixes #6 ## What Guards all six `navigator.clipboard.writeText` call sites across the public site against a missing clipboard API (`!navigator.clipboard?.writeText` → return ear...",
+      "status": "Open",
+      "date": "Oct 11, 2026",
+      "additions": 27,
+      "deletions": 7,
+      "languages": [
+        "Python",
+        "HTML",
+        "Svelte"
+      ]
+    },
+    {
+      "title": "Report truncation with limit and hasMore instead of refusing",
+      "repo": "kubeflow/semantic-operator",
+      "url": "https://github.com/kubeflow/semantic-operator/pull/33",
+      "description": "Fixes #12. ## Behavior Every query now probes one row past its effective limit (default 1000, or the explicit limit up to max 10000). Query strips the probe row and returns `lim...",
+      "status": "Open",
+      "date": "Oct 11, 2026",
+      "additions": 174,
+      "deletions": 67,
+      "languages": [
+        "Go",
+        "MDX",
+        "Shell"
+      ]
+    },
+    {
       "title": "chore(core): add policy category allow/deny filter tests",
       "repo": "kubeflow/mcp-server",
       "url": "https://github.com/kubeflow/mcp-server/pull/355",
       "description": "Adds the three missing apply_policy_filters cases in policy_test.py: - allow with category:planning - combined allow + deny - deny with category:training Clears the leftover TOD...",
-      "status": "Open",
+      "status": "Merged",
       "date": "Oct 11, 2026",
       "additions": 48,
       "deletions": 5,
@@ -882,8 +912,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-10-11T12:23:09.441Z",
-  "total": 59,
-  "open": 18,
-  "merged": 10
+  "lastUpdated": "2026-10-12T14:51:42.093Z",
+  "total": 61,
+  "open": 19,
+  "merged": 11
 }
