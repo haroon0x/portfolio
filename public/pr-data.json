@@ -1,11 +1,26 @@
 {
   "prs": [
     {
+      "title": "chore(docs): add review-pr skill for AI agent PR review",
+      "repo": "kubeflow/mcp-server",
+      "url": "https://github.com/kubeflow/mcp-server/pull/413",
+      "description": "Fixes #354 Ports the comprehensive PR review skill from https://github.com/kubeflow/trainer/pull/4201 to this repository, same tree as there: ``` .agents/ ├── README.md # usage ...",
+      "status": "Open",
+      "date": "Oct 18, 2026",
+      "additions": 926,
+      "deletions": 0,
+      "languages": [
+        "Python",
+        "Makefile",
+        "Dockerfile"
+      ]
+    },
+    {
       "title": "fix(trainer): match real TrainJob pod labels in the previous-log fallback",
       "repo": "kubeflow/mcp-server",
       "url": "https://github.com/kubeflow/mcp-server/pull/408",
       "description": "## Description The previous-container fallback in get_training_logs can never match a real Trainer v2 pod. It lists pods under training.kubeflow.org/trainjob-name, a label that ...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Oct 17, 2026",
       "additions": 214,
       "deletions": 28,
@@ -20,7 +35,7 @@
       "repo": "kubeflow/mcp-server",
       "url": "https://github.com/kubeflow/mcp-server/pull/407",
       "description": "## Description load_config() raises ValueError when clients from KUBEFLOW_MCP_CLIENTS or the config file contain no non-empty entries. serve() let that exception escape, so both...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Oct 17, 2026",
       "additions": 42,
       "deletions": 1,
@@ -560,8 +575,8 @@
       "description": "<!-- Thanks for sending a pull request! Here are some tips for you: 1. If this is your first time, check our contributor guidelines: https://www.kubeflow.org/docs/about/contribu...",
       "status": "Open",
       "date": "Jan 30, 2026",
-      "additions": 112,
-      "deletions": 4,
+      "additions": 390,
+      "deletions": 1,
       "languages": [
         "Python",
         "Shell",
@@ -942,8 +957,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-10-17T10:22:09.373Z",
-  "total": 63,
-  "open": 20,
+  "lastUpdated": "2026-10-18T10:38:46.442Z",
+  "total": 64,
+  "open": 19,
   "merged": 11
 }
