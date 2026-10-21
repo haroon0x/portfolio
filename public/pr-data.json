@@ -7,7 +7,7 @@
       "description": "Fixes #354 Ports the comprehensive PR review skill from https://github.com/kubeflow/trainer/pull/4201 to this repository, same tree as there: ``` .agents/ ├── README.md # usage ...",
       "status": "Open",
       "date": "Oct 18, 2026",
-      "additions": 926,
+      "additions": 1078,
       "deletions": 0,
       "languages": [
         "Python",
@@ -957,7 +957,7 @@
       ]
     }
   ],
-  "lastUpdated": "2026-10-18T10:38:46.442Z",
+  "lastUpdated": "2026-10-21T11:25:43.347Z",
   "total": 64,
   "open": 19,
   "merged": 11
