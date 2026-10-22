@@ -110,10 +110,10 @@
       "repo": "kestra-io/kestra",
       "url": "https://github.com/kestra-io/kestra/pull/20648",
       "description": "Closes https://github.com/kestra-io/kestra/issues/20577. ### Description Replaces the Bootstrap `ms-1` utility class on the next-execution `KsIcon` in `PrevNext.vue` with a scop...",
-      "status": "Open",
+      "status": "Merged",
       "date": "Oct 10, 2026",
       "additions": 5,
-      "deletions": 1,
+      "deletions": 5,
       "languages": [
         "Java",
         "TypeScript",
@@ -957,8 +957,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-10-21T11:25:43.347Z",
+  "lastUpdated": "2026-10-22T11:25:43.826Z",
   "total": 64,
-  "open": 19,
-  "merged": 11
+  "open": 18,
+  "merged": 12
 }
