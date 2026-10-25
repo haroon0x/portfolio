@@ -430,7 +430,7 @@
       "languages": [
         "TypeScript",
         "Swift",
-        "Kotlin"
+        "JavaScript"
       ]
     },
     {
@@ -445,7 +445,7 @@
       "languages": [
         "TypeScript",
         "Swift",
-        "Kotlin"
+        "JavaScript"
       ]
     },
     {
@@ -563,8 +563,8 @@
       "additions": 140,
       "deletions": 3,
       "languages": [
-        "Go",
         "Python",
+        "Go",
         "TypeScript"
       ]
     },
@@ -638,8 +638,8 @@
       "additions": 0,
       "deletions": 8,
       "languages": [
-        "Go",
         "Python",
+        "Go",
         "TypeScript"
       ]
     },
@@ -957,7 +957,7 @@
       ]
     }
   ],
-  "lastUpdated": "2026-10-22T11:25:43.826Z",
+  "lastUpdated": "2026-10-25T10:59:26.102Z",
   "total": 64,
   "open": 18,
   "merged": 12
