@@ -67,8 +67,8 @@
       "description": "Fixes #12. ## Behavior Every query now probes one row past its effective limit (default 1000, or the explicit limit up to max 10000). Query strips the probe row and returns `lim...",
       "status": "Open",
       "date": "Oct 11, 2026",
-      "additions": 174,
-      "deletions": 67,
+      "additions": 248,
+      "deletions": 83,
       "languages": [
         "Go",
         "MDX",
@@ -957,7 +957,7 @@
       ]
     }
   ],
-  "lastUpdated": "2026-10-25T10:59:26.102Z",
+  "lastUpdated": "2026-10-26T12:32:02.810Z",
   "total": 64,
   "open": 18,
   "merged": 12
