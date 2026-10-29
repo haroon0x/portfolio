@@ -1,6 +1,80 @@
 {
   "prs": [
     {
+      "title": "docs: document stale user manager trap for input-group permission fixes",
+      "repo": "cjpais/Handy",
+      "url": "https://github.com/cjpais/Handy/pull/2348",
+      "description": "I hit `permission denied opening 19 device node(s) under /dev/input` and the doc's fix (`sudo usermod -aG input`, log out, back in) didn't take. Turns out with autologin, `user@...",
+      "status": "Open",
+      "date": "Oct 29, 2026",
+      "additions": 11,
+      "deletions": 1,
+      "languages": [
+        "Rust",
+        "TypeScript",
+        "Nix"
+      ]
+    },
+    {
+      "title": "fix(secret-references): resolve nested relative references in the referenced environment",
+      "repo": "Infisical/infisical",
+      "url": "https://github.com/Infisical/infisical/pull/9011",
+      "description": "## Context Reading a secret in the Go sidecar that pulls in an absolute reference — `${prod.URL}`, where prod's `URL` is `https://${HOST}/api` — resolved `${HOST}` from the requ...",
+      "status": "Open",
+      "date": "Oct 29, 2026",
+      "additions": 119,
+      "deletions": 21,
+      "languages": [
+        "TypeScript",
+        "Go",
+        "Gherkin"
+      ]
+    },
+    {
+      "title": "Use the caller's context for MCP cache-sync waits",
+      "repo": "skyhook-io/radar",
+      "url": "https://github.com/skyhook-io/radar/pull/2434",
+      "description": "I picked up #2297, whose other items the shared read planner already covers: MCP custom-resource reads report unanswered namespaces as `kind_sync_pending` while the probe retrie...",
+      "status": "Open",
+      "date": "Oct 29, 2026",
+      "additions": 84,
+      "deletions": 2,
+      "languages": [
+        "Go",
+        "TypeScript",
+        "Shell"
+      ]
+    },
+    {
+      "title": "fix(server): apply router prefix to resource names",
+      "repo": "mcp-use/mcp-use",
+      "url": "https://github.com/mcp-use/mcp-use/pull/2972",
+      "description": "While reading through how routers apply their prefix I noticed resources were the odd one out: `include_router(router, prefix=\"math\")` registered `math_add` and `math_greeting`,...",
+      "status": "Closed",
+      "date": "Oct 29, 2026",
+      "additions": 89,
+      "deletions": 2,
+      "languages": [
+        "TypeScript",
+        "Python",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "fix(bedrock): keep dotted model names in geo-prefixed profile ids",
+      "repo": "traceloop/openllmetry",
+      "url": "https://github.com/traceloop/openllmetry/pull/4666",
+      "description": "- [x] I have added tests that cover my changes. - [ ] If adding a new instrumentation or changing an existing one, I've added screenshots from some observability platform showin...",
+      "status": "Open",
+      "date": "Oct 29, 2026",
+      "additions": 46,
+      "deletions": 1,
+      "languages": [
+        "Python",
+        "Shell"
+      ]
+    },
+    {
       "title": "chore(docs): add review-pr skill for AI agent PR review",
       "repo": "kubeflow/mcp-server",
       "url": "https://github.com/kubeflow/mcp-server/pull/413",
@@ -378,7 +452,7 @@
       "repo": "kubeflow/docs-agent",
       "url": "https://github.com/kubeflow/docs-agent/pull/188",
       "description": "Removed this \"*KFP Ingestion:* Create robust Kubeflow Pipelines to crawl, heavily chunk, and embed the official Kubeflow documentation directly from [kubeflow.org](https://www.k...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Mar 30, 2026",
       "additions": 0,
       "deletions": 1,
@@ -498,7 +572,7 @@
       "repo": "kubeflow/docs-agent",
       "url": "https://github.com/kubeflow/docs-agent/pull/33",
       "description": "## Replace MinIO with SeaweedFS as Milvus object storage backend Fixes #34 ### What This PR swaps out the MinIO sidecar container in the Milvus deployment with SeaweedFS. Both p...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Feb 14, 2026",
       "additions": 126,
       "deletions": 0,
@@ -766,7 +840,7 @@
       "repo": "meta-llama/synthetic-data-kit",
       "url": "https://github.com/meta-llama/synthetic-data-kit/pull/78",
       "description": "## Description Add Gemini support and python-dotenv Fixes #44 ## Type of change Please non-releavant options - [x] New feature (non-breaking change which adds functionality)",
-      "status": "Open",
+      "status": "Closed",
       "date": "Oct 23, 2025",
       "additions": 56,
       "deletions": 4,
@@ -957,8 +1031,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-10-27T11:49:36.343Z",
-  "total": 64,
-  "open": 11,
+  "lastUpdated": "2026-10-29T12:33:23.408Z",
+  "total": 69,
+  "open": 12,
   "merged": 12
 }
