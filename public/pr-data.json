@@ -78,10 +78,10 @@
       "title": "chore(docs): add review-pr skill for AI agent PR review",
       "repo": "kubeflow/mcp-server",
       "url": "https://github.com/kubeflow/mcp-server/pull/413",
-      "description": "Fixes #354 Ports the comprehensive PR review skill from https://github.com/kubeflow/trainer/pull/4201 to this repository, same tree as there: ``` .agents/ ├── README.md # usage ...",
+      "description": "Fixes #354 Ports the `review-pr` skill from kubeflow/trainer#4201 and adapts it to this repository. ``` .agents/ ├── README.md └── skills/review-pr/ ├── SKILL.md └── agents/ # 7...",
       "status": "Open",
       "date": "Oct 18, 2026",
-      "additions": 1078,
+      "additions": 1017,
       "deletions": 0,
       "languages": [
         "Python",
@@ -1031,7 +1031,7 @@
       ]
     }
   ],
-  "lastUpdated": "2026-10-29T12:33:23.408Z",
+  "lastUpdated": "2026-10-31T11:55:34.372Z",
   "total": 69,
   "open": 12,
   "merged": 12
