@@ -141,7 +141,7 @@ export default function Work() {
             </figure>
             <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4">
               <ActionLink
-                href="https://drive.google.com/file/d/1fcm8Z6ul2k97JCTBcJoufh6UHVeSKiOv/view?usp=sharing"
+                href="https://drive.google.com/file/d/149ruPOd_Mi8v53TbwwFXum6EfYQrNk4h/view"
                 hover="accent"
               >
                 Read résumé
