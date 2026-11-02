@@ -5,7 +5,7 @@
       "repo": "cjpais/Handy",
       "url": "https://github.com/cjpais/Handy/pull/2348",
       "description": "I hit `permission denied opening 19 device node(s) under /dev/input` and the doc's fix (`sudo usermod -aG input`, log out, back in) didn't take. Turns out with autologin, `user@...",
-      "status": "Open",
+      "status": "Merged",
       "date": "Oct 29, 2026",
       "additions": 11,
       "deletions": 1,
@@ -1031,8 +1031,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-10-31T11:55:34.372Z",
+  "lastUpdated": "2026-11-02T15:09:25.373Z",
   "total": 69,
-  "open": 12,
-  "merged": 12
+  "open": 11,
+  "merged": 13
 }
