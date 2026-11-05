@@ -1,6 +1,140 @@
 {
   "prs": [
     {
+      "title": "docs(oauth): restore the client-credentials anchor the API specs link to",
+      "repo": "quran/qf-api-docs",
+      "url": "https://github.com/quran/qf-api-docs/pull/251",
+      "description": "## Summary Every generated API reference page tells new integrators to *\"get an access token\"* and links to: ``` /docs/tutorials/oidc/getting-started-with-oauth2#obtaining-oauth...",
+      "status": "Merged",
+      "date": "Nov 4, 2026",
+      "additions": 5,
+      "deletions": 2,
+      "languages": [
+        "JavaScript",
+        "TypeScript",
+        "CSS"
+      ]
+    },
+    {
+      "title": "test: make the suite runnable on a fresh clone (and add PR CI)",
+      "repo": "quran/quran-mcp",
+      "url": "https://github.com/quran/quran-mcp/pull/11",
+      "description": "Fixes #12 ## Summary `pytest` does not run on a clean checkout. Two independent causes, plus a build-gated test file, and no CI to notice any of it. ### 1. Collection crash on a...",
+      "status": "Open",
+      "date": "Nov 4, 2026",
+      "additions": 61,
+      "deletions": 1,
+      "languages": [
+        "Python",
+        "HTML",
+        "Svelte"
+      ]
+    },
+    {
+      "title": "docs: capitalise the credits section of the README",
+      "repo": "quran/quran_android",
+      "url": "https://github.com/quran/quran_android/pull/4004",
+      "description": "## Summary The Credits bullets in `README.md` started lowercase, and the sentence inside the last bullet started lowercase too. This capitalises the proper nouns (Madani, Qaloon...",
+      "status": "Open",
+      "date": "Nov 4, 2026",
+      "additions": 4,
+      "deletions": 4,
+      "languages": [
+        "Kotlin",
+        "Java"
+      ]
+    },
+    {
+      "title": "docs(python-sdk): page bookmarks with first, not page",
+      "repo": "quran/qf-api-docs",
+      "url": "https://github.com/quran/qf-api-docs/pull/250",
+      "description": "## Summary Both Python SDK examples for raw User endpoints call: ```python client.user_request(\"/bookmarks\", params={\"page\": 1}) ``` `GET /v1/bookmarks` does not accept `page`. ...",
+      "status": "Merged",
+      "date": "Nov 4, 2026",
+      "additions": 63,
+      "deletions": 2,
+      "languages": [
+        "JavaScript",
+        "TypeScript",
+        "CSS"
+      ]
+    },
+    {
+      "title": "docs(sync): require the positive sync head on the first push",
+      "repo": "quran/qf-api-docs",
+      "url": "https://github.com/quran/qf-api-docs/pull/249",
+      "description": "## Summary The Sync tutorials told clients to push their first mutation with `lastMutationAt=-1` and to read `-1` back from `GET /v1/sync` as a \"first-sync state\". Both bundled ...",
+      "status": "Merged",
+      "date": "Nov 4, 2026",
+      "additions": 100,
+      "deletions": 9,
+      "languages": [
+        "JavaScript",
+        "TypeScript",
+        "CSS"
+      ]
+    },
+    {
+      "title": "feat(dbclient): accept private CA and client certificates for engine TLS",
+      "repo": "kubeflow/semantic-operator",
+      "url": "https://github.com/kubeflow/semantic-operator/pull/44",
+      "description": "Closes #3. The engine connection could turn TLS on and skip verification, and nothing else. A cluster with an internal PKI had no way in except by disabling the check it needed....",
+      "status": "Open",
+      "date": "Nov 4, 2026",
+      "additions": 559,
+      "deletions": 22,
+      "languages": [
+        "Go",
+        "MDX",
+        "Shell"
+      ]
+    },
+    {
+      "title": "chore(security): stop tracking playwright auth state",
+      "repo": "quran/quran.com-frontend-next",
+      "url": "https://github.com/quran/quran.com-frontend-next/pull/3365",
+      "description": "## Summary `playwright/.auth/user.json` is tracked by git (7.5 KB) even though `.gitignore` already lists it at line 69. It contains a saved browser session: 5 cookies (`at_deve...",
+      "status": "Open",
+      "date": "Nov 4, 2026",
+      "additions": 0,
+      "deletions": 73,
+      "languages": [
+        "TypeScript",
+        "SCSS",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "ci(codeql): scan production with supported action versions",
+      "repo": "quran/quran.com-frontend-next",
+      "url": "https://github.com/quran/quran.com-frontend-next/pull/3364",
+      "description": "## Summary The CodeQL workflow cannot run successfully as written: 1. `github/codeql-action/init|autobuild|analyze@v1` are retired. v1 was shut down, so the job fails during set...",
+      "status": "Open",
+      "date": "Nov 4, 2026",
+      "additions": 7,
+      "deletions": 24,
+      "languages": [
+        "TypeScript",
+        "SCSS",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "fix(env): stop shipping NODE_TLS_REJECT_UNAUTHORIZED=0 by default",
+      "repo": "quran/quran.com-frontend-next",
+      "url": "https://github.com/quran/quran.com-frontend-next/pull/3363",
+      "description": "## Summary `.env.example` shipped `NODE_TLS_REJECT_UNAUTHORIZED=0` uncommented, so anyone who follows the README (\"copy `.env.example` to `.env.local`\") runs the dev server with...",
+      "status": "Closed",
+      "date": "Nov 4, 2026",
+      "additions": 5,
+      "deletions": 1,
+      "languages": [
+        "TypeScript",
+        "SCSS",
+        "JavaScript"
+      ]
+    },
+    {
       "title": "docs: document stale user manager trap for input-group permission fixes",
       "repo": "cjpais/Handy",
       "url": "https://github.com/cjpais/Handy/pull/2348",
@@ -1031,8 +1165,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-11-02T15:09:25.373Z",
-  "total": 69,
-  "open": 11,
-  "merged": 13
+  "lastUpdated": "2026-11-05T14:21:40.619Z",
+  "total": 78,
+  "open": 16,
+  "merged": 16
 }
