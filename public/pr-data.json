@@ -1100,8 +1100,8 @@
       "deletions": 0,
       "languages": [
         "Python",
-        "Go",
-        "TypeScript"
+        "TypeScript",
+        "Go"
       ]
     },
     {
@@ -1165,7 +1165,7 @@
       ]
     }
   ],
-  "lastUpdated": "2026-11-05T14:21:40.619Z",
+  "lastUpdated": "2026-11-06T13:57:50.603Z",
   "total": 78,
   "open": 16,
   "merged": 16
