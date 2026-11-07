@@ -2,7 +2,7 @@ import { Github, Linkedin } from 'lucide-react';
 import { XIcon } from './icons/XIcon';
 import DitherField from './DitherField';
 import VisitorCounter from './VisitorCounter';
-import { ActionLink, Heading, IconButton, Section } from '../ds';
+import { ActionLink, Heading, IconButton, Section, Text } from '../ds';
 
 const socialLinks = [
   { name: 'GitHub', icon: Github, url: 'https://github.com/haroon0x' },
@@ -14,11 +14,8 @@ export default function Footer() {
   return (
     <footer id="contact" className="border-t border-border bg-surface">
       <div className="border-b border-border">
-        <div className="h-[clamp(5rem,9vw,8rem)]">
-          <DitherField scene="bloom" palette="mono" pixelSize={3} speed={0.9} levels={4} />
-        </div>
         <div className="h-[clamp(7rem,14vw,12rem)] bg-background">
-          <DitherField scene="stars" palette="mono" pixelSize={3} speed={1.2} levels={3} />
+          <DitherField scene="stars" palette="mono" pixelSize={3} speed={1.2} levels={3} fps={30} />
         </div>
       </div>
       <Section as="div" className="py-16 sm:py-24 lg:py-28">
@@ -26,6 +23,10 @@ export default function Footer() {
           <Heading level={2} size="display" className="max-w-5xl">
             Have something ambitious in mind?
           </Heading>
+          <Text size="lead" tone="secondary" className="mt-6 max-w-2xl">
+            Product engineering, AI systems, and open-source collaboration —
+            tell me what you&apos;re building and I&apos;ll reply.
+          </Text>
           <div className="mt-10 flex flex-wrap items-center justify-between gap-x-12 gap-y-8">
             <ActionLink
               href="mailto:haroonbmc0@gmail.com"

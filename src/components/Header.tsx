@@ -15,6 +15,7 @@ const navItems = [
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
   const shouldReduceMotion = useReducedMotion();
@@ -26,6 +27,26 @@ export default function Header() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (location.pathname !== '/') {
+      setActiveSection(null);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        }
+      },
+      { rootMargin: '-45% 0px -50% 0px', threshold: 0 },
+    );
+    for (const item of navItems) {
+      const el = document.getElementById(item.id);
+      if (el) observer.observe(el);
+    }
+    return () => observer.disconnect();
+  }, [location.pathname]);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -83,22 +104,31 @@ export default function Header() {
         </div>
 
         <div className="hidden items-center gap-1 md:flex">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => scrollToSection(item.id)}
-              className="min-h-11 px-4 font-mono text-label-xs uppercase tracking-label-wide text-text-secondary transition-[color,transform] duration-150 hover:text-text-primary active:scale-[0.97]"
-            >
-              {item.label}
-            </button>
-          ))}
+          {navItems.map((item) => {
+            const isActive = location.pathname === '/' && activeSection === item.id;
+            const hashActive = location.pathname === '/' && location.hash === `#${item.id}`;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollToSection(item.id)}
+                aria-current={isActive || hashActive ? 'true' : undefined}
+                className={`relative min-h-11 px-4 font-mono text-label-xs uppercase tracking-label-wide transition-[color,transform] duration-150 hover:text-text-primary active:scale-[0.97] ${isActive || hashActive ? 'text-text-primary' : 'text-text-secondary'}`}
+              >
+                {item.label}
+                {(isActive || hashActive) && (
+                  <span aria-hidden="true" className="absolute inset-x-4 bottom-1 h-px bg-accent" />
+                )}
+              </button>
+            );
+          })}
           <Link
             to="/pull-requests"
+            aria-current={location.pathname === '/pull-requests' ? 'page' : undefined}
             className="group relative ml-1 flex min-h-11 items-center gap-2.5 overflow-hidden border border-border-strong px-4 font-mono text-label-xs uppercase tracking-label-wide text-text-primary transition-[border-color,transform] duration-150 hover:border-accent active:scale-[0.97]"
           >
             <span aria-hidden="true" className="pr-field pointer-events-none absolute inset-0 opacity-60 transition-opacity duration-300 group-hover:opacity-85">
-              <DitherField scene="plasma" palette="accent" pixelSize={4} levels={2} speed={1.6} scale={2.6} />
+              <DitherField scene="plasma" palette="accent" pixelSize={4} levels={2} speed={1.6} scale={2.6} fps={30} />
             </span>
             <PixelPullRequestIcon className="relative h-[18px] w-[18px] text-accent" />
             <span className="relative">Pull requests</span>
@@ -138,19 +168,24 @@ export default function Header() {
             className="border-t border-border bg-surface-strong/95 px-4 py-6 shadow-header backdrop-blur-xl md:hidden"
           >
             <nav aria-label="Mobile navigation" className="mx-auto flex max-w-[96rem] flex-col">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => scrollToSection(item.id)}
-                  className="flex min-h-14 items-center justify-between border-b border-border font-mono text-label-lg uppercase tracking-label-wide text-text-primary transition-[color,transform] duration-150 active:scale-[0.97]"
-                >
-                  {item.label}
-                  <span className="text-accent">↘</span>
-                </button>
-              ))}
+              {navItems.map((item) => {
+                const isActive = location.pathname === '/' && activeSection === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => scrollToSection(item.id)}
+                    aria-current={isActive ? 'true' : undefined}
+                    className="flex min-h-14 items-center justify-between border-b border-border font-mono text-label-lg uppercase tracking-label-wide text-text-primary transition-[color,transform] duration-150 active:scale-[0.97]"
+                  >
+                    {item.label}
+                    <span className="text-accent">{isActive ? '•' : '↘'}</span>
+                  </button>
+                );
+              })}
               <Link
                 to="/pull-requests"
+                aria-current={location.pathname === '/pull-requests' ? 'page' : undefined}
                 onClick={() => setIsMenuOpen(false)}
                 className="flex min-h-14 items-center justify-between border-b border-border font-mono text-label-lg uppercase tracking-label-wide text-text-primary transition-[color,transform] duration-150 active:scale-[0.97]"
               >

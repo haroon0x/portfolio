@@ -13,6 +13,7 @@ interface FeaturedProject extends Project {
   problem: string;
   system: string;
   proof: string[];
+  flow: string[];
 }
 
 const featuredProjects: FeaturedProject[] = [
@@ -22,6 +23,7 @@ const featuredProjects: FeaturedProject[] = [
     problem: 'Useful information is scattered across notifications, screens, apps, and conversations, then becomes difficult to retrieve when only its meaning is remembered.',
     system: 'Wake captures text on device, stores it in Room, combines FTS keyword retrieval with local embeddings, and grounds answers in cited memories using an on-device or user-selected cloud model.',
     proof: ['On-device text and embeddings', 'Hybrid semantic and keyword retrieval', 'Cited answers with approval-gated actions'],
+    flow: ['Capture on device', 'Room · FTS · embeddings', 'Hybrid retrieval', 'Cited answers'],
     tags: ['Kotlin', 'Jetpack Compose', 'Gemma'],
     github: 'https://github.com/haroon0x/Wake-ai',
   },
@@ -31,6 +33,7 @@ const featuredProjects: FeaturedProject[] = [
     problem: 'Remote task handoff should not require exposing a developer machine, local repositories, or credentials to a hosted service.',
     system: 'A hosted FastAPI inbox queues work while an authenticated Go worker polls outbound, runs the configured local agent, and returns logs, status, summary, and git diff.',
     proof: ['Outbound-only local worker', 'Token-separated owner and worker access', 'Human-reviewed diff receipts'],
+    flow: ['Browser inbox', 'FastAPI queue', 'Go worker (outbound)', 'Local agent → diff'],
     tags: ['Go', 'FastAPI', 'PostgreSQL'],
     github: 'https://github.com/haroon0x/DeadDrop',
     link: 'https://deaddrop-dpk8.onrender.com/',
@@ -41,6 +44,7 @@ const featuredProjects: FeaturedProject[] = [
     problem: 'Writing business data and publishing its event separately creates a failure window where state changes can reach the database but never reach the queue.',
     system: 'The application writes business data and an outbox record in one transaction; an asynchronous worker then publishes pending events to Kafka and marks them processed.',
     proof: ['Transactional outbox', 'Asynchronous polling worker', 'Containerized Kafka and PostgreSQL stack'],
+    flow: ['App transaction', 'Outbox record', 'Polling worker', 'Kafka → processed'],
     tags: ['FastAPI', 'Kafka', 'PostgreSQL'],
     github: 'https://github.com/haroon0x/OutSync',
   },
@@ -115,41 +119,62 @@ export default function Work() {
 
       <Section id="about" aria-label="About" className="scroll-mt-24 pb-24 sm:pb-32 lg:pb-40">
         <Reveal className="border-y border-border py-14 sm:py-20">
-          <div>
-            <figure>
-              <blockquote cite="https://www.nba.com/watch/video/2017/12/19/20171218-kobe-jersey-retirement-ceremony-kobe-bryant">
-                <p className="max-w-5xl text-quote font-medium text-text-primary">
-                  Those times when you don’t feel like working, you’re too tired, you don’t want to push yourself, but you do it anyway.
-                  <span className="mt-5 block text-quote-lead text-accent">
-                    That is actually the dream. That’s the dream.
-                  </span>
-                </p>
-              </blockquote>
-              <figcaption className="mt-8 flex items-center gap-4">
-                <span aria-hidden="true" className="h-px w-10 bg-border-strong" />
-                <MonoLabel
-                  as="a"
-                  tracking="wide"
-                  href="https://www.nba.com/watch/video/2017/12/19/20171218-kobe-jersey-retirement-ceremony-kobe-bryant"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-colors hover:text-text-primary"
-                >
-                  Kobe Bryant, 2017
-                </MonoLabel>
-              </figcaption>
-            </figure>
-            <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4">
-              <ActionLink
-                href="https://drive.google.com/file/d/149ruPOd_Mi8v53TbwwFXum6EfYQrNk4h/view"
-                hover="accent"
+          <MonoLabel as="p" tracking="widest" className="mb-4">
+            About
+          </MonoLabel>
+          <Heading level={2} size="subtitle" className="max-w-4xl">
+            An engineer who builds systems that keep working.
+          </Heading>
+          <div className="mt-8 grid max-w-5xl gap-8 lg:grid-cols-2">
+            <Text size="lead" className="max-w-xl">
+              I&apos;m Muhammed Haroon, an independent engineer focusing on private AI,
+              local-first tools, and backend infrastructure. Right now that means on-device
+              memory on Android (Wake AI), a local-first task inbox (DeadDrop), and
+              reliable event delivery (OutSync) — plus open-source contributions across
+              Kubeflow, mem0, and other developer-tooling projects.
+            </Text>
+            <dl className="grid content-start gap-6">
+              <DetailItem term="Local first">
+                Data stays on device where it can; remote access is outbound-only.
+              </DetailItem>
+              <DetailItem term="Evidence over claims">
+                Proof lives in repositories, pull requests, and diff receipts — not slides.
+              </DetailItem>
+              <DetailItem term="Reliable by default">
+                Transactions, outbox patterns, and queues over fire-and-forget.
+              </DetailItem>
+            </dl>
+          </div>
+          <figure className="mt-14 border-t border-border pt-10">
+            <blockquote cite="https://www.nba.com/watch/video/2017/12/19/20171218-kobe-jersey-retirement-ceremony-kobe-bryant">
+              <p className="max-w-5xl text-quote font-medium text-text-primary">
+                Those times when you don’t feel like working, you’re too tired, you don’t want to push yourself, but you do it anyway.
+                <span className="mt-5 block text-quote-lead text-accent">
+                  That is actually the dream. That’s the dream.
+                </span>
+              </p>
+            </blockquote>
+            <figcaption className="mt-8 flex items-center gap-4">
+              <span aria-hidden="true" className="h-px w-10 bg-border-strong" />
+              <MonoLabel
+                as="a"
+                tracking="wide"
+                href="https://www.nba.com/watch/video/2017/12/19/20171218-kobe-jersey-retirement-ceremony-kobe-bryant"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-text-primary"
               >
-                Read résumé
-              </ActionLink>
-              <ActionLink to="/pull-requests" hover="accent">
-                Open-source contributions
-              </ActionLink>
-            </div>
+                Kobe Bryant, 2017
+              </MonoLabel>
+            </figcaption>
+          </figure>
+          <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4">
+            <ActionLink href="/resume.pdf" external={false} hover="accent">
+              Read résumé
+            </ActionLink>
+            <ActionLink to="/pull-requests" hover="accent">
+              Open-source contributions
+            </ActionLink>
           </div>
         </Reveal>
       </Section>
@@ -158,115 +183,87 @@ export default function Work() {
 }
 
 function ProjectLinks({ project }: { project: FeaturedProject }) {
-  const primaryUrl = project.link ?? project.github;
-
   return (
-    <div className="flex items-center gap-5">
+    <div className="flex flex-wrap items-center gap-5">
       {project.link && (
-        <ActionLink href={project.github} size="sm" hover="accent" arrow="none">
-          View code
+        <ActionLink href={project.link} size="sm" hover="accent">
+          Live demo
         </ActionLink>
       )}
-      <ActionLink href={primaryUrl} size="sm" tone="primary" hover="accent">
-        {project.link ? 'Open project' : 'View repository'}
+      <ActionLink href={project.github} size="sm" tone="muted" hover="accent" arrow="none">
+        View code
       </ActionLink>
+    </div>
+  );
+}
+
+function ArchitectureFlow({ steps }: { steps: string[] }) {
+  return (
+    <div className="mt-8 border border-border bg-surface px-4 py-4 sm:px-5">
+      <MonoLabel tracking="widest" className="mb-3 block">
+        How it works
+      </MonoLabel>
+      <ol className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        {steps.map((step, index) => (
+          <li key={step} className="inline-flex items-center gap-3">
+            {index > 0 && (
+              <span aria-hidden="true" className="font-mono text-label text-accent">
+                →
+              </span>
+            )}
+            <span className="border border-border-strong bg-background px-3 py-2 font-mono text-label uppercase tracking-label-tight text-text-primary">
+              {step}
+            </span>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
 
 function FeaturedProjectCaseStudy({ project, index }: { project: FeaturedProject; index: number }) {
   const number = String(index + 1).padStart(2, '0');
-  const mirrored = index === 2;
-
-  if (index === 0) {
-    return (
-      <Reveal as="article" y={24} duration={0.65} amount={0.2} className="border-t border-border pt-7 sm:pt-9">
-        <div className="flex items-baseline gap-5 sm:gap-8">
-          <MonoLabel size="md" tracking="tight" numeric>
-            {number}
-          </MonoLabel>
-          <Heading level={3} size="display">
-            {project.title}
-          </Heading>
-        </div>
-        <div className="mt-7 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
-          <div>
-            <Text size="lead" className="max-w-lg sm:text-2xl sm:leading-10">
-              {project.description}
-            </Text>
-            <MonoLabel as="p" tracking="wide" className="mt-6 leading-5">
-              {project.tags.join(', ')}
-            </MonoLabel>
-            <div className="mt-8">
-              <ProjectLinks project={project} />
-            </div>
-          </div>
-          <dl className="grid gap-8 sm:grid-cols-2 lg:gap-10">
-            <DetailItem term="Problem" className="sm:col-span-2">
-              {project.problem}
-            </DetailItem>
-            <DetailItem term="System">{project.system}</DetailItem>
-            <div>
-              <MonoLabel as="dt" tracking="wide">
-                Engineering proof
-              </MonoLabel>
-              <dd>
-                <DetailList items={project.proof} />
-              </dd>
-            </div>
-          </dl>
-        </div>
-      </Reveal>
-    );
-  }
-
-  const summary = (
-    <div className={mirrored ? 'lg:col-start-3' : ''}>
-      <Heading level={3} size="heading">
-        {project.title}
-      </Heading>
-      <Text size="lead" className="mt-5 max-w-md">
-        {project.description}
-      </Text>
-      <MonoLabel as="p" tracking="wide" className="mt-5 leading-5">
-        {project.tags.join(', ')}
-      </MonoLabel>
-      <div className="mt-8">
-        <ProjectLinks project={project} />
-      </div>
-    </div>
-  );
-
-  const detail = (
-    <div className={mirrored ? 'lg:col-start-2 lg:row-start-1 lg:border-r lg:border-border lg:pr-8' : 'lg:border-l lg:border-border lg:pl-8'}>
-      <dl className="space-y-8">
-        <DetailItem term="Problem" bodyClassName="max-w-2xl">
-          {project.problem}
-        </DetailItem>
-        <DetailItem term="System" bodyClassName="max-w-2xl">
-          {project.system}
-        </DetailItem>
-        <div>
-          <MonoLabel as="dt" tracking="wide">
-            Engineering proof
-          </MonoLabel>
-          <dd>
-            <DetailList items={project.proof} />
-          </dd>
-        </div>
-      </dl>
-    </div>
-  );
 
   return (
     <Reveal as="article" y={24} duration={0.65} amount={0.2} className="border-t border-border pt-7 sm:pt-9">
-      <div className={`grid gap-8 lg:gap-10 ${mirrored ? 'lg:grid-cols-[4rem_minmax(0,1.2fr)_minmax(16rem,0.8fr)]' : 'lg:grid-cols-[4rem_minmax(16rem,0.8fr)_minmax(0,1.2fr)]'}`}>
-        <MonoLabel size="md" tracking="tight" numeric className="lg:col-start-1 lg:row-start-1">
+      <div className="flex items-baseline gap-5 sm:gap-8">
+        <MonoLabel size="md" tracking="tight" numeric>
           {number}
         </MonoLabel>
-        {mirrored ? detail : summary}
-        {mirrored ? summary : detail}
+        <Heading level={3} size="heading">
+          {project.title}
+        </Heading>
       </div>
+      <div className="mt-7 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+        <div>
+          <Text size="lead" className="max-w-lg sm:text-2xl sm:leading-10">
+            {project.description}
+          </Text>
+          <MonoLabel as="p" tracking="wide" className="mt-6 leading-5">
+            {project.tags.join(', ')}
+          </MonoLabel>
+          <div className="mt-8">
+            <ProjectLinks project={project} />
+          </div>
+        </div>
+        <dl className="grid content-start gap-8 sm:grid-cols-2 lg:gap-10">
+          <DetailItem term="Problem" className="sm:col-span-2">
+            {project.problem}
+          </DetailItem>
+          <DetailItem term="System" className="sm:col-span-2">
+            {project.system}
+          </DetailItem>
+          <div className="sm:col-span-2">
+            <MonoLabel as="dt" tracking="wide">
+              Engineering proof
+            </MonoLabel>
+            <dd>
+              <DetailList items={project.proof} />
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <ArchitectureFlow steps={project.flow} />
     </Reveal>
   );
 }

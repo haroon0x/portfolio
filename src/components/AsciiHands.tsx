@@ -642,6 +642,36 @@ export default function AsciiHands({ onExplore }: AsciiHandsProps) {
     resetField();
   };
 
+  const pressStartRef = useRef<{ x: number; y: number } | null>(null);
+  const draggedRef = useRef(false);
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLButtonElement>) => {
+    pressStartRef.current = { x: event.clientX, y: event.clientY };
+    draggedRef.current = false;
+    updatePointer(event);
+  };
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLButtonElement>) => {
+    if (pressStartRef.current) {
+      const dx = event.clientX - pressStartRef.current.x;
+      const dy = event.clientY - pressStartRef.current.y;
+      if (Math.hypot(dx, dy) > 8) draggedRef.current = true;
+    }
+    updatePointer(event);
+  };
+
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    // A pointer drag explores the field; it must not also trigger
+    // the "explore" navigation on release.
+    if (draggedRef.current) {
+      event.preventDefault();
+      draggedRef.current = false;
+      pressStartRef.current = null;
+      return;
+    }
+    onExplore();
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.97 }}
@@ -653,20 +683,19 @@ export default function AsciiHands({ onExplore }: AsciiHandsProps) {
         ref={stageRef}
         type="button"
         data-field-phase={phase}
-        aria-label="Explore selected work"
-        onClick={onExplore}
+        aria-label="Explore selected work. Interactive artwork: move the pointer to explore."
+        onClick={handleClick}
         onFocus={activateFromKeyboard}
         onBlur={deactivateField}
-        onPointerDown={updatePointer}
-        onPointerMove={(event) => event.pointerType !== 'touch' && updatePointer(event)}
-        onPointerEnter={(event) => event.pointerType !== 'touch' && updatePointer(event)}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerEnter={handlePointerMove}
         onPointerLeave={deactivateField}
         onPointerCancel={deactivateField}
-        onPointerUp={(event) => {
-          if (event.pointerType !== 'touch') return;
-          deactivateField();
+        onPointerUp={() => {
+          pressStartRef.current = null;
         }}
-        className="ascii-hand-stage relative flex h-[34rem] w-full cursor-pointer items-center justify-center focus-visible:outline-offset-8 sm:h-[40rem] lg:h-[min(72svh,48rem)] lg:min-h-[42rem]"
+        className="ascii-hand-stage relative flex h-[22rem] w-full cursor-pointer items-center justify-center overflow-hidden focus-visible:outline-offset-8 sm:h-[28rem] lg:h-[min(72svh,48rem)] lg:min-h-[42rem]"
       >
         <pre
           aria-hidden="true"
@@ -696,6 +725,12 @@ export default function AsciiHands({ onExplore }: AsciiHandsProps) {
             </Fragment>
           ))}
         </pre>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-3 text-center font-mono text-label-xs uppercase tracking-label-wide text-text-muted"
+        >
+          Move the pointer · Click to explore
+        </span>
       </button>
     </motion.div>
   );
