@@ -48,6 +48,26 @@ const featuredProjects: FeaturedProject[] = [
     tags: ['FastAPI', 'Kafka', 'PostgreSQL'],
     github: 'https://github.com/haroon0x/OutSync',
   },
+  {
+    title: 'Herald',
+    description: 'A local-first communication agent that sends only after explicit approval.',
+    problem: 'A communication agent with your account is a program that can speak as you. If the model can touch the provider directly, every send is a trust violation.',
+    system: 'Herald keeps authority in Rust: the model emits a typed ActionPlan and never touches a provider, a rules router and small local classifier do the planning, and every send becomes a pending approval with body and SHA-256 that only `herald approve` can send.',
+    proof: ['Approval with body + SHA-256 before every send', 'Idempotent writes with audit log', 'Local model planning, no cloud inference'],
+    flow: ['Read providers locally', 'Draft with local model', 'Pending approval (hash)', 'Approve → send'],
+    tags: ['Rust', 'SQLite', 'SMTP / IMAP'],
+    github: 'https://github.com/haroon0x/herald',
+  },
+  {
+    title: 'Zyquor',
+    description: 'A local-first X posting assistant with grounded drafts and a review queue.',
+    problem: 'Posting well is the hard part. Most AI social tools write generic filler, decide what to post for you, and automate engagement.',
+    system: 'Zyquor reverses that: the LLM writes candidate text only, deterministic quality rules reject slop, every draft lands in a review queue, and a worker posts approved jobs through a dedicated Chrome profile.',
+    proof: ['LLM writes candidates only, never browses or schedules', 'Deterministic quality rules over LLM opinion', 'Review queue gates every publish'],
+    flow: ['Idea / source item', 'Grounded candidates', 'Review queue → approve', 'Worker → Chrome profile → post'],
+    tags: ['Rust', 'TypeScript', 'SQLite'],
+    github: 'https://github.com/haroon0x/zyquor',
+  },
 ];
 
 const archiveProjects: Project[] = [
@@ -83,6 +103,24 @@ const archiveProjects: Project[] = [
     description: 'Deep learning fundamentals implemented from first principles.',
     tags: ['Python', 'ML Fundamentals'],
     github: 'https://github.com/haroon0x/NNFromScratch',
+  },
+  {
+    title: 'neighbourd',
+    description: 'LAN discovery and pairing for local AI agents. No broker, no cloud.',
+    tags: ['Go', 'mDNS', 'MCP'],
+    github: 'https://github.com/haroon0x/neighbourd',
+  },
+  {
+    title: 'Meeting Scheduling Agent',
+    description: 'Local scheduling agent with LLM intent extraction and deterministic policy, booking real Google Calendar events.',
+    tags: ['Python', 'Google Calendar', 'OpenRouter'],
+    github: 'https://github.com/haroon0x/brace-scheduling-agent',
+  },
+  {
+    title: 'Notion Agent Bridge',
+    description: 'Chrome sidepanel to localhost bridge to agent-CLI edits applied to the Notion page DOM.',
+    tags: ['Python', 'Chrome Extension', 'opencode'],
+    github: 'https://github.com/haroon0x/notion-agent-bridge',
   },
 ];
 
