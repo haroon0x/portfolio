@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { ActionLink, DetailItem, DetailList, Heading, MonoLabel, Reveal, Section, Text } from '../ds';
+import { SquiggleDoodle, ArcArrowDoodle, DotDoodle } from './Doodles';
 
 interface Project {
   title: string;
@@ -135,6 +136,7 @@ export default function Work() {
           <Heading level={2} size="subtitle" className="max-w-4xl">
             Built to work in the real world.
           </Heading>
+          <SquiggleDoodle className="mt-4 h-3 w-44 text-accent" />
         </Reveal>
 
         <div className="space-y-16 sm:space-y-24">
@@ -144,6 +146,10 @@ export default function Work() {
         </div>
 
         <div className="mt-24 sm:mt-32">
+          <div className="mb-6 flex items-center gap-4">
+            <ArcArrowDoodle className="h-10 w-12 text-accent" />
+            <DotDoodle className="h-7 w-8 text-accent" />
+          </div>
           <Heading level={3} size="section" className="mb-6">
             Everything else
           </Heading>
