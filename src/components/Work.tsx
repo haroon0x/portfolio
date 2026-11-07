@@ -119,33 +119,7 @@ export default function Work() {
 
       <Section id="about" aria-label="About" className="scroll-mt-24 pb-24 sm:pb-32 lg:pb-40">
         <Reveal className="border-y border-border py-14 sm:py-20">
-          <MonoLabel as="p" tracking="widest" className="mb-4">
-            About
-          </MonoLabel>
-          <Heading level={2} size="subtitle" className="max-w-4xl">
-            An engineer who builds systems that keep working.
-          </Heading>
-          <div className="mt-8 grid max-w-5xl gap-8 lg:grid-cols-2">
-            <Text size="lead" className="max-w-xl">
-              I&apos;m Muhammed Haroon, an independent engineer focusing on private AI,
-              local-first tools, and backend infrastructure. Right now that means on-device
-              memory on Android (Wake AI), a local-first task inbox (DeadDrop), and
-              reliable event delivery (OutSync) — plus open-source contributions across
-              Kubeflow, mem0, and other developer-tooling projects.
-            </Text>
-            <dl className="grid content-start gap-6">
-              <DetailItem term="Local first">
-                Data stays on device where it can; remote access is outbound-only.
-              </DetailItem>
-              <DetailItem term="Evidence over claims">
-                Proof lives in repositories, pull requests, and diff receipts — not slides.
-              </DetailItem>
-              <DetailItem term="Reliable by default">
-                Transactions, outbox patterns, and queues over fire-and-forget.
-              </DetailItem>
-            </dl>
-          </div>
-          <figure className="mt-14 border-t border-border pt-10">
+          <figure>
             <blockquote cite="https://www.nba.com/watch/video/2017/12/19/20171218-kobe-jersey-retirement-ceremony-kobe-bryant">
               <p className="max-w-5xl text-quote font-medium text-text-primary">
                 Those times when you don’t feel like working, you’re too tired, you don’t want to push yourself, but you do it anyway.
