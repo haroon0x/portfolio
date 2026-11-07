@@ -1,6 +1,6 @@
 import { useReducedMotion } from 'framer-motion';
 import AsciiHands from './AsciiHands';
-import { StarDoodle, SquiggleDoodle } from './Doodles';
+import { SquiggleDoodle } from './Doodles';
 import { ActionLink, MonoLabel, Reveal, Section, Text } from '../ds';
 
 export default function Hero() {
@@ -24,12 +24,9 @@ export default function Hero() {
             className="order-1 lg:order-none lg:col-start-1 lg:row-span-2 lg:row-start-1"
           >
             <div className="grid gap-8 border-t border-border pt-7 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end sm:gap-10">
-              <div className="relative">
-                <Text as="h1" size="lead" className="max-w-xl pr-10">
-                  I&apos;m Haroon, an engineer focused on turning difficult ideas into reliable products.
-                </Text>
-                <StarDoodle className="absolute -top-3 right-0 h-6 w-6 sm:right-6 sm:h-7 sm:w-7" />
-              </div>
+              <Text as="h1" size="lead" className="max-w-xl">
+                I&apos;m Haroon, an engineer focused on turning difficult ideas into reliable products.
+              </Text>
               <MonoLabel
                 size="sm"
                 tracking="wide"
