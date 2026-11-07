@@ -59,8 +59,8 @@
   const RED = "#F24822";
   const RULER = 20;
   const MIN_AGENTS = 8;
-  const MAX_AGENTS = 48;
-  const FLOCK_AGENTS = 36;
+  const MAX_AGENTS = 60;
+  const FLOCK_AGENTS = 48;
   const INTRO_AGENTS = 18;
   const MAX_ITEMS = 4000;
   const MAX_WORLD_H = 40000;
@@ -68,8 +68,8 @@
 
   const rand = (a, b) => a + Math.random() * (b - a);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+  const easeInOut = (t) => (t < 0.5 ? 16 * t ** 5 : 1 - Math.pow(-2 * t + 2, 5) / 2);
+  const easeOut = (t) => 1 - Math.pow(1 - t, 5);
   const bump = (it) => {
     it.v++;
   };
@@ -103,7 +103,7 @@
   // ----------------------------------------------------------- cursor shapes
 
   const ARROW_D =
-    "M4.6 3.9 C4.2 3.1 4.9 2.4 5.7 2.8 L20.6 9.4 C21.5 9.8 21.4 11.1 20.4 11.3 L13.9 12.9 C13.4 13 13 13.4 12.9 13.9 L11.3 20.4 C11.1 21.4 9.8 21.5 9.4 20.6 Z";
+    "M4 2 H8 V6 H12 V8 H18 V12 H12 V14 H16 V20 H8 V14 H4 Z";
   const HOT = {
     arrow: [5, 3.5],
     dup: [5, 3.5],
@@ -117,13 +117,13 @@
   };
 
   function cursorSVG(shape, c) {
-    const st = 'stroke="#fff" stroke-width="1.5" stroke-linejoin="round"';
+    const st = 'stroke="#fff" stroke-width="1.5" stroke-linejoin="miter" shape-rendering="crispEdges"';
     switch (shape) {
       case "arrow":
         return `<path d="${ARROW_D}" fill="${c}" ${st}/>`;
       case "dup":
         return (
-          `<path d="${ARROW_D}" transform="translate(4 3.5)" fill="#fff" stroke="${c}" stroke-width="1.3" stroke-linejoin="round"/>` +
+          `<path d="${ARROW_D}" transform="translate(4 3.5)" fill="#fff" stroke="${c}" stroke-width="1.3" stroke-linejoin="miter" shape-rendering="crispEdges"/>` +
           `<path d="${ARROW_D}" fill="${c}" ${st}/>`
         );
       case "pen":
@@ -132,11 +132,11 @@
         let s =
           `<path d="M17.4 10.6 L20.6 13.8 L13.8 20.6 L10.6 17.4 Z" fill="${c}" ${st}/>` +
           `<path d="M3 3 L13.1 6.3 L17.4 10.6 L10.6 17.4 L6.3 13.1 Z" fill="${c}" ${st}/>` +
-          `<path d="M3.6 3.6 L8.9 8.9" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>` +
+          `<path d="M3.6 3.6 L8.9 8.9" stroke="#fff" stroke-width="1.2" stroke-linecap="square"/>` +
           `<circle cx="10.2" cy="10.2" r="1.75" fill="none" stroke="#fff" stroke-width="1.2"/>`;
         if (shape === "pen-add")
           s +=
-            `<g stroke-linecap="round"><path d="M23 19.5 V26.5 M19.5 23 H26.5" stroke="#fff" stroke-width="3.4"/>` +
+            `<g stroke-linecap="square"><path d="M23 19.5 V26.5 M19.5 23 H26.5" stroke="#fff" stroke-width="3.4"/>` +
             `<path d="M23 19.5 V26.5 M19.5 23 H26.5" stroke="#1E1E1E" stroke-width="1.3"/></g>`;
         if (shape === "pen-close")
           s +=
@@ -146,14 +146,14 @@
       }
       case "cross":
         return (
-          `<g stroke-linecap="round"><path d="M12 3.5 V20.5 M3.5 12 H20.5" stroke="#fff" stroke-width="3.6"/>` +
+          `<g stroke-linecap="square"><path d="M12 3.5 V20.5 M3.5 12 H20.5" stroke="#fff" stroke-width="3.6"/>` +
           `<path d="M12 3.5 V20.5 M3.5 12 H20.5" stroke="${c}" stroke-width="1.5"/></g>`
         );
       case "ibeam": {
         const d =
           "M8.5 4.5 H10.5 Q12 4.5 12 6 Q12 4.5 13.5 4.5 H15.5 M12 6 V18 M8.5 19.5 H10.5 Q12 19.5 12 18 Q12 19.5 13.5 19.5 H15.5";
         return (
-          `<g fill="none" stroke-linecap="round"><path d="${d}" stroke="#fff" stroke-width="3.6"/>` +
+          `<g fill="none" stroke-linecap="square"><path d="${d}" stroke="#fff" stroke-width="3.6"/>` +
           `<path d="${d}" stroke="${c}" stroke-width="1.5"/></g>`
         );
       }
@@ -1532,7 +1532,7 @@
 .sa{background-color:rgba(13,153,255,.28)!important}
 .ov{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .badges,.cursors{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.badge{position:absolute;transform:translate(-50%);padding:1px 4px;border-radius:2px;color:#fff;font:600 11px/16px Inter,system-ui,-apple-system,"Segoe UI",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.badge{position:absolute;transform:translate(-50%);padding:1px 4px;border-radius:0;color:#fff;font:700 11px/16px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:nowrap;font-variant-numeric:tabular-nums}
 .cursor{position:absolute;left:0;top:0;will-change:transform}
 .cursor svg{position:absolute;overflow:visible;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.28))}
 .rulers{position:absolute;inset:0;pointer-events:none}
@@ -1546,18 +1546,18 @@
 .intro{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.92);opacity:0;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .intro.on{opacity:1;transform:translate(-50%,-50%)}
 .intro.gone{opacity:0;transform:translate(-50%,-50%) scale(.9)}
-.intro img{display:block;width:60px;height:60px;object-fit:contain;filter:grayscale(1);opacity:.42;border-radius:14px}
-.intro .mono{width:60px;height:60px;border-radius:16px;background:#D7DADE;color:#fff;font:700 30px/60px Inter,system-ui,sans-serif;text-align:center}
-.hud{position:absolute;left:50%;bottom:20px;transform:translate(-50%,18px);opacity:0;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 10px;background:rgba(30,30,30,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.07);font:500 12px/1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:auto;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1);white-space:nowrap;user-select:none;z-index:5}
+.intro img{display:block;width:60px;height:60px;object-fit:contain;filter:grayscale(1);opacity:.42;border-radius:0}
+.intro .mono{width:60px;height:60px;border-radius:0;background:#D7DADE;color:#fff;font:800 30px/60px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-align:center}
+.hud{position:absolute;left:50%;bottom:20px;transform:translate(-50%,18px);opacity:0;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 10px;background:rgba(30,30,30,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;border-radius:0;box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.07);font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;pointer-events:auto;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1);white-space:nowrap;user-select:none;z-index:5}
 .hud.on{opacity:1;transform:translate(-50%,0)}
 .hud .dots{display:flex;padding-left:5px}
-.hud .dots i{display:block;width:18px;height:18px;margin-left:-5px;border-radius:50%;border:2px solid #1e1e1e;font:700 9px/14px Inter,system-ui,sans-serif;font-style:normal;text-align:center;color:#fff;transition:background .3s}
+.hud .dots i{display:block;width:18px;height:18px;margin-left:-5px;border-radius:0;border:2px solid #1e1e1e;font:800 9px/14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-style:normal;text-align:center;color:#fff;transition:background .3s}
 .hud .txt,.hud .status{display:flex;align-items:center;gap:7px;color:#cfcfcf;font-variant-numeric:tabular-nums}
 .hud .txt b{color:#fff;font-weight:600}
 .hud .sep{width:1px;height:12px;background:#444}
-.hud .bar{width:64px;height:3px;border-radius:2px;background:#3a3a3a;overflow:hidden}
+.hud .bar{width:64px;height:3px;border-radius:0;background:#3a3a3a;overflow:hidden}
 .hud .bar i{display:block;height:100%;width:0;background:#0D99FF;transition:width .35s ease}
-.hud button{all:unset;cursor:pointer;padding:7px 10px;border-radius:8px;background:#2c2c2c;color:#fff;font:500 12px/1 Inter,system-ui,-apple-system,sans-serif;transition:background .15s}
+.hud button{all:unset;cursor:pointer;padding:7px 10px;border-radius:0;background:#2c2c2c;color:#fff;font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;transition:background .15s}
 .hud button:hover{background:#3a3a3a}
 .hud button.pri{background:#0D99FF}
 .hud button.pri:hover{background:#2aa6ff}
@@ -2329,7 +2329,7 @@
       this.vel = Math.max(this.vel * Math.exp(-dt * 1.2), this.vel * 0.7 + sv * 0.3);
       if (this.started) this.frontier = Math.max(this.frontier, this.viewBot);
       const avail = this.started ? this.available() : [];
-      this.tempo = clamp(2.1 + this.vel / 900 + (avail.length / Math.max(1, this.cursors.length)) * 0.5, 2.1, 4.5) * this.speed;
+      this.tempo = clamp(2.8 + this.vel / 750 + (avail.length / Math.max(1, this.cursors.length)) * 0.6, 2.8, 5.5) * this.speed;
 
       if (this.rulers.want > 0) this.rulers.lastNeed = this.time;
       const rt = this.time - this.rulers.lastNeed < 0.7 ? 1 : 0;
@@ -2386,7 +2386,7 @@
         const left = Math.random() < 0.5;
         const p = this.fromViewport(left ? vp.ox - 40 : vp.ox + vp.vw + 40, vp.oy + rand(0.2, 0.8) * vp.vh);
         this.cursors.push(this.makeCursor(p.x, p.y));
-        this.spawnCooldown = 0.035;
+        this.spawnCooldown = 0.02;
       }
 
       for (const c of this.cursors) {
@@ -2413,7 +2413,7 @@
         if (c.angle !== 0) c.angle = Math.abs(c.angle) < 0.5 ? 0 : c.angle * (1 - Math.min(1, dt * 10));
         if (!c.task) {
           c.idleFor += dt;
-          if (!c.leaving && c.idleFor > 2.5 && this.cursors.filter((m) => !m.leaving).length > MIN_AGENTS && !c.home) {
+          if (!c.leaving && c.idleFor > 1.6 && this.cursors.filter((m) => !m.leaving).length > MIN_AGENTS && !c.home) {
             c.leaving = true;
             c.gen = this.leave(c);
           }
@@ -2458,7 +2458,7 @@
         const c = this.makeCursor(p.x, p.y);
         c.follow = true;
         this.cursors.push(c);
-        this.spawnCooldown = 0.04;
+        this.spawnCooldown = 0.025;
       }
       if (this.releasing) {
         for (const c of [...this.cursors]) {
@@ -3087,7 +3087,7 @@
   const PENTA = [0, 2, 4, 7, 9]; // E F# G# B C#
   const E2 = 40;
   const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
-  let soundPref = true;
+  let soundPref = false;
   const SPK_ICON = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6v4h2.5l3.5 3V3L5 6z" fill="currentColor"/>';
 
   class Sound {
