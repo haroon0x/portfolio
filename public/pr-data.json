@@ -169,10 +169,10 @@
       "repo": "skyhook-io/radar",
       "url": "https://github.com/skyhook-io/radar/pull/2434",
       "description": "I picked up #2297, whose other items the shared read planner already covers: MCP custom-resource reads report unanswered namespaces as `kind_sync_pending` while the probe retrie...",
-      "status": "Open",
+      "status": "Merged",
       "date": "Oct 29, 2026",
-      "additions": 84,
-      "deletions": 2,
+      "additions": 159,
+      "deletions": 1,
       "languages": [
         "Go",
         "TypeScript",
@@ -1145,8 +1145,8 @@
       "deletions": 0,
       "languages": [
         "Python",
-        "Jupyter Notebook",
-        "CSS"
+        "CSS",
+        "Makefile"
       ]
     },
     {
@@ -1165,8 +1165,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-11-07T12:42:08.899Z",
+  "lastUpdated": "2026-11-09T15:40:21.799Z",
   "total": 78,
-  "open": 16,
-  "merged": 16
+  "open": 15,
+  "merged": 17
 }
