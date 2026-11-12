@@ -1726,6 +1726,7 @@
       };
       const href = sized.length ? sized[0].href : location.origin + "/favicon.ico";
       const img = document.createElement("img");
+      img.alt = "";
       img.onerror = mono;
       img.src = href;
       this.intro.appendChild(img);

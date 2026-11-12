@@ -281,6 +281,10 @@ docs describe live UI.
 | `ScrollProgress` | `src/components/ScrollProgress.tsx` | top hairline progress bar |
 | `swarm-cursors.js` | `public/swarm-cursors.js` | vendored overlay: wipes the page and rebuilds it with fake cursors |
 
+The swarm file is a vendored embed build. It carries one local patch: the intro logo
+`<img>` gets `alt = ""` so axe does not flag the decorative overlay (`image-alt`, critical).
+Re-apply that patch if the file is ever replaced from upstream.
+
 Adding a dither scene means extending the `Scene` map in `ditherScenes.ts`; the worker and
 fallback path share one implementation. Keep per-column work out of per-row loops and respect
 the existing perf budget (see the terrain notes in `design/DESIGN_SYSTEM.md`).
