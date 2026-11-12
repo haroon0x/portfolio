@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowDownUp, ArrowUpRight, ChevronDown, Filter } from 'lucide-react';
-import { loadPRData, type PRData, type PullRequest } from '../data/prData';
+import { curatePRData, loadPRData, type PRData, type PullRequest } from '../data/prData';
 import {
   ControlChip,
   Heading,
@@ -50,7 +50,7 @@ const cleanDescription = (description: string) => description
 
 const PullRequests = ({ initialData }: { initialData?: PRData }) => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [data, setData] = useState<PRData | null>(initialData ?? null);
+  const [rawData, setRawData] = useState<PRData | null>(initialData ?? null);
   const [loading, setLoading] = useState(!initialData);
   const [error, setError] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState<SortBy>('depth');
@@ -62,6 +62,8 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
   const organizationParam = searchParams.get('org');
   const repositoryParam = searchParams.get('repo');
 
+  const data = useMemo<PRData | null>(() => (rawData ? curatePRData(rawData) : null), [rawData]);
+
   useEffect(() => {
     if (initialData) return;
 
@@ -69,7 +71,7 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
 
     loadPRData()
       .then((prData) => {
-        if (active) setData(prData);
+        if (active) setRawData(prData);
       })
       .catch((err: unknown) => {
         if (!active) return;
