@@ -1,6 +1,36 @@
 {
   "prs": [
     {
+      "title": "Use Debugf for adapter status logging",
+      "repo": "meshery/meshery",
+      "url": "https://github.com/meshery/meshery/pull/23288",
+      "description": "Replaces #19228, whose head branch could not be updated after a force-push. `master` already returns `StatusUnknown` on adapter deployment errors, so this keeps only the logging...",
+      "status": "Open",
+      "date": "Nov 12, 2026",
+      "additions": 1,
+      "deletions": 1,
+      "languages": [
+        "Go",
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "test(pow_bw): cover gradient at input == 0",
+      "repo": "tenstorrent/tt-metal",
+      "url": "https://github.com/tenstorrent/tt-metal/pull/65291",
+      "description": "Follow-up to #59852, which could not be reopened after a force-push. The kernel fix in that PR is already in main, so this keeps only the regression test. The input tensor needs...",
+      "status": "Open",
+      "date": "Nov 12, 2026",
+      "additions": 27,
+      "deletions": 0,
+      "languages": [
+        "Python",
+        "C++",
+        "C"
+      ]
+    },
+    {
       "title": "docs(oauth): restore the client-credentials anchor the API specs link to",
       "repo": "quran/qf-api-docs",
       "url": "https://github.com/quran/qf-api-docs/pull/251",
@@ -156,8 +186,8 @@
       "description": "## Context Reading a secret in the Go sidecar that pulls in an absolute reference — `${prod.URL}`, where prod's `URL` is `https://${HOST}/api` — resolved `${HOST}` from the requ...",
       "status": "Open",
       "date": "Oct 29, 2026",
-      "additions": 119,
-      "deletions": 21,
+      "additions": 300,
+      "deletions": 109,
       "languages": [
         "TypeScript",
         "Go",
@@ -209,13 +239,13 @@
       ]
     },
     {
-      "title": "feat: add review-pr skill for local self-review and PR review",
+      "title": "feat(agents): add review-changes skill for pre-PR self-review",
       "repo": "kubeflow/mcp-server",
       "url": "https://github.com/kubeflow/mcp-server/pull/413",
-      "description": "Fixes #354 Ports the `review-pr` skill from kubeflow/trainer#4201 and adapts it to this repository. ``` .agents/ ├── README.md └── skills/review-pr/ ├── SKILL.md └── agents/ # 7...",
+      "description": "Fixes #354 Ports the review skill from kubeflow/trainer#4201 and adapts it to this repository. ``` .agents/ ├── README.md └── skills/review-changes/ ├── SKILL.md └── agents/ # 7...",
       "status": "Open",
       "date": "Oct 18, 2026",
-      "additions": 1017,
+      "additions": 929,
       "deletions": 0,
       "languages": [
         "Python",
@@ -333,7 +363,7 @@
       "repo": "tenstorrent/tt-metal",
       "url": "https://github.com/tenstorrent/tt-metal/pull/59852",
       "description": "Fixes #56383 ### Problem `pow_bw` ended with: ```cpp where(ttnn::lez(input), std::numeric_limits<float>::infinity(), final_result, output_mem_config, input_grad); ``` The regist...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Oct 8, 2026",
       "additions": 32,
       "deletions": 2,
@@ -483,7 +513,7 @@
       "description": "Resolves Issue #1794 Adds a dedicated **Friend Requests** tab to the Network page so incoming connection attempts are visible beyond the one-time feed/toaster notification. The ...",
       "status": "Open",
       "date": "May 12, 2026",
-      "additions": 569,
+      "additions": 577,
       "deletions": 5,
       "languages": [
         "C++",
@@ -511,10 +541,10 @@
       "repo": "meshery/meshery",
       "url": "https://github.com/meshery/meshery/pull/19228",
       "description": "Fixes #19221 **Summary:** Fixes #19221 `changeAdapterStatus` in `adapter.go` had two bugs: 1. **Swallowed errors:** When `DeployAdapter`/`UndeployAdapter` failed, the error was ...",
-      "status": "Open",
+      "status": "Closed",
       "date": "May 11, 2026",
-      "additions": 2,
-      "deletions": 1,
+      "additions": 17950045,
+      "deletions": 0,
       "languages": [
         "Go",
         "TypeScript",
@@ -1165,8 +1195,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-11-11T13:49:59.220Z",
-  "total": 78,
+  "lastUpdated": "2026-11-12T14:52:47.918Z",
+  "total": 80,
   "open": 15,
   "merged": 17
 }
