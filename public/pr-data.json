@@ -245,7 +245,7 @@
       "description": "Fixes #354 Ports the review skill from kubeflow/trainer#4201 and adapts it to this repository. ``` .agents/ ├── README.md └── skills/review-changes/ ├── SKILL.md └── agents/ # 7...",
       "status": "Open",
       "date": "Oct 18, 2026",
-      "additions": 929,
+      "additions": 938,
       "deletions": 0,
       "languages": [
         "Python",
@@ -543,7 +543,7 @@
       "description": "Fixes #19221 **Summary:** Fixes #19221 `changeAdapterStatus` in `adapter.go` had two bugs: 1. **Swallowed errors:** When `DeployAdapter`/`UndeployAdapter` failed, the error was ...",
       "status": "Closed",
       "date": "May 11, 2026",
-      "additions": 17950045,
+      "additions": 0,
       "deletions": 0,
       "languages": [
         "Go",
@@ -1195,7 +1195,7 @@
       ]
     }
   ],
-  "lastUpdated": "2026-11-12T14:52:47.918Z",
+  "lastUpdated": "2026-11-13T14:15:40.642Z",
   "total": 80,
   "open": 15,
   "merged": 17
