@@ -5,7 +5,7 @@
       "repo": "meshery/meshery",
       "url": "https://github.com/meshery/meshery/pull/23288",
       "description": "Replaces #19228, whose head branch could not be updated after a force-push. `master` already returns `StatusUnknown` on adapter deployment errors, so this keeps only the logging...",
-      "status": "Open",
+      "status": "Merged",
       "date": "Nov 12, 2026",
       "additions": 1,
       "deletions": 1,
@@ -191,7 +191,7 @@
       "languages": [
         "TypeScript",
         "Go",
-        "Gherkin"
+        "MDX"
       ]
     },
     {
@@ -543,7 +543,7 @@
       "description": "Fixes #19221 **Summary:** Fixes #19221 `changeAdapterStatus` in `adapter.go` had two bugs: 1. **Swallowed errors:** When `DeployAdapter`/`UndeployAdapter` failed, the error was ...",
       "status": "Closed",
       "date": "May 11, 2026",
-      "additions": 0,
+      "additions": 17950045,
       "deletions": 0,
       "languages": [
         "Go",
@@ -1195,8 +1195,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-11-13T14:15:40.642Z",
+  "lastUpdated": "2026-11-14T13:13:51.379Z",
   "total": 80,
-  "open": 15,
-  "merged": 17
+  "open": 14,
+  "merged": 18
 }
