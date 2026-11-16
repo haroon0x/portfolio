@@ -243,7 +243,7 @@
       "repo": "kubeflow/mcp-server",
       "url": "https://github.com/kubeflow/mcp-server/pull/413",
       "description": "Fixes #354 Ports the review skill from kubeflow/trainer#4201 and adapts it to this repository. ``` .agents/ ├── README.md └── skills/review-changes/ ├── SKILL.md └── agents/ # 7...",
-      "status": "Open",
+      "status": "Merged",
       "date": "Oct 18, 2026",
       "additions": 938,
       "deletions": 0,
@@ -543,7 +543,7 @@
       "description": "Fixes #19221 **Summary:** Fixes #19221 `changeAdapterStatus` in `adapter.go` had two bugs: 1. **Swallowed errors:** When `DeployAdapter`/`UndeployAdapter` failed, the error was ...",
       "status": "Closed",
       "date": "May 11, 2026",
-      "additions": 17950045,
+      "additions": 0,
       "deletions": 0,
       "languages": [
         "Go",
@@ -1195,8 +1195,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-11-14T13:13:51.379Z",
+  "lastUpdated": "2026-11-16T15:15:12.409Z",
   "total": 80,
-  "open": 14,
-  "merged": 18
+  "open": 13,
+  "merged": 19
 }
