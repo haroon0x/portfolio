@@ -1,6 +1,21 @@
 {
   "prs": [
     {
+      "title": "Add dsh plugin entry",
+      "repo": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent/pull/157323",
+      "description": "Adds my dsh plugin. It runs DeepSeek Harness agents from Hermes: one-shot via `dsh --profile headless --json`, and live via dsh's SDK runtime (`dsh --profile sdk`) with sessions...",
+      "status": "Open",
+      "date": "Nov 18, 2026",
+      "additions": 16,
+      "deletions": 0,
+      "languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
       "title": "Use Debugf for adapter status logging",
       "repo": "meshery/meshery",
       "url": "https://github.com/meshery/meshery/pull/23288",
@@ -1195,8 +1210,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-11-17T15:43:17.388Z",
-  "total": 80,
-  "open": 12,
+  "lastUpdated": "2026-11-18T15:22:56.283Z",
+  "total": 81,
+  "open": 13,
   "merged": 19
 }
