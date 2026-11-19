@@ -1,6 +1,21 @@
 {
   "prs": [
     {
+      "title": "fix(mcp): detect CommonMark fences in the context compressor",
+      "repo": "kubeflow/docs-agent",
+      "url": "https://github.com/kubeflow/docs-agent/pull/300",
+      "description": "Fixes #299. `CODE_BLOCK_RE` only matched a fence when the language started right after the backticks. A valid CommonMark fence with a space, like ` ``` yaml `, fell through to t...",
+      "status": "Open",
+      "date": "Nov 18, 2026",
+      "additions": 28,
+      "deletions": 6,
+      "languages": [
+        "Python",
+        "JavaScript",
+        "CSS"
+      ]
+    },
+    {
       "title": "Add dsh plugin entry",
       "repo": "NousResearch/hermes-agent",
       "url": "https://github.com/NousResearch/hermes-agent/pull/157323",
@@ -1210,8 +1225,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-11-18T15:22:56.283Z",
-  "total": 81,
-  "open": 13,
+  "lastUpdated": "2026-11-19T15:28:57.743Z",
+  "total": 82,
+  "open": 14,
   "merged": 19
 }
