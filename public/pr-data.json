@@ -19,7 +19,7 @@
       "title": "Add dsh plugin entry",
       "repo": "NousResearch/hermes-agent",
       "url": "https://github.com/NousResearch/hermes-agent/pull/157323",
-      "description": "Adds my dsh plugin. It runs DeepSeek Harness agents from Hermes: one-shot via `dsh --profile headless --json`, and live via dsh's SDK runtime (`dsh --profile sdk`) with sessions...",
+      "description": "Adds my dsh plugin: one-shot `dsh --profile headless --json` runs, and live ACP sessions (`dsh --profile acp`) with cancel, permissions, model config, fanout, and resumable ids....",
       "status": "Open",
       "date": "Nov 18, 2026",
       "additions": 16,
@@ -50,13 +50,13 @@
       "repo": "tenstorrent/tt-metal",
       "url": "https://github.com/tenstorrent/tt-metal/pull/65291",
       "description": "Follow-up to #59852, which could not be reopened after a force-push. The kernel fix in that PR is already in main, so this keeps only the regression test. The input tensor needs...",
-      "status": "Open",
+      "status": "Merged",
       "date": "Nov 12, 2026",
       "additions": 27,
       "deletions": 0,
       "languages": [
-        "Python",
         "C++",
+        "Python",
         "C"
       ]
     },
@@ -368,8 +368,8 @@
       "additions": 34,
       "deletions": 2,
       "languages": [
-        "Python",
         "C++",
+        "Python",
         "C"
       ]
     },
@@ -398,8 +398,8 @@
       "additions": 32,
       "deletions": 2,
       "languages": [
-        "Python",
         "C++",
+        "Python",
         "C"
       ]
     },
@@ -573,7 +573,7 @@
       "description": "Fixes #19221 **Summary:** Fixes #19221 `changeAdapterStatus` in `adapter.go` had two bugs: 1. **Swallowed errors:** When `DeployAdapter`/`UndeployAdapter` failed, the error was ...",
       "status": "Closed",
       "date": "May 11, 2026",
-      "additions": 0,
+      "additions": 17950045,
       "deletions": 0,
       "languages": [
         "Go",
@@ -1225,8 +1225,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-11-19T15:28:57.743Z",
+  "lastUpdated": "2026-11-20T15:06:06.169Z",
   "total": 82,
-  "open": 14,
-  "merged": 19
+  "open": 13,
+  "merged": 20
 }
