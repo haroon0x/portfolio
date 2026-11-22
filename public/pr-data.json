@@ -1,6 +1,21 @@
 {
   "prs": [
     {
+      "title": "fix(gateway): run auto-TTS for a VOICE follow-up delivered while busy",
+      "repo": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent/pull/158911",
+      "description": "## What does this PR do? A VOICE event that arrives while a turn is running is delivered by `session_ingress.deliver_response`. That function sent the final text and attachments...",
+      "status": "Open",
+      "date": "Nov 22, 2026",
+      "additions": 108,
+      "deletions": 2,
+      "languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
       "title": "fix(mcp): detect CommonMark fences in the context compressor",
       "repo": "kubeflow/docs-agent",
       "url": "https://github.com/kubeflow/docs-agent/pull/300",
@@ -20,9 +35,9 @@
       "repo": "NousResearch/hermes-agent",
       "url": "https://github.com/NousResearch/hermes-agent/pull/157323",
       "description": "Adds my dsh plugin: one-shot `dsh --profile headless --json` runs, and live ACP sessions (`dsh --profile acp`) with cancel, permissions, model config, fanout, and resumable ids....",
-      "status": "Open",
+      "status": "Merged",
       "date": "Nov 18, 2026",
-      "additions": 16,
+      "additions": 17,
       "deletions": 0,
       "languages": [
         "Python",
@@ -1225,8 +1240,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-11-20T15:06:06.169Z",
-  "total": 82,
+  "lastUpdated": "2026-11-22T14:19:34.145Z",
+  "total": 83,
   "open": 13,
-  "merged": 20
+  "merged": 21
 }
