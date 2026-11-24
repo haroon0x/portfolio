@@ -588,7 +588,7 @@
       "description": "Fixes #19221 **Summary:** Fixes #19221 `changeAdapterStatus` in `adapter.go` had two bugs: 1. **Swallowed errors:** When `DeployAdapter`/`UndeployAdapter` failed, the error was ...",
       "status": "Closed",
       "date": "May 11, 2026",
-      "additions": 0,
+      "additions": 17950045,
       "deletions": 0,
       "languages": [
         "Go",
@@ -1240,7 +1240,7 @@
       ]
     }
   ],
-  "lastUpdated": "2026-11-23T17:42:46.777Z",
+  "lastUpdated": "2026-11-24T17:14:42.399Z",
   "total": 83,
   "open": 13,
   "merged": 21
