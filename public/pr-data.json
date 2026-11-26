@@ -1,6 +1,21 @@
 {
   "prs": [
     {
+      "title": "fix(tools): a cancelled bot-chat wait reports the current live state",
+      "repo": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent/pull/160457",
+      "description": "## What does this PR do? A `message_agent` wait that ends cancelled reported `<who> never answered: the request was cancelled.` and dropped `target_state`, so a teammate parked ...",
+      "status": "Open",
+      "date": "Nov 26, 2026",
+      "additions": 92,
+      "deletions": 10,
+      "languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
       "title": "fix(gateway): run auto-TTS for a VOICE follow-up delivered while busy",
       "repo": "NousResearch/hermes-agent",
       "url": "https://github.com/NousResearch/hermes-agent/pull/158911",
@@ -70,8 +85,8 @@
       "additions": 27,
       "deletions": 0,
       "languages": [
-        "C++",
         "Python",
+        "C++",
         "C"
       ]
     },
@@ -154,7 +169,7 @@
       "repo": "kubeflow/semantic-operator",
       "url": "https://github.com/kubeflow/semantic-operator/pull/44",
       "description": "Closes #3. The engine connection could turn TLS on and skip verification, and nothing else. A cluster with an internal PKI had no way in except by disabling the check it needed....",
-      "status": "Open",
+      "status": "Closed",
       "date": "Nov 4, 2026",
       "additions": 559,
       "deletions": 22,
@@ -348,7 +363,7 @@
       "repo": "kubeflow/semantic-operator",
       "url": "https://github.com/kubeflow/semantic-operator/pull/33",
       "description": "Fixes #12. ## Behavior Every query now probes one row past its effective limit (default 1000, or the explicit limit up to max 10000). Query strips the probe row and returns `lim...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Oct 11, 2026",
       "additions": 248,
       "deletions": 83,
@@ -383,8 +398,8 @@
       "additions": 34,
       "deletions": 2,
       "languages": [
-        "C++",
         "Python",
+        "C++",
         "C"
       ]
     },
@@ -413,8 +428,8 @@
       "additions": 32,
       "deletions": 2,
       "languages": [
-        "C++",
         "Python",
+        "C++",
         "C"
       ]
     },
@@ -588,7 +603,7 @@
       "description": "Fixes #19221 **Summary:** Fixes #19221 `changeAdapterStatus` in `adapter.go` had two bugs: 1. **Swallowed errors:** When `DeployAdapter`/`UndeployAdapter` failed, the error was ...",
       "status": "Closed",
       "date": "May 11, 2026",
-      "additions": 0,
+      "additions": 17950045,
       "deletions": 0,
       "languages": [
         "Go",
@@ -1240,8 +1255,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-11-25T16:58:49.893Z",
-  "total": 83,
-  "open": 13,
+  "lastUpdated": "2026-11-26T16:37:40.867Z",
+  "total": 84,
+  "open": 12,
   "merged": 21
 }
