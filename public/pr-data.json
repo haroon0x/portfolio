@@ -1,6 +1,48 @@
 {
   "prs": [
     {
+      "title": "fix(lock): serialize global skill lock writes",
+      "repo": "vercel-labs/skills",
+      "url": "https://github.com/vercel-labs/skills/pull/2868",
+      "description": "## What Global skill lock mutations now hold a companion lock file for the read, modify, and write, so concurrent writers no longer drop each other's entries. ## Why `addSkillTo...",
+      "status": "Open",
+      "date": "Nov 29, 2026",
+      "additions": 130,
+      "deletions": 34,
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "fix(remove): accept the documented --agent '*' wildcard",
+      "repo": "vercel-labs/skills",
+      "url": "https://github.com/vercel-labs/skills/pull/2867",
+      "description": "## What `skills remove -a '*'` now expands the wildcard to every known agent instead of failing with `Invalid agents: *`. ## Why `docs/commands.md` documents `--agent '*'` as \"R...",
+      "status": "Open",
+      "date": "Nov 29, 2026",
+      "additions": 30,
+      "deletions": 0,
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "feat(agents): add DeepSeek Harness (dsh)",
+      "repo": "vercel-labs/skills",
+      "url": "https://github.com/vercel-labs/skills/pull/2862",
+      "description": "## What Add `deepseek-harness` (dsh) to the supported agents registry. ## Why dsh reads the shared `.agents/skills` roots natively at both project and user level, so `skills add...",
+      "status": "Open",
+      "date": "Nov 28, 2026",
+      "additions": 38,
+      "deletions": 2,
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
       "title": "fix(tools): a cancelled bot-chat wait reports the current live state",
       "repo": "NousResearch/hermes-agent",
       "url": "https://github.com/NousResearch/hermes-agent/pull/160457",
@@ -603,7 +645,7 @@
       "description": "Fixes #19221 **Summary:** Fixes #19221 `changeAdapterStatus` in `adapter.go` had two bugs: 1. **Swallowed errors:** When `DeployAdapter`/`UndeployAdapter` failed, the error was ...",
       "status": "Closed",
       "date": "May 11, 2026",
-      "additions": 17950045,
+      "additions": 0,
       "deletions": 0,
       "languages": [
         "Go",
@@ -1255,8 +1297,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-11-26T16:37:40.867Z",
-  "total": 84,
-  "open": 12,
+  "lastUpdated": "2026-11-29T15:18:32.315Z",
+  "total": 87,
+  "open": 15,
   "merged": 21
 }
