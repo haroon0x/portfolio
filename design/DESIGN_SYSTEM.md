@@ -173,21 +173,22 @@ so components need no per-case guard.
 ## Imagery
 
 The hero uses two transparent cutouts, `hand-left.png` and `hand-right.png`, made from `hands-landscape.webp`
-with a connected-component mask around the two hands. Each hand is a grey duotone with a baked ASCII dither.
-The cutouts keep their positions from the landscape frame, so the reaching composition holds without a
-background plate.
+with a connected-component mask around the two hands. Each hand is a dark charcoal duotone with a one-pixel
+rim light. The cutouts are solid dark, at full opacity. No overlay and no faded white layer. The cutouts keep
+their positions from the landscape frame, so the reaching composition holds without a background plate.
 
 The two layers drift on separate 18s and 22s curves, 7px at most, in opposite directions. The motion is
 decorative but tied to the subject, so it runs at the site's lowest intensity. `prefers-reduced-motion` stops
 it. The page dither shows through the transparent cutout background.
 
-The source landscape and `hand-ascii.png` remain as source assets for the OG card and the cutout build. The
-`DitherField` system is still the room: two home bands, the terrain plate, the footer fields, and the archive
-link field on hover. They share one worker and one pixel grid. The accent palette is for the bands and the
-hover field; the plate and footer use the mono palette so they recede.
+The source landscape and `hand-ascii.png` remain as source assets for the OG card. The `DitherField` system is
+still the room: two home bands, the terrain plate, the footer fields, and the archive link field on hover.
+They share one worker and one pixel grid. The accent palette is for the bands and the hover field; the plate
+and footer use the mono palette so they recede.
 
 The standalone ASCII hero was retired in December 2026. The photograph replaced it because it read more clearly
-and gave the hero a human subject. The ASCII layer survives as the baked dither in the cutouts.
+and gave the hero a human subject. The ASCII layer is not used in the hero; the cutouts are a dark duotone with
+a rim light, and the ASCII source remains only for the OG card.
 
 ## Components
 
