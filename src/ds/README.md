@@ -30,7 +30,7 @@ that ground only.
 
 ### Type
 
-Three self-hosted families: `font-heading` (Archivo), `font-body` (Manrope), `font-mono` (JetBrains Mono).
+Two self-hosted families: `font-heading` and `font-body` (Geist), `font-mono` (Geist Mono).
 
 Display sizes are fluid `clamp()` tokens carrying their own line-height and tracking, so a heading is one class:
 

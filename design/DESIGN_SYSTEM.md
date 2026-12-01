@@ -25,7 +25,7 @@ weight and tracking — which is why the type scale is the largest part of this 
 `rounded-panel` and `rounded-control` exist so that decision stays in one place and can be reversed.
 
 **Mono is the interface voice.** Anything that labels rather than speaks — eyebrows, metadata, filters,
-counts, timestamps — is uppercase JetBrains Mono with wide tracking. Prose is Manrope. Headings are Archivo.
+counts, timestamps — is uppercase Geist Mono with wide tracking. Prose is Geist. Headings are Geist.
 
 **Motion confirms, never decorates.** One easing curve, three durations, and a press affordance on
 everything clickable. Entry animation is reveal-on-scroll only.
@@ -72,11 +72,11 @@ other colour on the page.
 
 | Family | Token | Weights | Role |
 |---|---|---|---|
-| Archivo | `font-heading` | 500–700 | headings |
-| Manrope | `font-body` | 400–700 | body |
-| JetBrains Mono | `font-mono` | 400–500 | labels, metadata, numerals |
+| Geist | `font-heading` | 100–900 | headings |
+| Geist | `font-body` | 100–900 | body |
+| Geist Mono | `font-mono` | 100–900 | labels, metadata, numerals |
 
-All three are self-hosted woff2, split latin / latin-ext, `font-display: swap`.
+Both families are self-hosted woff2, split latin / latin-ext, `font-display: swap`.
 
 ### Display scale
 

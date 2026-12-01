@@ -81,7 +81,7 @@ There is no test runner besides Playwright, no formatter config, and no pre-comm
 ├── systems.md                  this file
 ├── public/
 │   ├── pr-data.json            generated dataset (tracked; ~45 KB)
-│   ├── fonts/                  6 self-hosted woff2 (Archivo, Manrope, JetBrains Mono × latin/latin-ext)
+│   ├── fonts/                  4 self-hosted woff2 (Geist, Geist Mono × latin/latin-ext)
 │   ├── swarm-cursors.js        vendored 158 KB "swarm rebuild" overlay, auto-runs 600 ms after load
 │   ├── og-card.png, og-image.svg, favicon.svg
 │   ├── hands-960.webp          source bitmap that AsciiHands samples into glyphs at runtime
@@ -249,7 +249,7 @@ Rules enforced across the codebase (details in `design/DESIGN_SYSTEM.md` and `sr
 
 - No raw colour, font-size, or tracking values in components — extend the scale instead.
   The only sanctioned raw values are a few bespoke `clamp()` sizes on PR org cards.
-- `heading` = Archivo, `body` = Manrope, `mono` (labels/metadata) = JetBrains Mono.
+- `heading` and `body` = Geist, `mono` (labels/metadata) = Geist Mono.
 - Status colours (`status-open|merged|closed`) mean PR state only.
 - Radius is 0px in both themes; structure is hairlines (`border`, `border-strong`).
 - Everything clickable is ≥44px tall (`min-h-11` enforced by primitives and a mobile CSS rule).
