@@ -140,7 +140,7 @@ safe-x sm:px-8 lg:px-12        gutters, respecting env(safe-area-inset-*)
 The header is a fixed 72/80px bar whose inner nav sits inside the same 72rem column. The hero is the one
 full-bleed composition: two transparent hand cutouts are the ground, and the role, availability, and links sit
 in the 72rem column, bottom-left on desktop and top-left on mobile. The name is the header wordmark and the
-accessible H1; it is not repeated in the hero. The work section is a two-column index of all 11 projects at
+accessible H1; it is not repeated in the hero. The work section is a two-column index of all 14 projects at
 equal weight, with no featured split. The Projects and About headings are uppercase display, with the second
 clause in text-muted. The orange bands break the column full-bleed.
 

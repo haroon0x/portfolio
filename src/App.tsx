@@ -160,7 +160,7 @@ function AnimatedRoutes({ initialPRData }: { initialPRData?: PRData }) {
         transition={enterTransition}
       >
         <Routes location={location}>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Home initialData={initialPRData} />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/pull-requests" element={<PullRequests initialData={initialPRData} />} />
           <Route path="*" element={<NotFound />} />

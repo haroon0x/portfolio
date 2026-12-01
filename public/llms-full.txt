@@ -31,6 +31,12 @@ A coding-task inbox. A hosted queue, an outbound-only worker, and a disposable G
 
 https://github.com/haroon0x/DeadDrop
 
+### Herald
+
+A local-first communication agent. Every send becomes a pending approval with body and SHA-256; only `herald approve` can send it.
+
+https://github.com/haroon0x/herald
+
 ### Notice AI
 
 Evidence-first audits of how machines read public pages.
@@ -42,6 +48,24 @@ https://noticeai.dev
 A transactional outbox between PostgreSQL and Kafka. The write and the event commit together.
 
 https://github.com/haroon0x/OutSync
+
+### neighbourd
+
+LAN discovery and pairing for local AI agents. No broker, no cloud.
+
+https://github.com/haroon0x/neighbourd
+
+### Meeting Scheduling Agent
+
+A local scheduling agent that books real Google Calendar events.
+
+https://github.com/haroon0x/brace-scheduling-agent
+
+### Notion Agent Bridge
+
+A Chrome sidepanel that lets a local agent edit Notion pages.
+
+https://github.com/haroon0x/notion-agent-bridge
 
 Also built: Containerized Agent, CrawlWise, PromoAgent, Percolation Hypotheses, Neural Network From Scratch.
 

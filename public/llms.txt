@@ -11,13 +11,21 @@ The work is below. No hype.
 
 ## Work
 
-- [Wake AI](https://github.com/haroon0x/Wake-ai): private AI memory for Android. On-device capture, hybrid retrieval, cited answers.
-- [Zyquor](https://github.com/haroon0x/zyquor): local-first X posting assistant. Draft, review, schedule, post.
-- [DeadDrop](https://github.com/haroon0x/DeadDrop): coding-task inbox. Outbound-only worker, disposable worktree, reviewable diff.
+- [Wake AI](https://github.com/haroon0x/Wake-ai): private, searchable AI memory for Android.
+- [Zyquor](https://github.com/haroon0x/zyquor): local-first X posting assistant with grounded drafts and a review queue.
+- [DeadDrop](https://github.com/haroon0x/DeadDrop): local-first coding task inbox reachable from anywhere.
+- [Herald](https://github.com/haroon0x/herald): local-first communication agent that sends only after explicit approval.
 - [Notice AI](https://noticeai.dev): evidence-first audits of how machines read public pages.
 - [OutSync](https://github.com/haroon0x/OutSync): transactional outbox. The write and the event commit together.
+- [neighbourd](https://github.com/haroon0x/neighbourd): LAN discovery and pairing for local AI agents. No broker, no cloud.
+- [Meeting Scheduling Agent](https://github.com/haroon0x/brace-scheduling-agent): local scheduling agent that books real Google Calendar events.
+- [Notion Agent Bridge](https://github.com/haroon0x/notion-agent-bridge): Chrome sidepanel that lets a local agent edit Notion pages.
+- [Containerized Agent](https://github.com/haroon0x/Containerized-agent): natural-language tasks in isolated containers.
+- [CrawlWise](https://crawlwise.netlify.app/): structured extraction across thousands of domains.
+- [PromoAgent](https://promoagent.onrender.com/): community outreach, written and shipped by agents.
+- [Percolation Hypotheses](https://percolation-hypotheses.onrender.com/): hypothesis generation for computational research.
+- [Neural Network From Scratch](https://github.com/haroon0x/NNFromScratch): deep learning fundamentals from first principles.
 - [Open-source record](https://haroon0x.dev/pull-requests): Kubeflow, Supermemory, Gemma Facet, and others.
-- Also built: Containerized Agent, CrawlWise, PromoAgent, Percolation Hypotheses, Neural Network From Scratch.
 
 ## Background
 

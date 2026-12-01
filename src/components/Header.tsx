@@ -14,6 +14,7 @@ const navItems = [
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
   const shouldReduceMotion = useReducedMotion();
@@ -26,6 +27,26 @@ export default function Header() {
     const next = value > 16;
     setIsScrolled((current) => (current === next ? current : next));
   });
+
+  useEffect(() => {
+    if (location.pathname !== '/') {
+      setActiveSection(null);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        }
+      },
+      { rootMargin: '-45% 0px -50% 0px', threshold: 0 },
+    );
+    for (const item of navItems) {
+      const el = document.getElementById(item.id);
+      if (el) observer.observe(el);
+    }
+    return () => observer.disconnect();
+  }, [location.pathname]);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -97,7 +118,10 @@ export default function Header() {
               key={item.id}
               type="button"
               onClick={() => scrollToSection(item.id)}
-              className="min-h-11 px-4 font-mono text-label uppercase tracking-label-wide text-text-secondary transition-[color,transform] duration-150 hover:text-text-primary active:scale-[0.97]"
+              aria-current={activeSection === item.id ? 'true' : undefined}
+              className={`min-h-11 px-4 font-mono text-label uppercase tracking-label-wide transition-[color,transform] duration-150 hover:text-text-primary active:scale-[0.97] ${
+                activeSection === item.id ? 'text-text-primary' : 'text-text-secondary'
+              }`}
             >
               {item.label}
             </button>
@@ -167,6 +191,7 @@ export default function Header() {
               ))}
               <Link
                 to="/pull-requests"
+                aria-current={location.pathname === '/pull-requests' ? 'page' : undefined}
                 onClick={() => setIsMenuOpen(false)}
                 aria-current={isArchive ? 'page' : undefined}
                 className="flex min-h-14 items-center justify-between border-b border-border font-mono text-label-lg uppercase tracking-label-wide text-text-primary transition-[color,transform] duration-150 active:scale-[0.97]"

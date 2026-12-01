@@ -11,21 +11,27 @@ interface Project {
 const projects: Project[] = [
   {
     title: 'Wake AI',
-    description: 'Private AI memory for Android. On-device capture, hybrid retrieval, cited answers.',
-    stack: ['Kotlin', 'Compose', 'Gemma'],
+    description: 'Private, searchable AI memory for Android.',
+    stack: ['Kotlin', 'Jetpack Compose', 'Gemma'],
     href: 'https://github.com/haroon0x/Wake-ai',
   },
   {
     title: 'Zyquor',
-    description: 'Local-first X posting assistant. Draft, review, schedule, post.',
-    stack: ['Electron', 'TypeScript', 'SQLite'],
+    description: 'A local-first X posting assistant with grounded drafts and a review queue.',
+    stack: ['Rust', 'TypeScript', 'SQLite'],
     href: 'https://github.com/haroon0x/zyquor',
   },
   {
     title: 'DeadDrop',
-    description: 'A task inbox that reaches your machine without exposing it.',
+    description: 'A local-first coding task inbox reachable from anywhere.',
     stack: ['Go', 'FastAPI', 'PostgreSQL'],
-    href: 'https://deaddrop-owhs.onrender.com/',
+    href: 'https://deaddrop-dpk8.onrender.com/',
+  },
+  {
+    title: 'Herald',
+    description: 'A local-first communication agent that sends only after explicit approval.',
+    stack: ['Rust', 'SQLite', 'SMTP / IMAP'],
+    href: 'https://github.com/haroon0x/herald',
   },
   {
     title: 'Notice AI',
@@ -35,9 +41,27 @@ const projects: Project[] = [
   },
   {
     title: 'OutSync',
-    description: 'A transactional outbox. The write and the event commit together.',
+    description: 'Reliable database event delivery through the transactional outbox pattern.',
     stack: ['FastAPI', 'Kafka', 'PostgreSQL'],
     href: 'https://github.com/haroon0x/OutSync',
+  },
+  {
+    title: 'neighbourd',
+    description: 'LAN discovery and pairing for local AI agents. No broker, no cloud.',
+    stack: ['Go', 'mDNS', 'MCP'],
+    href: 'https://github.com/haroon0x/neighbourd',
+  },
+  {
+    title: 'Meeting Scheduling Agent',
+    description: 'Local scheduling agent that books real Google Calendar events.',
+    stack: ['Python', 'Google Calendar', 'OpenRouter'],
+    href: 'https://github.com/haroon0x/brace-scheduling-agent',
+  },
+  {
+    title: 'Notion Agent Bridge',
+    description: 'A Chrome sidepanel that lets a local agent edit Notion pages.',
+    stack: ['Python', 'Chrome Extension', 'opencode'],
+    href: 'https://github.com/haroon0x/notion-agent-bridge',
   },
   {
     title: 'Containerized Agent',

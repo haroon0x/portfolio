@@ -1,18 +1,20 @@
 import { useEffect, useMemo, useState } from 'react';
-import { loadPRData, type PRData } from '../data/prData';
+import { curatePRData, loadPRData, type PRData } from '../data/prData';
 import { ActionLink, MonoLabel, Section, Text } from '../ds';
 
-export default function OpenSourceProof() {
-  const [data, setData] = useState<PRData | null>(null);
-  const [loading, setLoading] = useState(true);
+export default function OpenSourceProof({ initialData }: { initialData?: PRData }) {
+  const [rawData, setRawData] = useState<PRData | null>(initialData ?? null);
+  const [loading, setLoading] = useState(!initialData);
   const [error, setError] = useState(false);
+  const data = useMemo<PRData | null>(() => (rawData ? curatePRData(rawData) : null), [rawData]);
 
   useEffect(() => {
+    if (initialData) return undefined;
     let active = true;
 
     loadPRData()
       .then((prData) => {
-        if (active) setData(prData);
+        if (active) setRawData(prData);
       })
       .catch((loadError: unknown) => {
         if (!active) return;
@@ -26,7 +28,7 @@ export default function OpenSourceProof() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [initialData]);
 
   const scope = useMemo(() => {
     if (!data) return null;

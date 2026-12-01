@@ -1,6 +1,540 @@
 {
   "prs": [
     {
+      "title": "fix(update): reject unknown options",
+      "repo": "vercel-labs/skills",
+      "url": "https://github.com/vercel-labs/skills/pull/2885",
+      "description": "## What `skills update` and `skills check` now reject unknown options instead of ignoring them. `skills update --dry-run -g` exits with `Unknown option: --dry-run` instead of up...",
+      "status": "Open",
+      "date": "Nov 30, 2026",
+      "additions": 31,
+      "deletions": 2,
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "fix(lock): serialize global skill lock writes",
+      "repo": "vercel-labs/skills",
+      "url": "https://github.com/vercel-labs/skills/pull/2868",
+      "description": "## What Global skill lock mutations now hold a companion lock file for the read, modify, and write, so concurrent writers no longer drop each other's entries. ## Why `addSkillTo...",
+      "status": "Closed",
+      "date": "Nov 29, 2026",
+      "additions": 130,
+      "deletions": 34,
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "fix(remove): accept the documented --agent '*' wildcard",
+      "repo": "vercel-labs/skills",
+      "url": "https://github.com/vercel-labs/skills/pull/2867",
+      "description": "## What `skills remove -a '*'` now expands the wildcard to every known agent instead of failing with `Invalid agents: *`. ## Why `docs/commands.md` documents `--agent '*'` as \"R...",
+      "status": "Merged",
+      "date": "Nov 29, 2026",
+      "additions": 30,
+      "deletions": 0,
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "feat(agents): add DeepSeek Harness (dsh)",
+      "repo": "vercel-labs/skills",
+      "url": "https://github.com/vercel-labs/skills/pull/2862",
+      "description": "## What Add `deepseek-harness` (dsh) to the supported agents registry. ## Why dsh reads the shared `.agents/skills` roots natively at both project and user level, so `skills add...",
+      "status": "Open",
+      "date": "Nov 28, 2026",
+      "additions": 38,
+      "deletions": 2,
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "fix(tools): a cancelled bot-chat wait reports the current live state",
+      "repo": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent/pull/160457",
+      "description": "## What does this PR do? A `message_agent` wait that ends cancelled reported `<who> never answered: the request was cancelled.` and dropped `target_state`, so a teammate parked ...",
+      "status": "Open",
+      "date": "Nov 26, 2026",
+      "additions": 92,
+      "deletions": 10,
+      "languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "fix(gateway): run auto-TTS for a VOICE follow-up delivered while busy",
+      "repo": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent/pull/158911",
+      "description": "## What does this PR do? A VOICE event that arrives while a turn is running is delivered by `session_ingress.deliver_response`. That function sent the final text and attachments...",
+      "status": "Open",
+      "date": "Nov 22, 2026",
+      "additions": 108,
+      "deletions": 2,
+      "languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "fix(mcp): detect CommonMark fences in the context compressor",
+      "repo": "kubeflow/docs-agent",
+      "url": "https://github.com/kubeflow/docs-agent/pull/300",
+      "description": "Fixes #299. `CODE_BLOCK_RE` only matched a fence when the language started right after the backticks. A valid CommonMark fence with a space, like ` ``` yaml `, fell through to t...",
+      "status": "Open",
+      "date": "Nov 18, 2026",
+      "additions": 28,
+      "deletions": 6,
+      "languages": [
+        "Python",
+        "JavaScript",
+        "CSS"
+      ]
+    },
+    {
+      "title": "Add dsh plugin entry",
+      "repo": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent/pull/157323",
+      "description": "Adds my dsh plugin: one-shot `dsh --profile headless --json` runs, and live ACP sessions (`dsh --profile acp`) with cancel, permissions, model config, fanout, and resumable ids....",
+      "status": "Merged",
+      "date": "Nov 18, 2026",
+      "additions": 17,
+      "deletions": 0,
+      "languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "Use Debugf for adapter status logging",
+      "repo": "meshery/meshery",
+      "url": "https://github.com/meshery/meshery/pull/23288",
+      "description": "Replaces #19228, whose head branch could not be updated after a force-push. `master` already returns `StatusUnknown` on adapter deployment errors, so this keeps only the logging...",
+      "status": "Merged",
+      "date": "Nov 12, 2026",
+      "additions": 1,
+      "deletions": 1,
+      "languages": [
+        "Go",
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "test(pow_bw): cover gradient at input == 0",
+      "repo": "tenstorrent/tt-metal",
+      "url": "https://github.com/tenstorrent/tt-metal/pull/65291",
+      "description": "Follow-up to #59852, which could not be reopened after a force-push. The kernel fix in that PR is already in main, so this keeps only the regression test. The input tensor needs...",
+      "status": "Merged",
+      "date": "Nov 12, 2026",
+      "additions": 27,
+      "deletions": 0,
+      "languages": [
+        "Python",
+        "C++",
+        "C"
+      ]
+    },
+    {
+      "title": "docs(oauth): restore the client-credentials anchor the API specs link to",
+      "repo": "quran/qf-api-docs",
+      "url": "https://github.com/quran/qf-api-docs/pull/251",
+      "description": "## Summary Every generated API reference page tells new integrators to *\"get an access token\"* and links to: ``` /docs/tutorials/oidc/getting-started-with-oauth2#obtaining-oauth...",
+      "status": "Merged",
+      "date": "Nov 4, 2026",
+      "additions": 5,
+      "deletions": 2,
+      "languages": [
+        "JavaScript",
+        "TypeScript",
+        "CSS"
+      ]
+    },
+    {
+      "title": "test: make the suite runnable on a fresh clone (and add PR CI)",
+      "repo": "quran/quran-mcp",
+      "url": "https://github.com/quran/quran-mcp/pull/11",
+      "description": "Fixes #12 ## Summary `pytest` does not run on a clean checkout. Two independent causes, plus a build-gated test file, and no CI to notice any of it. ### 1. Collection crash on a...",
+      "status": "Open",
+      "date": "Nov 4, 2026",
+      "additions": 61,
+      "deletions": 1,
+      "languages": [
+        "Python",
+        "HTML",
+        "Svelte"
+      ]
+    },
+    {
+      "title": "docs: capitalise the credits section of the README",
+      "repo": "quran/quran_android",
+      "url": "https://github.com/quran/quran_android/pull/4004",
+      "description": "## Summary The Credits bullets in `README.md` started lowercase, and the sentence inside the last bullet started lowercase too. This capitalises the proper nouns (Madani, Qaloon...",
+      "status": "Open",
+      "date": "Nov 4, 2026",
+      "additions": 4,
+      "deletions": 4,
+      "languages": [
+        "Kotlin",
+        "Java"
+      ]
+    },
+    {
+      "title": "docs(python-sdk): page bookmarks with first, not page",
+      "repo": "quran/qf-api-docs",
+      "url": "https://github.com/quran/qf-api-docs/pull/250",
+      "description": "## Summary Both Python SDK examples for raw User endpoints call: ```python client.user_request(\"/bookmarks\", params={\"page\": 1}) ``` `GET /v1/bookmarks` does not accept `page`. ...",
+      "status": "Merged",
+      "date": "Nov 4, 2026",
+      "additions": 63,
+      "deletions": 2,
+      "languages": [
+        "JavaScript",
+        "TypeScript",
+        "CSS"
+      ]
+    },
+    {
+      "title": "docs(sync): require the positive sync head on the first push",
+      "repo": "quran/qf-api-docs",
+      "url": "https://github.com/quran/qf-api-docs/pull/249",
+      "description": "## Summary The Sync tutorials told clients to push their first mutation with `lastMutationAt=-1` and to read `-1` back from `GET /v1/sync` as a \"first-sync state\". Both bundled ...",
+      "status": "Merged",
+      "date": "Nov 4, 2026",
+      "additions": 100,
+      "deletions": 9,
+      "languages": [
+        "JavaScript",
+        "TypeScript",
+        "CSS"
+      ]
+    },
+    {
+      "title": "feat(dbclient): accept private CA and client certificates for engine TLS",
+      "repo": "kubeflow/semantic-operator",
+      "url": "https://github.com/kubeflow/semantic-operator/pull/44",
+      "description": "Closes #3. The engine connection could turn TLS on and skip verification, and nothing else. A cluster with an internal PKI had no way in except by disabling the check it needed....",
+      "status": "Closed",
+      "date": "Nov 4, 2026",
+      "additions": 559,
+      "deletions": 22,
+      "languages": [
+        "Go",
+        "MDX",
+        "Shell"
+      ]
+    },
+    {
+      "title": "chore(security): stop tracking playwright auth state",
+      "repo": "quran/quran.com-frontend-next",
+      "url": "https://github.com/quran/quran.com-frontend-next/pull/3365",
+      "description": "## Summary `playwright/.auth/user.json` is tracked by git (7.5 KB) even though `.gitignore` already lists it at line 69. It contains a saved browser session: 5 cookies (`at_deve...",
+      "status": "Open",
+      "date": "Nov 4, 2026",
+      "additions": 0,
+      "deletions": 73,
+      "languages": [
+        "TypeScript",
+        "SCSS",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "ci(codeql): scan production with supported action versions",
+      "repo": "quran/quran.com-frontend-next",
+      "url": "https://github.com/quran/quran.com-frontend-next/pull/3364",
+      "description": "## Summary The CodeQL workflow cannot run successfully as written: 1. `github/codeql-action/init|autobuild|analyze@v1` are retired. v1 was shut down, so the job fails during set...",
+      "status": "Open",
+      "date": "Nov 4, 2026",
+      "additions": 7,
+      "deletions": 24,
+      "languages": [
+        "TypeScript",
+        "SCSS",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "fix(env): stop shipping NODE_TLS_REJECT_UNAUTHORIZED=0 by default",
+      "repo": "quran/quran.com-frontend-next",
+      "url": "https://github.com/quran/quran.com-frontend-next/pull/3363",
+      "description": "## Summary `.env.example` shipped `NODE_TLS_REJECT_UNAUTHORIZED=0` uncommented, so anyone who follows the README (\"copy `.env.example` to `.env.local`\") runs the dev server with...",
+      "status": "Closed",
+      "date": "Nov 4, 2026",
+      "additions": 5,
+      "deletions": 1,
+      "languages": [
+        "TypeScript",
+        "SCSS",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "docs: document stale user manager trap for input-group permission fixes",
+      "repo": "cjpais/Handy",
+      "url": "https://github.com/cjpais/Handy/pull/2348",
+      "description": "I hit `permission denied opening 19 device node(s) under /dev/input` and the doc's fix (`sudo usermod -aG input`, log out, back in) didn't take. Turns out with autologin, `user@...",
+      "status": "Merged",
+      "date": "Oct 29, 2026",
+      "additions": 11,
+      "deletions": 1,
+      "languages": [
+        "Rust",
+        "TypeScript",
+        "Nix"
+      ]
+    },
+    {
+      "title": "fix(secret-references): resolve nested relative references in the referenced environment",
+      "repo": "Infisical/infisical",
+      "url": "https://github.com/Infisical/infisical/pull/9011",
+      "description": "## Context Reading a secret in the Go sidecar that pulls in an absolute reference — `${prod.URL}`, where prod's `URL` is `https://${HOST}/api` — resolved `${HOST}` from the requ...",
+      "status": "Open",
+      "date": "Oct 29, 2026",
+      "additions": 924,
+      "deletions": 114,
+      "languages": [
+        "TypeScript",
+        "Go",
+        "CSS"
+      ]
+    },
+    {
+      "title": "Use the caller's context for MCP cache-sync waits",
+      "repo": "skyhook-io/radar",
+      "url": "https://github.com/skyhook-io/radar/pull/2434",
+      "description": "I picked up #2297, whose other items the shared read planner already covers: MCP custom-resource reads report unanswered namespaces as `kind_sync_pending` while the probe retrie...",
+      "status": "Merged",
+      "date": "Oct 29, 2026",
+      "additions": 159,
+      "deletions": 1,
+      "languages": [
+        "Go",
+        "TypeScript",
+        "Shell"
+      ]
+    },
+    {
+      "title": "fix(server): apply router prefix to resource names",
+      "repo": "mcp-use/mcp-use",
+      "url": "https://github.com/mcp-use/mcp-use/pull/2972",
+      "description": "While reading through how routers apply their prefix I noticed resources were the odd one out: `include_router(router, prefix=\"math\")` registered `math_add` and `math_greeting`,...",
+      "status": "Closed",
+      "date": "Oct 29, 2026",
+      "additions": 89,
+      "deletions": 2,
+      "languages": [
+        "TypeScript",
+        "Python",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "fix(bedrock): keep dotted model names in geo-prefixed profile ids",
+      "repo": "traceloop/openllmetry",
+      "url": "https://github.com/traceloop/openllmetry/pull/4666",
+      "description": "- [x] I have added tests that cover my changes. - [ ] If adding a new instrumentation or changing an existing one, I've added screenshots from some observability platform showin...",
+      "status": "Closed",
+      "date": "Oct 29, 2026",
+      "additions": 46,
+      "deletions": 1,
+      "languages": [
+        "Python",
+        "Shell"
+      ]
+    },
+    {
+      "title": "feat(agents): add review-changes skill for pre-PR self-review",
+      "repo": "kubeflow/mcp-server",
+      "url": "https://github.com/kubeflow/mcp-server/pull/413",
+      "description": "Fixes #354 Ports the review skill from kubeflow/trainer#4201 and adapts it to this repository. ``` .agents/ ├── README.md └── skills/review-changes/ ├── SKILL.md └── agents/ # 7...",
+      "status": "Merged",
+      "date": "Oct 18, 2026",
+      "additions": 938,
+      "deletions": 0,
+      "languages": [
+        "Python",
+        "Makefile",
+        "Dockerfile"
+      ]
+    },
+    {
+      "title": "fix(trainer): match real TrainJob pod labels in the previous-log fallback",
+      "repo": "kubeflow/mcp-server",
+      "url": "https://github.com/kubeflow/mcp-server/pull/408",
+      "description": "## Description The previous-container fallback in get_training_logs can never match a real Trainer v2 pod. It lists pods under training.kubeflow.org/trainjob-name, a label that ...",
+      "status": "Closed",
+      "date": "Oct 17, 2026",
+      "additions": 214,
+      "deletions": 28,
+      "languages": [
+        "Python",
+        "Makefile",
+        "Dockerfile"
+      ]
+    },
+    {
+      "title": "fix: report configuration errors cleanly during startup",
+      "repo": "kubeflow/mcp-server",
+      "url": "https://github.com/kubeflow/mcp-server/pull/407",
+      "description": "## Description load_config() raises ValueError when clients from KUBEFLOW_MCP_CLIENTS or the config file contain no non-empty entries. serve() let that exception escape, so both...",
+      "status": "Closed",
+      "date": "Oct 17, 2026",
+      "additions": 42,
+      "deletions": 1,
+      "languages": [
+        "Python",
+        "Makefile",
+        "Dockerfile"
+      ]
+    },
+    {
+      "title": "fix: Handle clipboard write rejections in public site copy buttons",
+      "repo": "quran/quran-mcp",
+      "url": "https://github.com/quran/quran-mcp/pull/7",
+      "description": "Fixes #6 ## What Guards all six `navigator.clipboard.writeText` call sites across the public site against a missing clipboard API (`!navigator.clipboard?.writeText` → return ear...",
+      "status": "Open",
+      "date": "Oct 11, 2026",
+      "additions": 27,
+      "deletions": 7,
+      "languages": [
+        "Python",
+        "HTML",
+        "Svelte"
+      ]
+    },
+    {
+      "title": "Report truncation with limit and hasMore instead of refusing",
+      "repo": "kubeflow/semantic-operator",
+      "url": "https://github.com/kubeflow/semantic-operator/pull/33",
+      "description": "Fixes #12. ## Behavior Every query now probes one row past its effective limit (default 1000, or the explicit limit up to max 10000). Query strips the probe row and returns `lim...",
+      "status": "Closed",
+      "date": "Oct 11, 2026",
+      "additions": 248,
+      "deletions": 83,
+      "languages": [
+        "Go",
+        "MDX",
+        "Shell"
+      ]
+    },
+    {
+      "title": "chore(core): add policy category allow/deny filter tests",
+      "repo": "kubeflow/mcp-server",
+      "url": "https://github.com/kubeflow/mcp-server/pull/355",
+      "description": "Adds the three missing apply_policy_filters cases in policy_test.py: - allow with category:planning - combined allow + deny - deny with category:training Clears the leftover TOD...",
+      "status": "Merged",
+      "date": "Oct 11, 2026",
+      "additions": 48,
+      "deletions": 5,
+      "languages": [
+        "Python",
+        "Makefile",
+        "Dockerfile"
+      ]
+    },
+    {
+      "title": "rms_norm: apply epsilon in the 0-D branch",
+      "repo": "tenstorrent/tt-metal",
+      "url": "https://github.com/tenstorrent/tt-metal/pull/60220",
+      "description": "Fixes the rank-0 path reported in #59182. `ttnn::rms_norm` on a 0-D input took a special case that computed `x / |x|` and never read `epsilon`. RMSNorm over a single element is ...",
+      "status": "Closed",
+      "date": "Oct 11, 2026",
+      "additions": 34,
+      "deletions": 2,
+      "languages": [
+        "Python",
+        "C++",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(executions): replace Bootstrap ms-1 with token CSS in PrevNext",
+      "repo": "kestra-io/kestra",
+      "url": "https://github.com/kestra-io/kestra/pull/20648",
+      "description": "Closes https://github.com/kestra-io/kestra/issues/20577. ### Description Replaces the Bootstrap `ms-1` utility class on the next-execution `KsIcon` in `PrevNext.vue` with a scop...",
+      "status": "Merged",
+      "date": "Oct 10, 2026",
+      "additions": 5,
+      "deletions": 5,
+      "languages": [
+        "Java",
+        "TypeScript",
+        "Vue"
+      ]
+    },
+    {
+      "title": "Fix pow_bw gradient at input == 0: mask strictly negative inputs only",
+      "repo": "tenstorrent/tt-metal",
+      "url": "https://github.com/tenstorrent/tt-metal/pull/59852",
+      "description": "Fixes #56383 ### Problem `pow_bw` ended with: ```cpp where(ttnn::lez(input), std::numeric_limits<float>::infinity(), final_result, output_mem_config, input_grad); ``` The regist...",
+      "status": "Closed",
+      "date": "Oct 8, 2026",
+      "additions": 32,
+      "deletions": 2,
+      "languages": [
+        "Python",
+        "C++",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(ui): replace explicit any with real types in TaskRunLine.vue",
+      "repo": "kestra-io/kestra",
+      "url": "https://github.com/kestra-io/kestra/pull/20550",
+      "description": "Closes #20323. Part of #19266. ## What Replaces the 17 explicit `any`s in `TaskRunLine.vue` with real types, and removes the file from `ui/scripts/explicit-any/baseline.json` (`...",
+      "status": "Closed",
+      "date": "Oct 8, 2026",
+      "additions": 37,
+      "deletions": 26,
+      "languages": [
+        "Java",
+        "TypeScript",
+        "Vue"
+      ]
+    },
+    {
+      "title": "feat: add command code agent support",
+      "repo": "herdrdev/herdr",
+      "url": "https://github.com/herdrdev/herdr/pull/2431",
+      "description": "Adds support for the [Command Code](https://commandcode.ai/) Detection: - screen manifest for idle, working, and blocked states (trust prompt, question selectors, status row, in...",
+      "status": "Closed",
+      "date": "Aug 6, 2026",
+      "additions": 360,
+      "deletions": 4,
+      "languages": [
+        "Rust",
+        "Python",
+        "PowerShell"
+      ]
+    },
+    {
+      "title": "feat(ai-sdk): re-export @supermemory/tools/ai-sdk",
+      "repo": "supermemoryai/supermemory",
+      "url": "https://github.com/supermemoryai/supermemory/pull/1402",
+      "description": "Deprecate the duplicated implementation in @supermemory/ai-sdk (2.0.0). The package now re-exports @supermemory/tools/ai-sdk and inherits its container-scoping and coercion sema...",
+      "status": "Closed",
+      "date": "Aug 3, 2026",
+      "additions": 79,
+      "deletions": 705,
+      "languages": [
+        "TypeScript",
+        "MDX",
+        "Python"
+      ]
+    },
+    {
       "title": "fix(tools): coerce limit/offset in ai-sdk schemas",
       "repo": "supermemoryai/supermemory",
       "url": "https://github.com/supermemoryai/supermemory/pull/1202",
@@ -35,7 +569,7 @@
       "repo": "neatlogs/neatlogs",
       "url": "https://github.com/neatlogs/neatlogs/pull/12",
       "description": "## Summary I went through the codebase and found 3 bugs that will crash the library at runtime. These are not edge cases, they hit you the moment you try to use CrewAI integrati...",
-      "status": "Open",
+      "status": "Closed",
       "date": "May 19, 2026",
       "additions": 20,
       "deletions": 4,
@@ -63,10 +597,10 @@
       "repo": "kubeflow/mcp-server",
       "url": "https://github.com/kubeflow/mcp-server/pull/26",
       "description": "First thing: this is not a vibe coded AI slop PR. I have added the initial benchmark suite for trainer MCP tools as mentioned in #10 . This PR focuses only on latency benchmarks...",
-      "status": "Open",
+      "status": "Merged",
       "date": "May 18, 2026",
-      "additions": 861,
-      "deletions": 2,
+      "additions": 860,
+      "deletions": 3,
       "languages": [
         "Python",
         "Makefile",
@@ -78,14 +612,14 @@
       "repo": "potpie-ai/potpie",
       "url": "https://github.com/potpie-ai/potpie/pull/782",
       "description": "## Summary Fixes #519 This PR updates the pre-commit setup so CI runs validation-only checks and does not push automatic fixes back to pull requests. Changes made: - disabled pr...",
-      "status": "Open",
+      "status": "Closed",
       "date": "May 17, 2026",
       "additions": 105,
       "deletions": 3,
       "languages": [
         "Python",
-        "Rust",
-        "TypeScript"
+        "TypeScript",
+        "Rust"
       ]
     },
     {
@@ -95,7 +629,7 @@
       "description": "Resolves Issue #1794 Adds a dedicated **Friend Requests** tab to the Network page so incoming connection attempts are visible beyond the one-time feed/toaster notification. The ...",
       "status": "Open",
       "date": "May 12, 2026",
-      "additions": 569,
+      "additions": 577,
       "deletions": 5,
       "languages": [
         "C++",
@@ -123,13 +657,13 @@
       "repo": "meshery/meshery",
       "url": "https://github.com/meshery/meshery/pull/19228",
       "description": "Fixes #19221 **Summary:** Fixes #19221 `changeAdapterStatus` in `adapter.go` had two bugs: 1. **Swallowed errors:** When `DeployAdapter`/`UndeployAdapter` failed, the error was ...",
-      "status": "Open",
+      "status": "Closed",
       "date": "May 11, 2026",
-      "additions": 2,
-      "deletions": 1,
+      "additions": 0,
+      "deletions": 0,
       "languages": [
-        "TypeScript",
         "Go",
+        "TypeScript",
         "JavaScript"
       ]
     },
@@ -138,14 +672,14 @@
       "repo": "potpie-ai/potpie",
       "url": "https://github.com/potpie-ai/potpie/pull/763",
       "description": "## Summary Adds input validation to `get_branch_list()` and `check_public_repo()` to ensure the `repo_name` parameter follows GitHub's `owner/repo` naming conventions before mak...",
-      "status": "Open",
+      "status": "Closed",
       "date": "May 4, 2026",
       "additions": 258,
       "deletions": 1,
       "languages": [
         "Python",
-        "Rust",
-        "TypeScript"
+        "TypeScript",
+        "Rust"
       ]
     },
     {
@@ -159,8 +693,8 @@
       "deletions": 29,
       "languages": [
         "Python",
-        "Rust",
-        "TypeScript"
+        "TypeScript",
+        "Rust"
       ]
     },
     {
@@ -183,14 +717,14 @@
       "repo": "kubeflow/docs-agent",
       "url": "https://github.com/kubeflow/docs-agent/pull/202",
       "description": "## Summary This PR replaces the per-directory `requirements.txt` files with `pyproject.toml` files managed by `uv` as a workspace. The three Python components (`server`, `server...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Apr 9, 2026",
       "additions": 3500,
       "deletions": 50,
       "languages": [
         "Python",
         "JavaScript",
-        "HCL"
+        "CSS"
       ]
     },
     {
@@ -198,14 +732,14 @@
       "repo": "kubeflow/docs-agent",
       "url": "https://github.com/kubeflow/docs-agent/pull/188",
       "description": "Removed this \"*KFP Ingestion:* Create robust Kubeflow Pipelines to crawl, heavily chunk, and embed the official Kubeflow documentation directly from [kubeflow.org](https://www.k...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Mar 30, 2026",
       "additions": 0,
       "deletions": 1,
       "languages": [
         "Python",
         "JavaScript",
-        "HCL"
+        "CSS"
       ]
     },
     {
@@ -213,14 +747,14 @@
       "repo": "kubeflow/docs-agent",
       "url": "https://github.com/kubeflow/docs-agent/pull/162",
       "description": "## Summary Fixes #120 PR introduces the initial implementation of the code ingestion pipeline for the Kubeflow RAG system. The pipeline is designed to process code repositories,...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Mar 22, 2026",
       "additions": 1835,
       "deletions": 52,
       "languages": [
         "Python",
         "JavaScript",
-        "HCL"
+        "CSS"
       ]
     },
     {
@@ -235,7 +769,7 @@
       "languages": [
         "Python",
         "JavaScript",
-        "HCL"
+        "CSS"
       ]
     },
     {
@@ -273,14 +807,14 @@
       "repo": "kubeflow/docs-agent",
       "url": "https://github.com/kubeflow/docs-agent/pull/101",
       "description": "This pr is not ready for merge. I have some fixes to make. ## Summary Extends the existing Kubeflow RAG pipeline to optionally ingest GitHub Issues alongside documentation. Issu...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Mar 2, 2026",
       "additions": 165,
       "deletions": 66,
       "languages": [
         "Python",
         "JavaScript",
-        "HCL"
+        "CSS"
       ]
     },
     {
@@ -288,14 +822,14 @@
       "repo": "kubeflow/docs-agent",
       "url": "https://github.com/kubeflow/docs-agent/pull/50",
       "description": "## Summary Fixes #51 The core value of the docs-agent is retrieving the exact context needed to augment Llama 3.1-8B. If the retrieved chunks miss the nuance of the user's query...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Feb 22, 2026",
       "additions": 106,
       "deletions": 53,
       "languages": [
         "Python",
         "JavaScript",
-        "HCL"
+        "CSS"
       ]
     },
     {
@@ -303,14 +837,14 @@
       "repo": "kubeflow/docs-agent",
       "url": "https://github.com/kubeflow/docs-agent/pull/35",
       "description": "#36 ### What Adds automated CI/CD workflows and local developer tooling to the repository. ### Why The repo had no automated quality checks. Contributors could push broken code,...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Feb 15, 2026",
       "additions": 170,
       "deletions": 0,
       "languages": [
         "Python",
         "JavaScript",
-        "HCL"
+        "CSS"
       ]
     },
     {
@@ -318,14 +852,14 @@
       "repo": "kubeflow/docs-agent",
       "url": "https://github.com/kubeflow/docs-agent/pull/33",
       "description": "## Replace MinIO with SeaweedFS as Milvus object storage backend Fixes #34 ### What This PR swaps out the MinIO sidecar container in the Milvus deployment with SeaweedFS. Both p...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Feb 14, 2026",
       "additions": 126,
       "deletions": 0,
       "languages": [
         "Python",
         "JavaScript",
-        "HCL"
+        "CSS"
       ]
     },
     {
@@ -340,7 +874,7 @@
       "languages": [
         "Python",
         "JavaScript",
-        "HCL"
+        "CSS"
       ]
     },
     {
@@ -355,7 +889,7 @@
       "languages": [
         "Python",
         "JavaScript",
-        "HCL"
+        "CSS"
       ]
     },
     {
@@ -378,14 +912,14 @@
       "repo": "kubeflow/pipelines",
       "url": "https://github.com/kubeflow/pipelines/pull/12746",
       "description": "Fixes #11947 ## Summary This PR implements the `kfp ui` command, enabling users to explore the Kubeflow Pipelines (KFP) frontend locally without requiring a Kubernetes cluster. ...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Jan 31, 2026",
       "additions": 140,
       "deletions": 3,
       "languages": [
         "Python",
-        "TypeScript",
-        "Go"
+        "Go",
+        "TypeScript"
       ]
     },
     {
@@ -395,8 +929,8 @@
       "description": "<!-- Thanks for sending a pull request! Here are some tips for you: 1. If this is your first time, check our contributor guidelines: https://www.kubeflow.org/docs/about/contribu...",
       "status": "Open",
       "date": "Jan 30, 2026",
-      "additions": 112,
-      "deletions": 4,
+      "additions": 390,
+      "deletions": 0,
       "languages": [
         "Python",
         "Shell",
@@ -415,7 +949,7 @@
       "languages": [
         "Python",
         "JavaScript",
-        "HCL"
+        "CSS"
       ]
     },
     {
@@ -430,7 +964,7 @@
       "languages": [
         "Python",
         "JavaScript",
-        "HCL"
+        "CSS"
       ]
     },
     {
@@ -445,7 +979,7 @@
       "languages": [
         "Python",
         "JavaScript",
-        "HCL"
+        "CSS"
       ]
     },
     {
@@ -459,8 +993,8 @@
       "deletions": 8,
       "languages": [
         "Python",
-        "TypeScript",
-        "Go"
+        "Go",
+        "TypeScript"
       ]
     },
     {
@@ -483,7 +1017,7 @@
       "repo": "kubeflow/katib",
       "url": "https://github.com/kubeflow/katib/pull/2607",
       "description": "<!-- Thanks for sending a pull request! Here are some tips for you: 1. If this is your first time, check our contributor guidelines https://www.kubeflow.org/docs/about/contribut...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Jan 28, 2026",
       "additions": 123,
       "deletions": 3,
@@ -498,7 +1032,7 @@
       "repo": "kubeflow/katib",
       "url": "https://github.com/kubeflow/katib/pull/2604",
       "description": "<!-- Thanks for sending a pull request! Here are some tips for you: 1. If this is your first time, check our contributor guidelines https://www.kubeflow.org/docs/about/contribut...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Jan 26, 2026",
       "additions": 57,
       "deletions": 46,
@@ -586,7 +1120,7 @@
       "repo": "meta-llama/synthetic-data-kit",
       "url": "https://github.com/meta-llama/synthetic-data-kit/pull/78",
       "description": "## Description Add Gemini support and python-dotenv Fixes #44 ## Type of change Please non-releavant options - [x] New feature (non-breaking change which adds functionality)",
-      "status": "Open",
+      "status": "Closed",
       "date": "Oct 23, 2025",
       "additions": 56,
       "deletions": 4,
@@ -712,8 +1246,8 @@
       "deletions": 0,
       "languages": [
         "Python",
-        "Go",
-        "TypeScript"
+        "TypeScript",
+        "Go"
       ]
     },
     {
@@ -757,8 +1291,8 @@
       "deletions": 0,
       "languages": [
         "Python",
-        "Jupyter Notebook",
-        "CSS"
+        "CSS",
+        "Makefile"
       ]
     },
     {
@@ -777,8 +1311,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-07-30T08:32:16.223Z",
-  "total": 52,
-  "open": 19,
-  "merged": 9
+  "lastUpdated": "2026-11-30T18:46:02.569Z",
+  "total": 88,
+  "open": 14,
+  "merged": 22
 }

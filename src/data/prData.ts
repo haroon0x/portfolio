@@ -22,6 +22,38 @@ export interface PRData {
 
 let dataRequest: Promise<PRData> | null = null;
 
+export function curatePRData(data: PRData): PRData {
+  const outcomes = new Map<string, { merged: number; open: number }>();
+
+  for (const pr of data.prs) {
+    const owner = pr.repo.split('/')[0].toLocaleLowerCase();
+    const outcome = outcomes.get(owner) ?? { merged: 0, open: 0 };
+    if (pr.status === 'Merged') outcome.merged += 1;
+    if (pr.status === 'Open') outcome.open += 1;
+    outcomes.set(owner, outcome);
+  }
+
+  const showcasedOrganizations = new Set(
+    Array.from(outcomes.entries())
+      .filter(([, outcome]) => outcome.merged > 0 || outcome.open > 0)
+      .map(([owner]) => owner),
+  );
+
+  if (outcomes.size === showcasedOrganizations.size) return data;
+
+  const prs = data.prs.filter((pr) =>
+    showcasedOrganizations.has(pr.repo.split('/')[0].toLocaleLowerCase()),
+  );
+
+  return {
+    ...data,
+    prs,
+    total: prs.length,
+    merged: prs.filter((pr) => pr.status === 'Merged').length,
+    open: prs.filter((pr) => pr.status === 'Open').length,
+  };
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
 }

@@ -1,2 +1,3 @@
 - Do not commit or add the resume html file
 - the website should be highly mobile friendly and responsive.
+- Read systems.md for the codebase map (architecture, data flow, where things live, gotchas) before changing code.

@@ -7,10 +7,11 @@ import Hero from '../components/Hero';
 import OpenSourceProof from '../components/OpenSourceProof';
 import Work from '../components/Work';
 import { Section } from '../ds';
+import type { PRData } from '../data/prData';
 
 const sectionHashes = new Set(['#hero', '#work', '#about']);
 
-export default function Home() {
+export default function Home({ initialData }: { initialData?: PRData }) {
   const { hash } = useLocation();
   const shouldReduceMotion = useReducedMotion();
 
@@ -37,7 +38,7 @@ export default function Home() {
         speed={1.1}
       />
       <div className="mx-auto w-full max-w-[72rem]">
-        <OpenSourceProof />
+        <OpenSourceProof initialData={initialData} />
       </div>
       <DitherBand
         scene="plasma"
@@ -45,6 +46,7 @@ export default function Home() {
         label="Signal / field"
         caption="Move the pointer"
         interactive
+        fps={30}
       />
       <div className="mx-auto w-full max-w-[72rem]">
         <Work />

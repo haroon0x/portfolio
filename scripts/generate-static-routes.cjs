@@ -111,9 +111,10 @@ function buildRouteHtml(source, route, content, prData) {
   const description = escapeHtml(route.description);
   const canonical = escapeHtml(route.canonical);
   const robots = escapeHtml(route.robots);
-  const serializedPRData = route.pathname === '/pull-requests'
-    ? JSON.stringify(prData).replaceAll('<', '\\u003c')
-    : '';
+  // Hydration data powers the home-page proof strip and the
+  // pull-requests archive; embed it on every route so SSR counts
+  // render immediately instead of flashing "--" placeholders.
+  const serializedPRData = JSON.stringify(prData).replaceAll('<', '\\u003c');
   let html = source;
 
   html = replaceRequired(html, /<title>[\s\S]*?<\/title>/i, `<title>${title}</title>`, 'title');

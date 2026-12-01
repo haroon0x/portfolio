@@ -14,11 +14,8 @@ export default function Footer() {
   return (
     <footer id="contact" className="dither-ground border-t border-border bg-surface">
       <div className="border-b border-border">
-        <div className="h-[clamp(5rem,9vw,8rem)]">
-          <DitherField scene="bloom" palette="mono" pixelSize={3} speed={0.9} levels={4} />
-        </div>
         <div className="h-[clamp(7rem,14vw,12rem)] bg-background">
-          <DitherField scene="stars" palette="mono" pixelSize={3} speed={1.2} levels={3} />
+          <DitherField scene="stars" palette="mono" pixelSize={3} speed={1.2} levels={3} fps={30} />
         </div>
       </div>
       <div className="mx-auto w-full max-w-[72rem]">

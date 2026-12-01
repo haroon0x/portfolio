@@ -67,7 +67,7 @@ export default {
         slow: '500ms',
       },
       transitionTimingFunction: {
-        out: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        out: 'cubic-bezier(0.175, 0.885, 0.32, 1.06)',
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
