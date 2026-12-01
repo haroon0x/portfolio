@@ -4,7 +4,8 @@ import AxeBuilder from '@axe-core/playwright';
 test.describe('core routes', () => {
   test('home renders and has no critical accessibility violations', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByText(/i'm haroon, an engineer focused on/i)).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /muhammed haroon is an ai engineer/i })).toBeAttached();
+    await expect(page.getByRole('button', { name: /projects/i })).toBeVisible();
     await page.waitForTimeout(1400);
     await page.addStyleTag({
       content: `
@@ -43,7 +44,7 @@ test.describe('core routes', () => {
     await page.getByRole('button', { name: /open menu/i }).click();
     const navigation = page.getByRole('navigation', { name: /mobile navigation/i });
     await expect(navigation).toBeVisible();
-    await navigation.getByRole('link', { name: /pull requests/i }).click();
+    await navigation.getByRole('link', { name: /open source/i }).click();
     await expect(page.getByRole('heading', { name: /open source contributions/i })).toBeVisible();
   });
 
@@ -61,6 +62,16 @@ test.describe('core routes', () => {
     expect(fav.ok()).toBeTruthy();
     const og = await page.request.get('/og-card.png');
     expect(og.ok()).toBeTruthy();
+  });
+
+  test('agent context is served', async ({ request }) => {
+    const index = await request.get('/llms.txt');
+    expect(index.ok()).toBeTruthy();
+    expect(await index.text()).toContain('you found him');
+
+    const full = await request.get('/llms-full.txt');
+    expect(full.ok()).toBeTruthy();
+    expect(await full.text()).toMatch(/transactional outbox/i);
   });
 
   test('pull requests page has no critical accessibility violations', async ({ page }) => {

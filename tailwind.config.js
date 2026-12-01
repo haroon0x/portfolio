@@ -43,9 +43,9 @@ export default {
         'quote':      ['clamp(1.7rem, 3.2vw, 3.75rem)', { lineHeight: '1.08', letterSpacing: '-0.04em' }],
         'quote-lead': ['clamp(2.35rem, 5.4vw, 6.5rem)', { lineHeight: '0.94', letterSpacing: '-0.055em' }],
         'lead':       ['clamp(1.125rem, 1.4vw, 1.25rem)', { lineHeight: '1.75' }],
-        'label-xs':   ['0.66rem', { lineHeight: '1' }],
-        'label':      ['0.7rem',  { lineHeight: '1.25' }],
-        'label-lg':   ['0.75rem', { lineHeight: '1.25' }],
+        'label-xs':   ['0.7rem',  { lineHeight: '1' }],
+        'label':      ['0.72rem', { lineHeight: '1.25' }],
+        'label-lg':   ['0.8rem',  { lineHeight: '1.25' }],
       },
       letterSpacing: {
         'label-tight': '0.1em',

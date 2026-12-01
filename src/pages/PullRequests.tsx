@@ -357,18 +357,19 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
   );
 
   return (
-    <Section as="main" id="main-content" className="min-h-[100svh] bg-background pb-24 pt-32 sm:pb-32 sm:pt-40 lg:pb-40">
+    <div className="mx-auto w-full max-w-[72rem]">
+      <Section as="main" id="main-content" className="min-h-[100svh] pb-24 pt-32 sm:pb-32 sm:pt-40 lg:pb-40">
       <header className="max-w-5xl">
         <Heading level={1} size="display">
           Open source contributions
         </Heading>
-        <Text size="lead" className="mt-8 max-w-3xl">
-          Pull requests across infrastructure, developer tooling, machine learning, and the open-source systems behind them.
+        <Text size="lead" className="mt-8 max-w-2xl">
+          Pull requests across Kubeflow, Supermemory, Gemma Facet, and other systems I use.
         </Text>
       </header>
 
       {data && !loading && (
-        <dl className="mt-14 grid grid-cols-2 border-y border-border sm:mt-20 md:grid-cols-5">
+        <dl className="mt-14 grid grid-cols-2 border-y border-border sm:mt-20 md:grid-cols-4">
           <StatDefinition
             label="Total"
             value={data.total}
@@ -390,13 +391,7 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
             label="Organizations"
             value={organizations.length}
             tone="accent"
-            className="border-b border-border py-6 pl-5 md:border-b-0 md:border-r md:px-6"
-          />
-          <StatDefinition
-            label="Merge rate"
-            value={`${data.total ? Math.round((data.merged / data.total) * 100) : 0}%`}
-            tone="accent"
-            className="col-span-2 py-6 md:col-span-1 md:px-6 md:last:pr-0"
+            className="border-b border-border py-6 pl-5 md:border-b-0 md:px-6"
           />
         </dl>
       )}
@@ -436,26 +431,21 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
 
       {data && !loading && (
         <section aria-labelledby="organization-index-title" className="mt-16 scroll-mt-28 sm:mt-24">
-          <div className="grid gap-8 border-b border-border pb-9 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.55fr)] lg:items-end lg:gap-16">
-            <div>
-              <h2 id="organization-index-title" className="max-w-3xl text-title font-medium leading-[0.92] tracking-[-0.055em] text-text-primary">
-                Where the work landed.
-              </h2>
-            </div>
-            <div className="lg:pb-1">
-              <p className="max-w-xl text-base leading-7 text-text-secondary sm:text-lg sm:leading-8">
-                An organization-level view of contribution depth, repository reach, and current outcomes. Select one to inspect its complete record.
-              </p>
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6 border-b border-border pb-9">
+            <h2 id="organization-index-title" className="max-w-3xl text-title font-medium leading-[0.92] tracking-[-0.055em] text-text-primary">
+              Where the work landed.
+            </h2>
+            <div className="flex flex-col items-start gap-4 sm:items-end">
               <button
         type="button"
                 onClick={() => selectOrganization(null)}
                 aria-pressed={!activeOrganization}
-                className={`mt-6 inline-flex min-h-11 items-center gap-3 rounded-control border px-4 font-mono text-label uppercase tracking-label transition-[border-color,background-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] ${!activeOrganization ? 'border-accent bg-accent-muted text-accent' : 'border-border text-text-secondary hover:border-accent hover:text-accent'}`}
+                className={`inline-flex min-h-11 items-center gap-3 rounded-control border px-4 font-mono text-label uppercase tracking-label transition-[border-color,background-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] ${!activeOrganization ? 'border-accent bg-accent-muted text-accent' : 'border-border text-text-secondary hover:border-accent hover:text-accent'}`}
               >
                 All organizations
                 <span className="tabular-nums">{data.total.toString().padStart(2, '0')} PRs</span>
               </button>
-              <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-label uppercase tracking-label-tight text-text-muted">
+              <p className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-label uppercase tracking-label-tight text-text-muted">
                 <span className="text-status-merged">M / merged</span>
                 <span className="text-status-open">O / open</span>
                 <span className="text-status-closed">C / closed</span>
@@ -765,7 +755,8 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
           </div>
         )}
       </section>
-    </Section>
+      </Section>
+    </div>
   );
 };
 

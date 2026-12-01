@@ -12,8 +12,8 @@ const routes = [
   {
     path: '',
     pathname: '/',
-    title: 'Muhammed Haroon | Independent Engineer & Builder',
-    description: 'Muhammed Haroon is an independent engineer building reliable systems and ambitious products.',
+    title: 'Muhammed Haroon | AI Engineer',
+    description: 'Muhammed Haroon is an AI engineer in India building on-device memory, retrieval, and agent infrastructure.',
     canonical: 'https://haroon0x.dev/',
     schemaType: 'ProfilePage',
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
@@ -22,7 +22,7 @@ const routes = [
     path: 'pull-requests',
     pathname: '/pull-requests',
     title: 'Open-Source Contributions | Muhammed Haroon',
-    description: "Explore Muhammed Haroon's open-source contributions across infrastructure, developer tools, and AI systems.",
+    description: "Open-source pull requests from Muhammed Haroon across Kubeflow, Supermemory, Gemma Facet, and other systems.",
     canonical: 'https://haroon0x.dev/pull-requests',
     schemaType: 'CollectionPage',
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
@@ -30,8 +30,8 @@ const routes = [
   {
     path: 'blog',
     pathname: '/blog',
-    title: 'Writing | Muhammed Haroon',
-    description: 'Technical essays and engineering notes from Muhammed Haroon on building reliable systems, open source, and AI products.',
+    title: 'Notes | Muhammed Haroon',
+    description: 'Notes from Muhammed Haroon. No entries published yet.',
     canonical: 'https://haroon0x.dev/blog',
     schemaType: 'Blog',
     robots: 'noindex, follow',
@@ -44,7 +44,7 @@ const personSchema = {
   name: 'Muhammed Haroon',
   alternateName: 'haroon0x',
   url: `${siteOrigin}/`,
-  jobTitle: 'Independent Engineer & Builder',
+  jobTitle: 'AI Engineer',
   sameAs: [
     'https://github.com/haroon0x',
     'https://linkedin.com/in/muhammed-haroon-0399962b8',
@@ -64,7 +64,7 @@ const websiteSchema = {
   '@id': `${siteOrigin}/#website`,
   url: `${siteOrigin}/`,
   name: 'Muhammed Haroon',
-  description: 'Muhammed Haroon is an independent engineer building reliable systems and ambitious products.',
+  description: 'Muhammed Haroon is an AI engineer in India building on-device memory, retrieval, and agent infrastructure.',
   publisher: { '@id': `${siteOrigin}/#person` },
   inLanguage: 'en',
 };

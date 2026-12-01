@@ -5,21 +5,24 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b0b0a" />
-  <title>Muhammed Haroon | Independent Engineer & Builder</title>
+  <meta name="theme-color" content="#070706" />
+  <meta name="color-scheme" content="dark" />
+  <title>Muhammed Haroon | AI Engineer</title>
   <meta name="description"
-    content="Muhammed Haroon is an independent engineer building reliable systems and ambitious products." />
+    content="Muhammed Haroon is an AI engineer in India building on-device memory, retrieval, and agent infrastructure." />
   <link rel="canonical" href="https://haroon0x.dev/" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="Muhammed Haroon" />
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+  <link rel="alternate" type="text/plain" href="/llms-full.txt" title="llms-full.txt" />
   <link rel="me" href="https://github.com/haroon0x" />
   <link rel="me" href="https://linkedin.com/in/muhammed-haroon-0399962b8" />
   <link rel="me" href="https://x.com/skywalkerr0x" />
   <!-- Open Graph -->
-  <meta property="og:title" content="Muhammed Haroon | Independent Engineer & Builder" />
+  <meta property="og:title" content="Muhammed Haroon | AI Engineer" />
   <meta property="og:description"
-    content="Muhammed Haroon is an independent engineer building reliable systems and ambitious products." />
+    content="Muhammed Haroon is an AI engineer in India building on-device memory, retrieval, and agent infrastructure." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Muhammed Haroon" />
   <meta property="og:locale" content="en_US" />
@@ -27,17 +30,17 @@
   <meta property="og:image" content="https://haroon0x.dev/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Muhammed Haroon, independent engineer and builder" />
+  <meta property="og:image:alt" content="Muhammed Haroon, AI engineer" />
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Muhammed Haroon | Independent Engineer & Builder" />
+  <meta name="twitter:title" content="Muhammed Haroon | AI Engineer" />
   <meta name="twitter:description"
-    content="Muhammed Haroon is an independent engineer building reliable systems and ambitious products." />
+    content="Muhammed Haroon is an AI engineer in India building on-device memory, retrieval, and agent infrastructure." />
   <meta name="twitter:image" content="https://haroon0x.dev/og-card.png" />
-  <meta name="twitter:image:alt" content="Muhammed Haroon, independent engineer and builder" />
+  <meta name="twitter:image:alt" content="Muhammed Haroon, AI engineer" />
   <meta name="twitter:creator" content="@skywalkerr0x" />
   <script id="structured-data" type="application/ld+json">
-    {"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://haroon0x.dev/#person","name":"Muhammed Haroon","alternateName":"haroon0x","url":"https://haroon0x.dev/","jobTitle":"Independent Engineer & Builder","sameAs":["https://github.com/haroon0x","https://linkedin.com/in/muhammed-haroon-0399962b8","https://x.com/skywalkerr0x"],"knowsAbout":["Artificial intelligence","Machine learning","Developer tools","Distributed systems","Open-source software"]},{"@type":"WebSite","@id":"https://haroon0x.dev/#website","url":"https://haroon0x.dev/","name":"Muhammed Haroon","description":"Muhammed Haroon is an independent engineer building reliable systems and ambitious products.","publisher":{"@id":"https://haroon0x.dev/#person"},"inLanguage":"en"},{"@type":"ProfilePage","@id":"https://haroon0x.dev/#webpage","url":"https://haroon0x.dev/","name":"Muhammed Haroon | Independent Engineer & Builder","description":"Muhammed Haroon is an independent engineer building reliable systems and ambitious products.","isPartOf":{"@id":"https://haroon0x.dev/#website"},"mainEntity":{"@id":"https://haroon0x.dev/#person"},"inLanguage":"en"}]}
+    {"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://haroon0x.dev/#person","name":"Muhammed Haroon","alternateName":"haroon0x","url":"https://haroon0x.dev/","jobTitle":"AI Engineer","sameAs":["https://github.com/haroon0x","https://linkedin.com/in/muhammed-haroon-0399962b8","https://x.com/skywalkerr0x"],"knowsAbout":["Artificial intelligence","Machine learning","Developer tools","Distributed systems","Open-source software"]},{"@type":"WebSite","@id":"https://haroon0x.dev/#website","url":"https://haroon0x.dev/","name":"Muhammed Haroon","description":"Muhammed Haroon is an AI engineer in India building on-device memory, retrieval, and agent infrastructure.","publisher":{"@id":"https://haroon0x.dev/#person"},"inLanguage":"en"},{"@type":"ProfilePage","@id":"https://haroon0x.dev/#webpage","url":"https://haroon0x.dev/","name":"Muhammed Haroon | AI Engineer","description":"Muhammed Haroon is an AI engineer in India building on-device memory, retrieval, and agent infrastructure.","isPartOf":{"@id":"https://haroon0x.dev/#website"},"mainEntity":{"@id":"https://haroon0x.dev/#person"},"inLanguage":"en"}]}
   </script>
   <!-- Self-hosted fonts: no third-party origin before first paint -->
   <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin.woff2" crossorigin />
@@ -51,21 +54,6 @@
     gtag('js', new Date());
 
     gtag('config', 'G-EHVPNSB7K1');
-  </script>
-  <!-- Inline theme detection to prevent flash -->
-  <script>
-    (function () {
-      const stored = localStorage.getItem('portfolio-theme');
-      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-      const light = stored === 'light' || (stored !== 'dark' && prefersLight);
-      if (light) {
-        document.documentElement.classList.remove('theme-dark');
-        document.documentElement.classList.add('theme-light');
-        document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f2f0ea');
-      } else {
-        document.documentElement.classList.add('theme-dark');
-      }
-    })();
   </script>
 </head>
 

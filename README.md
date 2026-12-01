@@ -1,12 +1,12 @@
 # haroon0x Portfolio
 
-Muhammed Haroon's portfolio as an independent engineer building reliable systems and ambitious products.
+Muhammed Haroon's portfolio as an AI engineer working on on-device memory, retrieval, and agent infrastructure.
 
 ## What is included
 
 - A responsive React, TypeScript, Vite, and Tailwind CSS frontend
 - Framer Motion transitions with reduced-motion support
-- A dark and light theme controlled by global semantic design tokens
+- A single near-black theme controlled by global semantic design tokens
 - Static pull-request data discovered by GitHub author search and presented on a dedicated route
 
 ## Selected work

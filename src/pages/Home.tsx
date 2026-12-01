@@ -36,7 +36,9 @@ export default function Home() {
         pixelSize={3}
         speed={1.1}
       />
-      <OpenSourceProof />
+      <div className="mx-auto w-full max-w-[72rem]">
+        <OpenSourceProof />
+      </div>
       <DitherBand
         scene="plasma"
         palette="accent"
@@ -44,17 +46,21 @@ export default function Home() {
         caption="Move the pointer"
         interactive
       />
-      <Work />
-      <Section as="div" className="pb-24 pt-4 sm:pb-32">
-        <DitherPlate
-          scene="terrain"
-          palette="mono"
-          index="Fig. 01"
-          caption="Terrain, drawn one pixel at a time in your browser."
-          pixelSize={2}
-          speed={0.7}
-        />
-      </Section>
+      <div className="mx-auto w-full max-w-[72rem]">
+        <Work />
+      </div>
+      <div className="mx-auto w-full max-w-[72rem]">
+        <Section as="div" className="pb-24 pt-4 sm:pb-32">
+          <DitherPlate
+            scene="terrain"
+            palette="mono"
+            index="Fig. 01"
+            caption="Terrain, drawn one pixel at a time in your browser."
+            pixelSize={2}
+            speed={0.7}
+          />
+        </Section>
+      </div>
     </main>
   );
 }

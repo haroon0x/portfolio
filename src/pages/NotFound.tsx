@@ -2,7 +2,8 @@ import { ActionLink, Heading, MonoLabel, Section, Text } from '../ds';
 
 export default function NotFound() {
   return (
-    <Section as="main" id="main-content" className="flex min-h-[100svh] items-center pt-28 sm:pt-32">
+    <div className="mx-auto w-full max-w-[72rem]">
+      <Section as="main" id="main-content" className="flex min-h-[100svh] items-center pt-28 sm:pt-32">
       <div className="w-full border-y border-border py-14 sm:py-20">
         <MonoLabel as="p" tracking="widest">
           Error 404
@@ -20,6 +21,7 @@ export default function NotFound() {
           <ActionLink to="/pull-requests">Open-source contributions</ActionLink>
         </div>
       </div>
-    </Section>
+      </Section>
+    </div>
   );
 }

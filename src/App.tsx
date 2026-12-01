@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'framer-motion';
-import { ThemeProvider } from './contexts/ThemeContext';
 import ScrollProgress from './components/ScrollProgress';
 import AppErrorBoundary from './components/AppErrorBoundary';
 import Header from './components/Header';
@@ -27,7 +26,7 @@ const PERSON_SCHEMA = {
   name: 'Muhammed Haroon',
   alternateName: 'haroon0x',
   url: `${SITE_ORIGIN}/`,
-  jobTitle: 'Independent Engineer & Builder',
+  jobTitle: 'AI Engineer',
   sameAs: [
     'https://github.com/haroon0x',
     'https://linkedin.com/in/muhammed-haroon-0399962b8',
@@ -47,27 +46,27 @@ const WEBSITE_SCHEMA = {
   '@id': `${SITE_ORIGIN}/#website`,
   url: `${SITE_ORIGIN}/`,
   name: 'Muhammed Haroon',
-  description: 'Muhammed Haroon is an independent engineer building reliable systems and ambitious products.',
+  description: 'Muhammed Haroon is an AI engineer in India building on-device memory, retrieval, and agent infrastructure.',
   publisher: { '@id': `${SITE_ORIGIN}/#person` },
   inLanguage: 'en',
 };
 
 const ROUTE_METADATA: Record<string, RouteMetadata> = {
   '/': {
-    title: 'Muhammed Haroon | Independent Engineer & Builder',
-    description: 'Muhammed Haroon is an independent engineer building reliable systems and ambitious products.',
+    title: 'Muhammed Haroon | AI Engineer',
+    description: 'Muhammed Haroon is an AI engineer in India building on-device memory, retrieval, and agent infrastructure.',
     schemaType: 'ProfilePage',
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   },
   '/pull-requests': {
     title: 'Open-Source Contributions | Muhammed Haroon',
-    description: "Explore Muhammed Haroon's open-source contributions across infrastructure, developer tools, and AI systems.",
+    description: "Open-source pull requests from Muhammed Haroon across Kubeflow, Supermemory, Gemma Facet, and other systems.",
     schemaType: 'CollectionPage',
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   },
   '/blog': {
-    title: 'Writing | Muhammed Haroon',
-    description: 'Technical essays and engineering notes from Muhammed Haroon on building reliable systems, open source, and AI products.',
+    title: 'Notes | Muhammed Haroon',
+    description: 'Notes from Muhammed Haroon. No entries published yet.',
     schemaType: 'Blog',
     robots: 'noindex, follow',
   },
@@ -194,11 +193,7 @@ function AppShell({ initialPRData }: { initialPRData?: PRData }) {
 }
 
 export function AppContent({ initialPRData }: { initialPRData?: PRData }) {
-  return (
-    <ThemeProvider>
-      <AppShell initialPRData={initialPRData} />
-    </ThemeProvider>
-  );
+  return <AppShell initialPRData={initialPRData} />;
 }
 
 function App({ initialPRData }: { initialPRData?: PRData }) {

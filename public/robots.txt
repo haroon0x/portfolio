@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# Agent-facing context
+# https://haroon0x.dev/llms.txt
+# https://haroon0x.dev/llms-full.txt
+
 Sitemap: https://haroon0x.dev/sitemap.xml

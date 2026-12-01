@@ -30,7 +30,12 @@ counts, timestamps — is uppercase JetBrains Mono with wide tracking. Prose is 
 **Motion confirms, never decorates.** One easing curve, three durations, and a press affordance on
 everything clickable. Entry animation is reveal-on-scroll only.
 
-**Light is authored, not derived.** The light theme is a separate palette, not a filter over dark.
+**One theme, black.** The site is authored in a single near-black palette. No light mode, no inverted
+sections, no theme control. The page is the dark room.
+
+**Scale and sequence, not costume.** The page borrows the long route and the reveal from epic, not its props.
+The Odyssey is a reference for monumental type, numbered stages, and a record that accumulates; no laurels,
+Greek type, or hero-journey copy. The work index reads as a passage, not a pitch deck.
 
 ---
 
@@ -38,30 +43,28 @@ everything clickable. Entry animation is reveal-on-scroll only.
 
 Stored as space-separated RGB channels so Tailwind can apply alpha (`bg-surface/90`, `text-accent/60`).
 
-| Token | Dark | Light | Use |
-|---|---|---|---|
-| `background` | `11 11 10` | `242 240 234` | page ground |
-| `surface` | `20 20 18` | `249 248 244` | hover fills, footer |
-| `surface-strong` | `29 29 26` | `255 255 252` | menu sheets, skeletons |
-| `border` | `61 60 56` | `201 196 187` | every hairline |
-| `border-strong` | `96 93 86` | `142 136 127` | emphasis rules, meters |
-| `text-primary` | `242 240 234` | `21 20 18` | headings, body |
-| `text-secondary` | `181 177 169` | `83 80 75` | supporting copy |
-| `text-muted` | `147 143 136` | `104 100 93` | labels, metadata |
-| `accent` | `240 74 48` | `169 45 25` | the one brand colour |
-| `accent-hover` | `255 96 70` | `137 34 18` | — |
-| `accent-muted` | `48 22 18` | `250 225 219` | pressed chip fill |
-| `accent-foreground` | `11 11 10` | `255 255 255` | text on accent |
-| `status-open` | `94 203 130` | `22 108 60` | open pull requests |
-| `status-merged` | `182 145 255` | `105 67 166` | merged pull requests |
-| `status-closed` | `248 113 113` | `174 48 48` | closed pull requests |
+| Token | Value | Use |
+|---|---|---|
+| `background` | `7 7 6` | page ground |
+| `surface` | `16 15 14` | hover fills, footer |
+| `surface-strong` | `24 23 21` | menu sheets, skeletons |
+| `border` | `61 60 56` | every hairline |
+| `border-strong` | `96 93 86` | emphasis rules, meters |
+| `text-primary` | `242 240 234` | headings, body |
+| `text-secondary` | `181 177 169` | supporting copy |
+| `text-muted` | `147 143 136` | labels, metadata |
+| `accent` | `240 74 48` | the one brand colour |
+| `accent-hover` | `255 96 70` | hover state |
+| `accent-muted` | `48 22 18` | pressed chip fill |
+| `accent-foreground` | `7 7 6` | text on accent |
+| `status-open` | `94 203 130` | open pull requests |
+| `status-merged` | `182 145 255` | merged pull requests |
+| `status-closed` | `248 113 113` | closed pull requests |
 
-Accent darkens from `240 74 48` to `169 45 25` in light so it keeps contrast on paper-white. Status colours
-are reserved for pull-request state — never generic success or error.
+Status colours are reserved for pull-request state, never generic success or error. The accent is the only
+other colour on the page.
 
-Theme switching adds `.theme-transition` to `<html>` for 350ms, which transitions `background-color` and
-`border-color` across the whole tree. `body` separately transitions its own `background-color` and `color`
-over 300ms, so text crossfades while surfaces and hairlines do.
+`<html>` carries `theme-dark`. The CSS variables resolve once; nothing switches them at runtime.
 
 ---
 
@@ -96,13 +99,19 @@ Every size is a `clamp()` carrying its own line-height and tracking, so a headin
 Tracking tightens as size grows — from -0.025em at sub-head to -0.07em at `mega`. That is the rule behind
 the numbers: large type needs negative tracking to stop looking loose.
 
+The home uses the display face uppercase for the Projects and About headings. The hero carries no display
+name: the hands are the headline, and the name lives in the header wordmark and the accessible H1. The second
+clause sits in `text-muted`, so the sentence has two tones without another size. The project grid uses
+compact mono indices and 2rem titles; the Projects heading is the only display marker. This is the only place
+the type gets loud.
+
 ### Label scale
 
 | Token | Size | Used for |
 |---|---|---|
-| `text-label-xs` | 0.66rem | header chrome, clock, nav |
-| `text-label` | 0.7rem | the default label |
-| `text-label-lg` | 0.75rem | action links, mobile nav |
+| `text-label-xs` | 0.7rem | header chrome, flow numbers, compact meta |
+| `text-label` | 0.72rem | the default label |
+| `text-label-lg` | 0.8rem | action links, mobile nav |
 
 ### Tracking
 
@@ -120,17 +129,25 @@ scale is four:
 
 ## Layout
 
-The page shell is one token pair, applied by `Section`:
+The site is one centered column. Each route wraps its content in `mx-auto w-full max-w-[72rem]`; the header,
+footer, home, archive, notes, and not-found pages all share that edge. `Section` owns the padding inside it:
 
 ```
-mx-auto max-w-[96rem]          width
+mx-auto w-full max-w-[72rem]   page column
 safe-x sm:px-8 lg:px-12        gutters, respecting env(safe-area-inset-*)
 ```
+
+The header is a fixed 72/80px bar whose inner nav sits inside the same 72rem column. The hero is the one
+full-bleed composition: two transparent hand cutouts are the ground, and the role, availability, and links sit
+in the 72rem column, bottom-left on desktop and top-left on mobile. The name is the header wordmark and the
+accessible H1; it is not repeated in the hero. The work section is a two-column index of all 11 projects at
+equal weight, with no featured split. The Projects and About headings are uppercase display, with the second
+clause in text-muted. The orange bands break the column full-bleed.
 
 Rhythm scale for the few places that need fixed steps: `1u` 4px, `4u` 16px, `9u` 36px.
 
 Radius: `rounded-panel` and `rounded-control`, both `0px` today.
-Shadow: `shadow-panel` and `shadow-header`, both softer in light than in dark.
+Shadow: `shadow-panel` and `shadow-header`, both black-on-black and deliberately soft.
 
 ---
 
@@ -155,56 +172,22 @@ so components need no per-case guard.
 
 ## Imagery
 
-The only pictures on the site are generated, never photographic: a 2-bit ordered dither over a field of maths.
-`DitherField` renders one cell per 3–4px into a canvas kept at cell resolution and scaled up with
-`image-rendering: pixelated`, so the grain is real pixels rather than a filter.
+The hero uses two transparent cutouts, `hand-left.png` and `hand-right.png`, made from `hands-landscape.webp`
+with a connected-component mask around the two hands. Each hand is a grey duotone with a baked ASCII dither.
+The cutouts keep their positions from the landscape frame, so the reaching composition holds without a
+background plate.
 
-| Prop | Choices | Note |
-|---|---|---|
-| `scene` | `plasma`, `terrain`, `bloom`, `stars` | the field function |
-| `palette` | `accent`, `spectrum`, `mono` | levels above 0 read from the colour tokens; level 0 is transparent |
-| `levels` | 3 or 4 | how many tones the Bayer 8×8 matrix quantises to |
-| `fps` | 24–45 | frame cap; drop it for heavy scenes |
-| `scale` | 1–3 | packs more of the pattern into a small element |
+The two layers drift on separate 18s and 22s curves, 7px at most, in opposite directions. The motion is
+decorative but tied to the subject, so it runs at the site's lowest intensity. `prefers-reduced-motion` stops
+it. The page dither shows through the transparent cutout background.
 
-`accent` is the default and the only palette used on the home page. `spectrum` reaches into `status-merged`
-and is reserved for pages that carry no pull-request state. In light theme every field is scaled to 0.55 so
-paper stays the dominant tone.
+The source landscape and `hand-ascii.png` remain as source assets for the OG card and the cutout build. The
+`DitherField` system is still the room: two home bands, the terrain plate, the footer fields, and the archive
+link field on hover. They share one worker and one pixel grid. The accent palette is for the bands and the
+hover field; the plate and footer use the mono palette so they recede.
 
-Every field runs at 60fps in a shared web worker. The canvases hand themselves over with
-`transferControlToOffscreen`, so the pixel loops never touch the main thread and never fight scrolling —
-the whole reason the fine-grained plate can move at all. The main thread only measures: size, visibility,
-scroll offset for parallax, pointer position. The scene maths lives in `src/lib/ditherScenes.ts` so the
-worker and the fallback path share one copy; browsers without OffscreenCanvas draw on the main thread
-from the same code.
-
-`terrain` is the costly one: four ridge layers, lit faces, rock grain, and a star field above the horizon.
-Everything that varies only across a column — crest height and slope — is computed once per column and
-reused down the rows, and the nearest range that covers a pixel wins, so no pixel shades twice. Rock grain
-reads a 128×128 lattice instead of hashing per pixel. Together those took the plate from 520ms a frame to
-17ms. Any new scene that thinks in ranges or columns should do the same.
-
-Parallax reads the element's distance from the centre of the viewport, clamped to ±1. Anything unbounded
-(a raw `getBoundingClientRect().top`) pushes the field far off its own composition long before the element
-scrolls into view.
-
-Each canvas stops when scrolled out of view and falls back to a single static frame under
-`prefers-reduced-motion`. Two wrappers carry the scenes:
-
-- `DitherBand` — full bleed, hairline top and bottom, optional mono label and caption on an opaque chip
-  so they stay readable over the field.
-- `DitherPlate` — a framed still with a figure number and caption below, for scenes meant to be looked
-  at rather than passed over.
-
-Headings that carry the page open with `KineticText`, which lifts each word out of a clipped line.
-
-One control breaks the rule that navigation stays quiet: the pull-requests link. It carries a true 1-bit
-field (`levels={2}`, so every lit cell is full accent) behind a pixel-drawn icon whose arrow fills left to
-right on a loop. It is the loudest thing in the header on purpose, and it is the only one — a second would
-cost the first its pull. The field runs at 60% in dark and 30% in light (`.pr-field` in `index.css`) so the
-label keeps its contrast, and hover stops at 85% rather than full for the same reason.
-
----
+The standalone ASCII hero was retired in December 2026. The photograph replaced it because it read more clearly
+and gave the hero a human subject. The ASCII layer survives as the baked dither in the cutouts.
 
 ## Components
 
@@ -219,7 +202,6 @@ label keeps its contrast, and hover stops at 85% rather than full for the same r
 | `ControlChip` | filter, sort and CTA pill; `pressed` drives the accent-muted state |
 | `Stat`, `StatValue`, `StatDefinition` | number-plus-label; the `dl` variant puts the value first visually |
 | `StatusText`, `statusClass` | pull-request state to colour |
-| `DetailItem`, `DetailList` | case-study `dt`/`dd` pairs and proof lists |
 | `SearchField` | labelled search input, forwards a ref |
 | `Reveal` | framer-motion wrapper — `view` for scroll, `mount` for page entry |
 

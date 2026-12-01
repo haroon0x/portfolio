@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { loadPRData, type PRData } from '../data/prData';
-import { ActionLink, Heading, MonoLabel, Section, StatValue, Text } from '../ds';
+import { ActionLink, MonoLabel, Section, Text } from '../ds';
 
 export default function OpenSourceProof() {
   const [data, setData] = useState<PRData | null>(null);
@@ -14,9 +14,9 @@ export default function OpenSourceProof() {
       .then((prData) => {
         if (active) setData(prData);
       })
-      .catch((error: unknown) => {
+      .catch((loadError: unknown) => {
         if (!active) return;
-        console.error('Error loading contribution data:', error);
+        console.error('Error loading contribution data:', loadError);
         setError(true);
       })
       .finally(() => {
@@ -36,47 +36,50 @@ export default function OpenSourceProof() {
   }, [data]);
 
   return (
-    <Section aria-labelledby="open-source-proof-title">
-      <div className="grid border-y border-border lg:grid-cols-[minmax(14rem,0.8fr)_minmax(0,1.2fr)]">
-        <div className="border-b border-border py-7 lg:border-b-0 lg:border-r lg:pr-10">
-          <Heading level={2} size="section" id="open-source-proof-title" className="max-w-sm">
-            Work visible in public.
-          </Heading>
-          {error && (
-            <Text role="status" size="sm" tone="muted" className="mt-3">
-              Contribution data is temporarily unavailable.
-            </Text>
-          )}
+    <Section aria-labelledby="open-source-proof-title" className="border-b border-border py-6 sm:py-8">
+      <h2 id="open-source-proof-title" className="sr-only">
+        Open source
+      </h2>
+
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
+        <div className="flex flex-wrap items-baseline gap-x-8 gap-y-3">
+          <ProofStat value={data?.total} label="pull requests" loading={loading} />
+          <ProofStat value={data?.merged} label="merged" loading={loading} />
+          <ProofStat value={scope?.repositories} label="repositories" loading={loading} />
+          <ProofStat value={scope?.organizations} label="organizations" loading={loading} />
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4">
-          <ProofStat value={data?.total} label="Pull requests" loading={loading} />
-          <ProofStat value={data?.merged} label="Merged" loading={loading} />
-          <ProofStat value={scope?.repositories} label="Repositories" loading={loading} />
-          <div className="flex min-h-28 flex-col justify-between border-l border-t border-border p-5 sm:border-t-0 sm:p-6">
-            <StatValue loading={loading}>{scope?.organizations ?? '--'}</StatValue>
-            <ActionLink
-              to="/pull-requests"
-              size="sm"
-              tone="muted"
-              hover="accent"
-              className="mt-3 min-h-0 gap-1.5"
-            >
-              Organizations
-            </ActionLink>
-          </div>
+
+        <div className="flex flex-wrap items-center gap-x-7 gap-y-2">
+          <Text size="sm" tone="muted" className="max-w-xs">
+            Kubeflow, Supermemory, Gemma Facet, and more.
+          </Text>
+          <ActionLink to="/pull-requests" size="sm" tone="primary" hover="accent">
+            Open-source archive
+          </ActionLink>
         </div>
       </div>
+
+      {error && (
+        <Text role="status" size="sm" tone="muted" className="mt-3">
+          Contribution data is temporarily unavailable.
+        </Text>
+      )}
     </Section>
   );
 }
 
 function ProofStat({ value, label, loading }: { value?: number; label: string; loading: boolean }) {
   return (
-    <div className="flex min-h-28 flex-col justify-between border-l border-border p-5 first:border-l-0 sm:p-6 [&:nth-child(3)]:border-l-0 [&:nth-child(n+3)]:border-t sm:[&:nth-child(3)]:border-l sm:[&:nth-child(n+3)]:border-t-0">
-      <StatValue loading={loading}>{value ?? '--'}</StatValue>
-      <MonoLabel as="p" tracking="tight" className="mt-3">
+    <p className="flex items-baseline gap-2.5">
+      <span
+        aria-busy={loading}
+        className="text-2xl font-medium tabular-nums tracking-[-0.04em] text-text-primary"
+      >
+        {value ?? '--'}
+      </span>
+      <MonoLabel as="span" size="sm" tracking="tight">
         {label}
       </MonoLabel>
-    </div>
+    </p>
   );
 }

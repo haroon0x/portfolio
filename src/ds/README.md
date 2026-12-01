@@ -13,8 +13,8 @@ import { Section, Heading, Text, MonoLabel, ActionLink } from '../ds';
 
 ### Colour
 
-Defined as `R G B` triplets on `.theme-dark` / `.theme-light` in `src/index.css`, exposed through Tailwind
-with alpha support (`bg-surface/90`, `text-accent/60`).
+Defined as `R G B` triplets on `.theme-dark` in `src/index.css`, exposed through Tailwind with alpha support
+(`bg-surface/90`, `text-accent/60`). The site ships one theme.
 
 | Token | Use |
 |---|---|
@@ -25,8 +25,8 @@ with alpha support (`bg-surface/90`, `text-accent/60`).
 | `accent`, `accent-hover`, `accent-muted`, `accent-foreground` | the single brand colour and its pressed fill |
 | `status-open`, `status-merged`, `status-closed` | pull-request outcomes only |
 
-Both themes are authored independently — light is not a filter over dark. Accent shifts from `240 74 48`
-to `169 45 25` so it holds contrast on paper-white.
+There is no light theme. The accent is `240 74 48` and the ground is near-black; contrast is checked against
+that ground only.
 
 ### Type
 

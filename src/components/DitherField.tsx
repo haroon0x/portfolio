@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import { useTheme } from '../contexts/ThemeContext';
 import {
   renderFrame,
   slotsFor,
@@ -81,7 +80,6 @@ export default function DitherField({
   const workerRef = useRef<{ worker: Worker; id: number }>();
   const pointerRef = useRef({ x: 0.5, y: 0.5, strength: 0 });
   const shouldReduceMotion = useReducedMotion();
-  const { theme } = useTheme();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -91,7 +89,7 @@ export default function DitherField({
       scene,
       levels,
       scale,
-      gain: theme === 'light' ? 0.55 : 1,
+      gain: 1,
       ramp: buildRamp(palette, levels),
     };
 
@@ -217,7 +215,7 @@ export default function DitherField({
       observer.disconnect();
       resizeObserver.disconnect();
     };
-  }, [fps, levels, palette, parallax, pixelSize, scale, scene, shouldReduceMotion, speed, theme]);
+  }, [fps, levels, palette, parallax, pixelSize, scale, scene, shouldReduceMotion, speed]);
 
   const trackPointer = (event: React.PointerEvent<HTMLCanvasElement>) => {
     if (!interactive || shouldReduceMotion) return;
