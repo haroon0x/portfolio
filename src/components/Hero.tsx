@@ -31,6 +31,7 @@ export default function Hero() {
       <div className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(180deg,rgb(var(--color-bg))_0%,rgb(var(--color-bg)/0.86)_36%,rgb(var(--color-bg)/0.18)_72%,transparent_100%)] lg:bg-[linear-gradient(90deg,rgb(var(--color-bg))_0%,rgb(var(--color-bg)/0.94)_22%,rgb(var(--color-bg)/0.52)_52%,transparent_80%)]" />
       <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-28 bg-[linear-gradient(180deg,rgb(var(--color-bg))_0%,transparent_100%)]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 hidden h-1/2 bg-[linear-gradient(0deg,rgb(var(--color-bg))_0%,rgb(var(--color-bg)/0.7)_22%,transparent_64%)] lg:block" />
+      <div className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(270deg,rgb(var(--color-bg))_0%,rgb(var(--color-bg)/0.68)_10%,rgb(var(--color-bg)/0.24)_30%,transparent_60%)]" />
 
       <div className="safe-x relative z-10 mx-auto flex min-h-[88svh] w-full max-w-[72rem] flex-col justify-start pb-10 pt-28 sm:pt-32 lg:min-h-[80svh] lg:justify-end lg:pb-16">
         <h1 className="sr-only">

@@ -179,7 +179,8 @@ their positions from the landscape frame, so the reaching composition holds with
 
 The two layers drift on separate 18s and 22s curves, 7px at most, in opposite directions. The motion is
 decorative but tied to the subject, so it runs at the site's lowest intensity. `prefers-reduced-motion` stops
-it. The page dither shows through the transparent cutout background.
+it. The page dither shows through the transparent cutout background. Symmetric left and right shades fade both
+hands into the ground, so neither edge is brighter than the other.
 
 The source landscape and `hand-ascii.png` remain as source assets for the OG card. The `DitherField` system is
 still the room: two home bands, the terrain plate, the footer fields, and the archive link field on hover.
