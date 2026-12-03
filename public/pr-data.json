@@ -19,10 +19,10 @@
       "repo": "vercel-labs/skills",
       "url": "https://github.com/vercel-labs/skills/pull/2885",
       "description": "## What `skills update` and `skills check` now reject unknown options instead of ignoring them. `skills update --dry-run -g` exits with `Unknown option: --dry-run` instead of up...",
-      "status": "Open",
+      "status": "Merged",
       "date": "Nov 30, 2026",
-      "additions": 26,
-      "deletions": 1,
+      "additions": 27,
+      "deletions": 5,
       "languages": [
         "TypeScript",
         "JavaScript"
@@ -1325,8 +1325,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-02T01:42:26.830Z",
+  "lastUpdated": "2026-12-03T06:39:23.695Z",
   "total": 89,
-  "open": 14,
-  "merged": 23
+  "open": 13,
+  "merged": 24
 }
