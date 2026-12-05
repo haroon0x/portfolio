@@ -1,6 +1,35 @@
 {
   "prs": [
     {
+      "title": "fix(web): grouped sidebar honors the Created thread sort",
+      "repo": "pingdotgg/t3code",
+      "url": "https://github.com/pingdotgg/t3code/pull/49467",
+      "description": "# fix(web): grouped sidebar honors the Created thread sort ## Problem With Labs → **Boring sidebar (group by project)** on and thread sort set to **Created**, a thread still jum...",
+      "status": "Open",
+      "date": "Dec 5, 2026",
+      "additions": 17,
+      "deletions": 2,
+      "languages": [
+        "TypeScript",
+        "MDX",
+        "Swift"
+      ]
+    },
+    {
+      "title": "fix(remove): reject unknown options",
+      "repo": "vercel-labs/skills",
+      "url": "https://github.com/vercel-labs/skills/pull/2978",
+      "description": "## Summary `skills remove` now rejects unknown options before scanning or deleting anything. ## Why `parseRemoveOptions` dropped unknown tokens. `remove --dry-run my-skill -y` d...",
+      "status": "Open",
+      "date": "Dec 5, 2026",
+      "additions": 42,
+      "deletions": 4,
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
       "title": "fix(lock): migrate global locks instead of discarding them",
       "repo": "vercel-labs/skills",
       "url": "https://github.com/vercel-labs/skills/pull/2908",
@@ -63,8 +92,8 @@
       "description": "## What Add `deepseek-harness` (dsh) to the supported agents registry. ## Why dsh reads the shared `.agents/skills` roots natively at both project and user level, so `skills add...",
       "status": "Open",
       "date": "Nov 28, 2026",
-      "additions": 38,
-      "deletions": 2,
+      "additions": 106,
+      "deletions": 3,
       "languages": [
         "TypeScript",
         "JavaScript"
@@ -673,7 +702,7 @@
       "description": "Fixes #19221 **Summary:** Fixes #19221 `changeAdapterStatus` in `adapter.go` had two bugs: 1. **Swallowed errors:** When `DeployAdapter`/`UndeployAdapter` failed, the error was ...",
       "status": "Closed",
       "date": "May 11, 2026",
-      "additions": 17950045,
+      "additions": 0,
       "deletions": 0,
       "languages": [
         "Go",
@@ -1325,8 +1354,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-04T14:31:34.610Z",
-  "total": 89,
-  "open": 13,
+  "lastUpdated": "2026-12-05T15:23:43.242Z",
+  "total": 91,
+  "open": 15,
   "merged": 24
 }
