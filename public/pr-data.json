@@ -1,13 +1,73 @@
 {
   "prs": [
     {
+      "title": "fix(server): an Antigravity BAIC config timeout retries the turn",
+      "repo": "pingdotgg/t3code",
+      "url": "https://github.com/pingdotgg/t3code/pull/49998",
+      "description": "## Why Fixes #49592. When Google's BAIC config fetch times out during Antigravity startup, the turn fails. `AntigravityTurnOutcome.ts` classified the Go error as a generic provi...",
+      "status": "Open",
+      "date": "Dec 6, 2026",
+      "additions": 52,
+      "deletions": 0,
+      "languages": [
+        "TypeScript",
+        "MDX",
+        "Swift"
+      ]
+    },
+    {
+      "title": "fix(server): service install and t3 up honor the managed update policy",
+      "repo": "pingdotgg/t3code",
+      "url": "https://github.com/pingdotgg/t3code/pull/49985",
+      "description": "## Why Fixes #49896. `t3 service install` and `t3 up` fetch the pinned runtime from public GitHub even when a managed policy sets an update mirror or turns updates off. `t3 upda...",
+      "status": "Open",
+      "date": "Dec 6, 2026",
+      "additions": 337,
+      "deletions": 20,
+      "languages": [
+        "TypeScript",
+        "MDX",
+        "Swift"
+      ]
+    },
+    {
+      "title": "fix(web): add-to-machine dialog no longer says \"no files\" under git clone",
+      "repo": "pingdotgg/t3code",
+      "url": "https://github.com/pingdotgg/t3code/pull/49545",
+      "description": "# fix(web): add-to-machine dialog no longer says \"no files\" under git clone ## Problem In **Run On → Add to another machine**, with no ignored files selected, the clone arrow re...",
+      "status": "Closed",
+      "date": "Dec 5, 2026",
+      "additions": 11,
+      "deletions": 22,
+      "languages": [
+        "TypeScript",
+        "MDX",
+        "Swift"
+      ]
+    },
+    {
+      "title": "fix(server): storage cleanup no longer keeps worktrees for clean ignored clones",
+      "repo": "pingdotgg/t3code",
+      "url": "https://github.com/pingdotgg/t3code/pull/49495",
+      "description": "# fix(server): storage cleanup no longer keeps worktrees for clean ignored clones ## Problem Storage cleanup keeps a merged, settled worktree forever when it finds a nested Git ...",
+      "status": "Open",
+      "date": "Dec 5, 2026",
+      "additions": 613,
+      "deletions": 100,
+      "languages": [
+        "TypeScript",
+        "MDX",
+        "Swift"
+      ]
+    },
+    {
       "title": "fix(web): grouped sidebar honors the Created thread sort",
       "repo": "pingdotgg/t3code",
       "url": "https://github.com/pingdotgg/t3code/pull/49467",
       "description": "# fix(web): grouped sidebar honors the Created thread sort ## Problem With Labs → **Boring sidebar (group by project)** on and thread sort set to **Created**, a thread still jum...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Dec 5, 2026",
-      "additions": 17,
+      "additions": 71,
       "deletions": 2,
       "languages": [
         "TypeScript",
@@ -1354,8 +1414,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-05T15:23:43.242Z",
-  "total": 91,
-  "open": 15,
+  "lastUpdated": "2026-12-06T15:26:29.393Z",
+  "total": 95,
+  "open": 17,
   "merged": 24
 }
