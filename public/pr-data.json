@@ -1,6 +1,51 @@
 {
   "prs": [
     {
+      "title": "fix(model-metadata): known-provider base_url reads endpoint metadata instead of the 256K fallback",
+      "repo": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent/pull/165503",
+      "description": "## What does this PR do? A known-provider `model.base_url` deliberately skips the step-2 `/v1/models` probe, so a provider-imposed limit cannot overrule the provider profile's w...",
+      "status": "Open",
+      "date": "Dec 7, 2026",
+      "additions": 59,
+      "deletions": 0,
+      "languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "fix(pm): reuse gh CLI auth for GitHub API release lookups",
+      "repo": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent/pull/165495",
+      "description": "## What does this PR do? `hermes pm update` resolves GitHub release tags through `https://api.github.com` and authenticated that request only from `GH_TOKEN` / `GITHUB_TOKEN`. A...",
+      "status": "Open",
+      "date": "Dec 7, 2026",
+      "additions": 93,
+      "deletions": 1,
+      "languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "fix(plugins): warn when same-name plugin directories clash",
+      "repo": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent/pull/165106",
+      "description": "## What does this PR do? Plugin discovery scans `$HERMES_HOME/plugins` in sorted order and lets a later manifest win a name clash. The existing code explains only two cases: a u...",
+      "status": "Open",
+      "date": "Dec 6, 2026",
+      "additions": 33,
+      "deletions": 1,
+      "languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
       "title": "fix(server): an Antigravity BAIC config timeout retries the turn",
       "repo": "pingdotgg/t3code",
       "url": "https://github.com/pingdotgg/t3code/pull/49998",
@@ -12,7 +57,7 @@
       "languages": [
         "TypeScript",
         "MDX",
-        "Swift"
+        "Kotlin"
       ]
     },
     {
@@ -22,12 +67,12 @@
       "description": "## Why Fixes #49896. `t3 service install` and `t3 up` fetch the pinned runtime from public GitHub even when a managed policy sets an update mirror or turns updates off. `t3 upda...",
       "status": "Open",
       "date": "Dec 6, 2026",
-      "additions": 337,
-      "deletions": 20,
+      "additions": 264,
+      "deletions": 14,
       "languages": [
         "TypeScript",
         "MDX",
-        "Swift"
+        "Kotlin"
       ]
     },
     {
@@ -42,7 +87,7 @@
       "languages": [
         "TypeScript",
         "MDX",
-        "Swift"
+        "Kotlin"
       ]
     },
     {
@@ -57,7 +102,7 @@
       "languages": [
         "TypeScript",
         "MDX",
-        "Swift"
+        "Kotlin"
       ]
     },
     {
@@ -72,7 +117,7 @@
       "languages": [
         "TypeScript",
         "MDX",
-        "Swift"
+        "Kotlin"
       ]
     },
     {
@@ -80,7 +125,7 @@
       "repo": "vercel-labs/skills",
       "url": "https://github.com/vercel-labs/skills/pull/2978",
       "description": "## Summary `skills remove` now rejects unknown options before scanning or deleting anything. ## Why `parseRemoveOptions` dropped unknown tokens. `remove --dry-run my-skill -y` d...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Dec 5, 2026",
       "additions": 42,
       "deletions": 4,
@@ -160,7 +205,7 @@
       ]
     },
     {
-      "title": "fix(tools): a cancelled bot-chat wait reports the current live state",
+      "title": "fix(bots): a cancelled bot-chat wait reports the current live state",
       "repo": "NousResearch/hermes-agent",
       "url": "https://github.com/NousResearch/hermes-agent/pull/160457",
       "description": "## What does this PR do? A `message_agent` wait that ends cancelled reported `<who> never answered: the request was cancelled.` and dropped `target_state`, so a teammate parked ...",
@@ -196,7 +241,7 @@
       "description": "Fixes #299. `CODE_BLOCK_RE` only matched a fence when the language started right after the backticks. A valid CommonMark fence with a space, like ` ``` yaml `, fell through to t...",
       "status": "Open",
       "date": "Nov 18, 2026",
-      "additions": 28,
+      "additions": 64,
       "deletions": 6,
       "languages": [
         "Python",
@@ -721,8 +766,8 @@
       "deletions": 3,
       "languages": [
         "Python",
-        "TypeScript",
-        "Rust"
+        "Rust",
+        "TypeScript"
       ]
     },
     {
@@ -781,8 +826,8 @@
       "deletions": 1,
       "languages": [
         "Python",
-        "TypeScript",
-        "Rust"
+        "Rust",
+        "TypeScript"
       ]
     },
     {
@@ -796,8 +841,8 @@
       "deletions": 29,
       "languages": [
         "Python",
-        "TypeScript",
-        "Rust"
+        "Rust",
+        "TypeScript"
       ]
     },
     {
@@ -1032,7 +1077,7 @@
       "description": "<!-- Thanks for sending a pull request! Here are some tips for you: 1. If this is your first time, check our contributor guidelines: https://www.kubeflow.org/docs/about/contribu...",
       "status": "Open",
       "date": "Jan 30, 2026",
-      "additions": 390,
+      "additions": 445,
       "deletions": 0,
       "languages": [
         "Python",
@@ -1414,8 +1459,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-06T15:26:29.393Z",
-  "total": 95,
-  "open": 17,
+  "lastUpdated": "2026-12-07T18:50:09.577Z",
+  "total": 98,
+  "open": 19,
   "merged": 24
 }
