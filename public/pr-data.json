@@ -1,6 +1,20 @@
 {
   "prs": [
     {
+      "title": "fix: sanitize terminal escapes in plugin headers and diagnostics",
+      "repo": "vercel-labs/skills",
+      "url": "https://github.com/vercel-labs/skills/pull/3001",
+      "description": "## Summary - Sanitize plugin names read from `marketplace.json` in `getPluginGroupings`, so the value stored and later shown as a group header cannot carry terminal escapes. - S...",
+      "status": "Open",
+      "date": "Dec 8, 2026",
+      "additions": 68,
+      "deletions": 8,
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
       "title": "fix(model-metadata): known-provider base_url reads endpoint metadata instead of the 256K fallback",
       "repo": "NousResearch/hermes-agent",
       "url": "https://github.com/NousResearch/hermes-agent/pull/165503",
@@ -807,7 +821,7 @@
       "description": "Fixes #19221 **Summary:** Fixes #19221 `changeAdapterStatus` in `adapter.go` had two bugs: 1. **Swallowed errors:** When `DeployAdapter`/`UndeployAdapter` failed, the error was ...",
       "status": "Closed",
       "date": "May 11, 2026",
-      "additions": 0,
+      "additions": 17950045,
       "deletions": 0,
       "languages": [
         "Go",
@@ -1459,8 +1473,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-07T18:50:09.577Z",
-  "total": 98,
-  "open": 19,
+  "lastUpdated": "2026-12-08T17:54:37.592Z",
+  "total": 99,
+  "open": 20,
   "merged": 24
 }
