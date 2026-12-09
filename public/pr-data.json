@@ -1,14 +1,84 @@
 {
   "prs": [
     {
+      "title": "feat(acp-registry): detect local ACP commands when adding a provider",
+      "repo": "pingdotgg/t3code",
+      "url": "https://github.com/pingdotgg/t3code/pull/51978",
+      "description": "Replaces #51953 and #51950. Per juliusmarminge's guidance on [the closed predecessor](https://github.com/pingdotgg/t3code/pull/51950#issuecomment-7557025138) and [its closed rep...",
+      "status": "Open",
+      "date": "Dec 9, 2026",
+      "additions": 930,
+      "deletions": 94,
+      "languages": [
+        "TypeScript",
+        "MDX",
+        "Kotlin"
+      ]
+    },
+    {
+      "title": "feat(acp-registry): detect local ACP commands when adding a provider",
+      "repo": "pingdotgg/t3code",
+      "url": "https://github.com/pingdotgg/t3code/pull/51953",
+      "description": "Replaces #51950, which was closed by the contributor open-PR limit bot before a slot freed. GitHub rejected reopening it after a slot was freed (GraphQL reopenPullRequest error,...",
+      "status": "Closed",
+      "date": "Dec 9, 2026",
+      "additions": 798,
+      "deletions": 93,
+      "languages": [
+        "TypeScript",
+        "MDX",
+        "Kotlin"
+      ]
+    },
+    {
+      "title": "feat(acp-registry): detect local ACP commands when adding a provider",
+      "repo": "pingdotgg/t3code",
+      "url": "https://github.com/pingdotgg/t3code/pull/51950",
+      "description": "## Problem In Settings -> Providers -> Add provider, the Local ACP command branch requires typing the executable and literal arguments from memory. An ACP agent that is already ...",
+      "status": "Closed",
+      "date": "Dec 9, 2026",
+      "additions": 798,
+      "deletions": 93,
+      "languages": [
+        "TypeScript",
+        "MDX",
+        "Kotlin"
+      ]
+    },
+    {
+      "title": "Add Oh My Pi (oh-my-pi)",
+      "repo": "agentclientprotocol/registry",
+      "url": "https://github.com/agentclientprotocol/registry/pull/853",
+      "description": "Adds [Oh My Pi](https://github.com/can1357/oh-my-pi) (`omp`), a coding agent CLI with a built-in ACP mode. - Launch: `omp acp` - Version pinned to `19.4.9`, with SHA-256 checksu...",
+      "status": "Open",
+      "date": "Dec 9, 2026",
+      "additions": 55,
+      "deletions": 0,
+      "languages": []
+    },
+    {
+      "title": "feat(wellknown): make the index size limit configurable",
+      "repo": "vercel-labs/skills",
+      "url": "https://github.com/vercel-labs/skills/pull/3006",
+      "description": "## Summary - Add `SKILLS_MAX_INDEX_SIZE` to raise the 1 MiB well-known index cap. It accepts binary sizes such as `8MiB`, decimal sizes such as `512KB`, or a plain byte count. -...",
+      "status": "Open",
+      "date": "Dec 8, 2026",
+      "additions": 297,
+      "deletions": 27,
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
       "title": "fix: sanitize terminal escapes in plugin headers and diagnostics",
       "repo": "vercel-labs/skills",
       "url": "https://github.com/vercel-labs/skills/pull/3001",
       "description": "## Summary - Sanitize plugin names read from `marketplace.json` in `getPluginGroupings`, so the value stored and later shown as a group header cannot carry terminal escapes. - S...",
       "status": "Open",
       "date": "Dec 8, 2026",
-      "additions": 68,
-      "deletions": 8,
+      "additions": 293,
+      "deletions": 27,
       "languages": [
         "TypeScript",
         "JavaScript"
@@ -64,7 +134,7 @@
       "repo": "pingdotgg/t3code",
       "url": "https://github.com/pingdotgg/t3code/pull/49998",
       "description": "## Why Fixes #49592. When Google's BAIC config fetch times out during Antigravity startup, the turn fails. `AntigravityTurnOutcome.ts` classified the Go error as a generic provi...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Dec 6, 2026",
       "additions": 52,
       "deletions": 0,
@@ -81,7 +151,7 @@
       "description": "## Why Fixes #49896. `t3 service install` and `t3 up` fetch the pinned runtime from public GitHub even when a managed policy sets an update mirror or turns updates off. `t3 upda...",
       "status": "Open",
       "date": "Dec 6, 2026",
-      "additions": 264,
+      "additions": 291,
       "deletions": 14,
       "languages": [
         "TypeScript",
@@ -111,7 +181,7 @@
       "description": "# fix(server): storage cleanup no longer keeps worktrees for clean ignored clones ## Problem Storage cleanup keeps a merged, settled worktree forever when it finds a nested Git ...",
       "status": "Open",
       "date": "Dec 5, 2026",
-      "additions": 613,
+      "additions": 714,
       "deletions": 100,
       "languages": [
         "TypeScript",
@@ -255,8 +325,8 @@
       "description": "Fixes #299. `CODE_BLOCK_RE` only matched a fence when the language started right after the backticks. A valid CommonMark fence with a space, like ` ``` yaml `, fell through to t...",
       "status": "Open",
       "date": "Nov 18, 2026",
-      "additions": 64,
-      "deletions": 6,
+      "additions": 146,
+      "deletions": 7,
       "languages": [
         "Python",
         "JavaScript",
@@ -740,14 +810,14 @@
       ]
     },
     {
-      "title": "fix: migrate deprecated Pydantic v1 class Config with ConfigDict for pydantic v2 compatabilty",
+      "title": "chore: migrate Pydantic class-based Config to ConfigDict",
       "repo": "kubeflow/sdk",
       "url": "https://github.com/kubeflow/sdk/pull/496",
       "description": "### fix: replace deprecated Pydantic v1 `class Config` with `ConfigDict` ## Description Replaces all instances of the deprecated Pydantic v1 `class Config` pattern with the Pyda...",
       "status": "Open",
       "date": "May 18, 2026",
       "additions": 5,
-      "deletions": 8,
+      "deletions": 9,
       "languages": [
         "Python",
         "Shell",
@@ -821,7 +891,7 @@
       "description": "Fixes #19221 **Summary:** Fixes #19221 `changeAdapterStatus` in `adapter.go` had two bugs: 1. **Swallowed errors:** When `DeployAdapter`/`UndeployAdapter` failed, the error was ...",
       "status": "Closed",
       "date": "May 11, 2026",
-      "additions": 17950045,
+      "additions": 0,
       "deletions": 0,
       "languages": [
         "Go",
@@ -1079,8 +1149,8 @@
       "additions": 140,
       "deletions": 3,
       "languages": [
-        "Python",
         "Go",
+        "Python",
         "TypeScript"
       ]
     },
@@ -1154,8 +1224,8 @@
       "additions": 0,
       "deletions": 8,
       "languages": [
-        "Python",
         "Go",
+        "Python",
         "TypeScript"
       ]
     },
@@ -1473,8 +1543,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-08T17:54:37.592Z",
-  "total": 99,
-  "open": 20,
+  "lastUpdated": "2026-12-09T20:16:49.146Z",
+  "total": 104,
+  "open": 22,
   "merged": 24
 }
