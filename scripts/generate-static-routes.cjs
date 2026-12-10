@@ -31,10 +31,10 @@ const routes = [
     path: 'blog',
     pathname: '/blog',
     title: 'Notes | Muhammed Haroon',
-    description: 'Notes from Muhammed Haroon. No entries published yet.',
+    description: "Notes from Muhammed Haroon. Can an LLM learn someone's taste?",
     canonical: 'https://haroon0x.dev/blog',
     schemaType: 'Blog',
-    robots: 'noindex, follow',
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   },
 ];
 

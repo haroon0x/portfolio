@@ -17,8 +17,8 @@ const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
         ref={ref}
         type="search"
         className={cn(
-          'min-h-12 w-full rounded-control border border-border bg-surface py-3 pl-11 pr-4 text-sm text-text-primary outline-none',
-          'transition-colors placeholder:text-text-muted hover:border-border-strong focus:border-accent',
+          'min-h-12 w-full rounded-control border border-border-strong bg-surface py-3 pl-11 pr-4 text-sm text-text-primary',
+          'transition-colors placeholder:text-text-muted hover:border-border-strong focus:border-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2',
           inputClassName,
         )}
         {...rest}

@@ -23,6 +23,7 @@ interface DitherFieldProps {
   fps?: number;
   scale?: number;
   className?: string;
+  onFirstPointer?: () => void;
 }
 
 const paletteVariables: Record<DitherPalette, string[]> = {
@@ -75,10 +76,16 @@ export default function DitherField({
   fps = 60,
   scale = 1,
   className,
+  onFirstPointer,
 }: DitherFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const workerRef = useRef<{ worker: Worker; id: number }>();
   const pointerRef = useRef({ x: 0.5, y: 0.5, strength: 0 });
+  const pointerTargetRef = useRef({ x: 0.5, y: 0.5, strength: 0 });
+  const lastPointerAtRef = useRef(0);
+  const lastMoveAtRef = useRef(0);
+  const interactedRef = useRef(false);
+  const visibleRef = useRef(true);
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
@@ -130,6 +137,7 @@ export default function DitherField({
       const { id } = workerRef.current;
 
       const observer = new IntersectionObserver(([entry]) => {
+        visibleRef.current = entry.isIntersecting;
         worker.postMessage({ type: 'visible', id, visible: entry.isIntersecting });
       }, { threshold: 0 });
       observer.observe(canvas);
@@ -141,7 +149,9 @@ export default function DitherField({
       if (parallax !== 0) {
         const trackShift = () => {
           shiftFrame = window.requestAnimationFrame(trackShift);
-          worker.postMessage({ type: 'shift', id, shift: measureShift() });
+          if (visibleRef.current) {
+            worker.postMessage({ type: 'shift', id, shift: measureShift() });
+          }
         };
         shiftFrame = window.requestAnimationFrame(trackShift);
       }
@@ -150,6 +160,8 @@ export default function DitherField({
         observer.disconnect();
         resizeObserver.disconnect();
         if (shiftFrame !== undefined) window.cancelAnimationFrame(shiftFrame);
+        worker.postMessage({ type: 'release', id });
+        if (workerRef.current?.id === id) workerRef.current = undefined;
       };
     }
 
@@ -162,6 +174,8 @@ export default function DitherField({
     let animationFrame: number | undefined;
     let visible = true;
     let lastDraw = 0;
+    let fieldTime = 0;
+    let lastPaint = performance.now();
 
     const resize = () => {
       const size = measure();
@@ -187,8 +201,13 @@ export default function DitherField({
       animationFrame = window.requestAnimationFrame(loop);
       if (!visible || now - lastDraw < 1000 / fps - 1) return;
       lastDraw = now;
+      const delta = (now - lastPaint) / 1000;
+      lastPaint = now;
+      const idleFactor = now - lastPointerAtRef.current < 1000 ? 1 : 0.35;
+      fieldTime += delta * speed * idleFactor;
       pointerRef.current.strength *= 0.9;
-      draw((now / 1000) * speed);
+      if (pointerRef.current.strength < 0.01) pointerRef.current.strength = 0;
+      draw(fieldTime);
     };
 
     resize();
@@ -222,8 +241,46 @@ export default function DitherField({
     const bounds = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width;
     const y = (event.clientY - bounds.top) / bounds.height;
-    pointerRef.current = { x, y, strength: 0.55 };
-    workerRef.current?.worker.postMessage({ type: 'pointer', id: workerRef.current.id, x, y, strength: 0.55 });
+    const now = performance.now();
+    const previous = pointerTargetRef.current;
+    const deltaSeconds = Math.max(1, now - lastMoveAtRef.current) / 1000;
+    const velocity = Math.sqrt((x - previous.x) ** 2 + (y - previous.y) ** 2) / deltaSeconds;
+    const targetStrength = Math.min(0.8, Math.max(0.2, 0.2 + velocity * 0.25));
+    pointerTargetRef.current = { x, y, strength: targetStrength };
+    lastMoveAtRef.current = now;
+    lastPointerAtRef.current = now;
+    if (!interactedRef.current) {
+      interactedRef.current = true;
+      onFirstPointer?.();
+    }
+    const current = pointerRef.current;
+    current.x += (x - current.x) * 0.35;
+    current.y += (y - current.y) * 0.35;
+    current.strength += (targetStrength - current.strength) * 0.5;
+    if (workerRef.current) {
+      workerRef.current.worker.postMessage({
+        type: 'pointer',
+        id: workerRef.current.id,
+        x: current.x,
+        y: current.y,
+        strength: current.strength,
+      });
+    }
+  };
+
+  const clearPointer = () => {
+    pointerRef.current.strength = 0;
+    pointerTargetRef.current = { ...pointerTargetRef.current, strength: 0 };
+    lastPointerAtRef.current = 0;
+    if (workerRef.current) {
+      workerRef.current.worker.postMessage({
+        type: 'pointer',
+        id: workerRef.current.id,
+        x: pointerRef.current.x,
+        y: pointerRef.current.y,
+        strength: 0,
+      });
+    }
   };
 
   return (
@@ -231,7 +288,13 @@ export default function DitherField({
       ref={canvasRef}
       aria-hidden="true"
       onPointerMove={trackPointer}
-      className={cn('h-full w-full [image-rendering:pixelated]', className)}
+      onPointerLeave={clearPointer}
+      onPointerCancel={clearPointer}
+      className={cn(
+        'h-full w-full [image-rendering:pixelated]',
+        interactive && 'cursor-crosshair [touch-action:pan-y]',
+        className,
+      )}
     />
   );
 }

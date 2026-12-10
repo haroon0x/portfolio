@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom';
 import { cn } from './cn';
 
 const idleHovers = {
-  strong: 'border-border text-text-secondary hover:border-border-strong hover:text-text-primary',
-  accent: 'border-border text-text-secondary hover:border-accent hover:text-accent',
-  primary: 'border-border text-text-primary hover:border-accent hover:text-accent',
+  strong: 'border-border-strong text-text-secondary hover:border-border-strong hover:text-text-primary focus-visible:border-accent focus-visible:text-text-primary',
+  accent: 'border-border-strong text-text-secondary hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent',
+  primary: 'border-border-strong text-text-primary hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent',
 } as const;
 
 interface CommonProps {
@@ -33,7 +33,7 @@ export default function ControlChip({
 }: ControlChipProps) {
   const shell = cn(
     'inline-flex min-h-11 items-center gap-3 rounded-control border px-4 font-mono text-label uppercase tracking-label',
-    'transition-[border-color,background-color,color,transform] duration-150 active:scale-[0.97]',
+    'transition-[border-color,background-color,color,transform] duration-fast ease-snap active:scale-[0.97]',
     variant === 'solid'
       ? 'border-accent bg-accent text-accent-foreground'
       : pressed

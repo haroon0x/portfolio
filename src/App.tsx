@@ -5,6 +5,7 @@ import ScrollProgress from './components/ScrollProgress';
 import AppErrorBoundary from './components/AppErrorBoundary';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import SoundProvider from './components/SoundProvider';
 import Home from './pages/Home';
 import Blog from './pages/Blog';
 import PullRequests from './pages/PullRequests';
@@ -66,9 +67,9 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
   },
   '/blog': {
     title: 'Notes | Muhammed Haroon',
-    description: 'Notes from Muhammed Haroon. No entries published yet.',
+    description: "Notes from Muhammed Haroon. Can an LLM learn someone's taste?",
     schemaType: 'Blog',
-    robots: 'noindex, follow',
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   },
 };
 
@@ -106,12 +107,18 @@ function createStructuredData(pathname: string, metadata: RouteMetadata) {
 
 function RouteScrollManager() {
   const { pathname, hash } = useLocation();
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (!hash) {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    }
-  }, [pathname, hash]);
+    if (hash) return undefined;
+    const timer = window.setTimeout(
+      () => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      },
+      shouldReduceMotion ? 0 : 150,
+    );
+    return () => window.clearTimeout(timer);
+  }, [pathname, hash, shouldReduceMotion]);
 
   return null;
 }
@@ -147,26 +154,54 @@ function RouteMetadataManager() {
 function AnimatedRoutes({ initialPRData }: { initialPRData?: PRData }) {
   const location = useLocation();
   const shouldReduceMotion = useReducedMotion();
-  const enterTransition = shouldReduceMotion ? { duration: 0 } : { duration: 0.25, ease: [0.16, 1, 0.3, 1] as const };
-  const exitTransition = shouldReduceMotion ? { duration: 0 } : { duration: 0.15 };
+  const enterTransition = shouldReduceMotion
+    ? { duration: 0 }
+    : { duration: 0.22, delay: 0.14, ease: [0.16, 1, 0.3, 1] as const };
+  const exitTransition = shouldReduceMotion
+    ? { duration: 0 }
+    : { duration: 0.15, ease: [0.7, 0, 0.84, 0] as const };
+  const wipeTransition = shouldReduceMotion
+    ? { duration: 0 }
+    : {
+        duration: 0.36,
+        times: [0, 0.42, 1],
+        ease: [
+          [0.76, 0, 0.24, 1],
+          [0.16, 1, 0.3, 1],
+        ] as const,
+      };
 
   return (
-    <AnimatePresence mode="wait" initial={false}>
+    <>
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.div
+          key={location.pathname}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10, transition: exitTransition }}
+          transition={enterTransition}
+        >
+          <Routes location={location}>
+            <Route path="/" element={<Home initialData={initialPRData} />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/pull-requests" element={<PullRequests initialData={initialPRData} />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </motion.div>
+      </AnimatePresence>
       <motion.div
-        key={location.pathname}
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, transition: exitTransition }}
-        transition={enterTransition}
-      >
-        <Routes location={location}>
-          <Route path="/" element={<Home initialData={initialPRData} />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/pull-requests" element={<PullRequests initialData={initialPRData} />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </motion.div>
-    </AnimatePresence>
+        key={`${location.pathname}-wipe`}
+        aria-hidden="true"
+        initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
+        animate={{
+          clipPath: shouldReduceMotion
+            ? 'inset(0% 0% 100% 0%)'
+            : ['inset(100% 0% 0% 0%)', 'inset(0% 0% 0% 0%)', 'inset(0% 0% 100% 0%)'],
+        }}
+        transition={wipeTransition}
+        className="pointer-events-none fixed inset-0 z-40 bg-surface"
+      />
+    </>
   );
 }
 
@@ -178,14 +213,16 @@ function AppShell({ initialPRData }: { initialPRData?: PRData }) {
       <RouteMetadataManager />
       <div className="site-shell">
         <AppErrorBoundary>
-          <MotionConfig reducedMotion="user">
-            <div className="min-h-[100dvh] text-text-primary">
-              <ScrollProgress />
-              <Header />
-              <AnimatedRoutes initialPRData={initialPRData} />
-              <Footer />
-            </div>
-          </MotionConfig>
+          <SoundProvider>
+            <MotionConfig reducedMotion="user">
+              <div className="min-h-[100dvh] text-text-primary">
+                <ScrollProgress />
+                <Header />
+                <AnimatedRoutes initialPRData={initialPRData} />
+                <Footer />
+              </div>
+            </MotionConfig>
+          </SoundProvider>
         </AppErrorBoundary>
       </div>
     </>

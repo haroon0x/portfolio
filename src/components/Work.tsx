@@ -6,6 +6,7 @@ interface Project {
   description: string;
   stack: string[];
   href: string;
+  featured?: boolean;
 }
 
 const projects: Project[] = [
@@ -14,18 +15,21 @@ const projects: Project[] = [
     description: 'Private, searchable AI memory for Android.',
     stack: ['Kotlin', 'Jetpack Compose', 'Gemma'],
     href: 'https://github.com/haroon0x/Wake-ai',
+    featured: true,
   },
   {
     title: 'Zyquor',
     description: 'A local-first X posting assistant with grounded drafts and a review queue.',
     stack: ['Rust', 'TypeScript', 'SQLite'],
     href: 'https://github.com/haroon0x/zyquor',
+    featured: true,
   },
   {
     title: 'DeadDrop',
     description: 'A local-first coding task inbox reachable from anywhere.',
     stack: ['Go', 'FastAPI', 'PostgreSQL'],
     href: 'https://deaddrop-dpk8.onrender.com/',
+    featured: true,
   },
   {
     title: 'Herald',
@@ -44,6 +48,7 @@ const projects: Project[] = [
     description: 'Reliable database event delivery through the transactional outbox pattern.',
     stack: ['FastAPI', 'Kafka', 'PostgreSQL'],
     href: 'https://github.com/haroon0x/OutSync',
+    featured: true,
   },
   {
     title: 'neighbourd',
@@ -68,6 +73,7 @@ const projects: Project[] = [
     description: 'Natural-language tasks in isolated containers.',
     stack: ['Docker', 'FastAPI', 'Python'],
     href: 'https://github.com/haroon0x/Containerized-agent',
+    featured: true,
   },
   {
     title: 'CrawlWise',
@@ -93,56 +99,118 @@ const projects: Project[] = [
     stack: ['Python', 'ML Fundamentals'],
     href: 'https://github.com/haroon0x/NNFromScratch',
   },
+  {
+    title: 'YOLOv11 Person Detection',
+    description: 'Person-only YOLOv11 detection on VisDrone, optimized for NVIDIA Jetson Nano edge deployment.',
+    stack: ['Python', 'YOLOv11', 'TensorRT', 'Jetson Nano'],
+    href: 'https://github.com/haroon0x/y11-rfdetr',
+  },
+  {
+    title: 'AWS Distributed Inference',
+    description: 'Private AWS worker mesh exposing a JSON inference API through a public gateway.',
+    stack: ['Terraform', 'AWS', 'TypeScript', 'Python'],
+    href: 'https://github.com/haroon0x/aws-distributed-inference',
+  },
 ];
 
 export default function Work() {
+  const featured = projects.filter((project) => project.featured);
+  const archive = projects.filter((project) => !project.featured);
+
   return (
     <>
-      <Section id="work" className="scroll-mt-24 py-20 sm:py-28 lg:py-36">
-        <Reveal amount={0.35} className="mb-10 flex flex-wrap items-end justify-between gap-6 sm:mb-14">
-          <Heading level={2} size="heading" uppercase className="tracking-[-0.06em]">
+      <Section id="work" className="scroll-mt-24 py-14 sm:py-20 lg:py-24">
+        <Reveal amount={0.15} className="mb-10 flex flex-wrap items-end justify-between gap-6 sm:mb-14">
+          <Heading level={2} size="heading" uppercase className="tracking-[-0.02em]">
             Projects
           </Heading>
           <MonoLabel numeric>{String(projects.length).padStart(2, '0')} projects</MonoLabel>
         </Reveal>
 
-        <Reveal amount={0.1} className="grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:gap-x-20 lg:gap-y-16">
-          {projects.map((project, index) => (
-            <a
+        <div className="grid gap-x-8 gap-y-9 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-12 lg:gap-x-16 lg:gap-y-16">
+          {featured.map((project, index) => (
+            <Reveal
               key={project.href}
-              href={project.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex min-w-0 flex-col"
+              as="article"
+              amount={0.15}
+              y={12}
+              delay={index * 0.1}
+              className={index === 0 ? 'sm:col-span-2' : index === 1 ? 'lg:mt-20' : ''}
             >
-              <div className="flex items-center justify-between gap-4">
-                <MonoLabel size="sm" tracking="tight" numeric>
-                  {String(index + 1).padStart(2, '0')}
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex min-w-0 flex-col transition-transform duration-300 ease-out hover:-translate-y-1 focus-visible:-translate-y-1"
+              >
+                <div className="flex items-center justify-between gap-4">
+                  <MonoLabel size="sm" tracking="tight" numeric>
+                    {String(index + 1).padStart(2, '0')}
+                  </MonoLabel>
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="h-4 w-4 text-text-muted transition-[color,transform] duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent group-focus-visible:-translate-y-0.5 group-focus-visible:translate-x-0.5"
+                  />
+                </div>
+                <h3 className="mt-5 text-[clamp(1.6rem,2.4vw,2.2rem)] font-medium leading-[1.05] tracking-[-0.04em] text-text-primary transition-colors duration-300 group-hover:text-accent sm:mt-8">
+                  {project.title}
+                </h3>
+                <Text size="sm" tone="secondary" className="mt-2 max-w-md">
+                  {project.description}
+                </Text>
+                <MonoLabel as="p" size="xs" tracking="tight" className="mt-4">
+                  {project.stack.join(' / ')}
                 </MonoLabel>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="h-4 w-4 text-text-muted transition-colors duration-150 group-hover:text-accent"
-                />
-              </div>
-
-              <h3 className="mt-8 text-[clamp(1.6rem,2.4vw,2.2rem)] font-medium leading-[1.05] tracking-[-0.04em] text-text-primary transition-colors duration-150 group-hover:text-accent">
-                {project.title}
-              </h3>
-              <Text size="sm" tone="secondary" className="mt-2 max-w-md">
-                {project.description}
-              </Text>
-              <MonoLabel as="p" size="xs" tracking="tight" className="mt-4">
-                {project.stack.join(' / ')}
-              </MonoLabel>
-            </a>
+              </a>
+            </Reveal>
           ))}
-        </Reveal>
+        </div>
+
+        <div className="mt-20 sm:mt-24">
+          <Reveal amount={0.15}>
+            <MonoLabel tracking="widest">More work</MonoLabel>
+          </Reveal>
+          <div className="mt-6 border-t border-border">
+            {archive.map((project, archiveIndex) => {
+              const index = archiveIndex + featured.length;
+              return (
+                <Reveal key={project.href} as="article" amount={0.15} y={12} delay={(archiveIndex % 2) * 0.08}>
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-2 border-b border-border py-5 sm:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,1.3fr)_auto] sm:gap-x-8 sm:py-7"
+                  >
+                    <MonoLabel size="sm" tracking="tight" numeric>
+                      {String(index + 1).padStart(2, '0')}
+                    </MonoLabel>
+                    <span className="min-w-0 font-medium tracking-[-0.03em] text-text-primary transition-colors duration-300 group-hover:text-accent">
+                      {project.title}
+                    </span>
+                    <span className="col-span-3 min-w-0 sm:col-span-1">
+                      <Text size="sm" tone="secondary" className="block">
+                        {project.description}
+                      </Text>
+                      <MonoLabel as="span" size="xs" tracking="tight" className="mt-1 block">
+                        {project.stack.join(' / ')}
+                      </MonoLabel>
+                    </span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="h-4 w-4 text-text-muted transition-[color,transform] duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent group-focus-visible:-translate-y-0.5 group-focus-visible:translate-x-0.5"
+                    />
+                  </a>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
       </Section>
 
-      <Section id="about" aria-label="About" className="scroll-mt-24 pb-24 sm:pb-32 lg:pb-40">
+      <Section id="about" aria-label="About" className="scroll-mt-24 pb-16 sm:pb-20">
         <div className="grid gap-10 border-t border-border pt-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 lg:pt-14">
           <div>
-            <Heading level={2} size="heading" uppercase className="max-w-md tracking-[-0.06em]">
+            <Heading level={2} size="heading" uppercase className="max-w-md tracking-[-0.02em]">
               Under the <span className="text-text-muted">demo.</span>
             </Heading>
           </div>
@@ -150,6 +218,9 @@ export default function Work() {
           <div>
             <Text size="lead" className="max-w-xl">
               I build what sits under the product: memory, retrieval, and tool calls.
+            </Text>
+            <Text size="base" tone="muted" className="mt-4 max-w-xl">
+              I tried building my own product, NoticeAI, and stopped. The lessons carried into the work above.
             </Text>
 
             <dl className="mt-9 border-t border-border">

@@ -18,15 +18,15 @@ interface RevealProps {
 export default function Reveal({
   as = 'div',
   trigger = 'view',
-  y = 20,
+  y = 12,
   delay = 0,
   duration = durationTokens.reveal,
-  amount = 0.3,
+  amount = 0.15,
   className,
   children,
 }: RevealProps) {
   const Component = motion[as];
-  const transition = { duration, delay, ease: ease.out };
+  const transition = { duration, delay, ease: ease.snap };
   const from = y ? { opacity: 0, y } : { opacity: 0 };
   const to = y ? { opacity: 1, y: 0 } : { opacity: 1 };
 
@@ -42,7 +42,7 @@ export default function Reveal({
     <Component
       initial={from}
       whileInView={to}
-      viewport={{ once: true, amount }}
+      viewport={{ once: true, amount, margin: '0px 0px -12% 0px' }}
       transition={transition}
       className={className}
     >

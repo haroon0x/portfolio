@@ -8,7 +8,7 @@ This is a React, TypeScript, Vite, Tailwind CSS, and Framer Motion portfolio. It
 - `src/pages/Home.tsx` composes the homepage sections from `src/components/`.
 - `src/pages/PullRequests.tsx` fetches and presents `public/pr-data.json`.
 - `src/pages/NotFound.tsx` renders the fallback route.
-- `src/contexts/ThemeContext.tsx` owns the live dark/light theme, persistence, system preference handling, and browser theme color.
+- `src/components/SoundProvider.tsx` owns the looping intro song audio, its Header/Hero toggles, and the persisted on/off preference. The site is intentionally dark-only: no theme context or toggle exists.
 - `src/index.css` is the only source of palette, radius, and shadow values. Components use semantic Tailwind classes mapped in `tailwind.config.js`.
 - `scripts/fetch-prs.cjs` generates the static pull-request data used by the frontend.
 
@@ -17,7 +17,7 @@ This is a React, TypeScript, Vite, Tailwind CSS, and Framer Motion portfolio. It
 - Build mobile-first layouts and preserve accessible landmarks, focus states, touch targets, and reduced-motion behavior.
 - Use semantic classes such as `bg-background`, `bg-surface`, `text-text-primary`, `text-text-muted`, `border-border`, and `text-accent`.
 - Do not add raw color values or palette utilities to components, HTML, or Tailwind configuration. Change shared visual values in `src/index.css`.
-- Use `useTheme` from `src/contexts/ThemeContext.tsx` for the current theme and toggle action.
+- Use `useSound` from `src/components/SoundProvider.tsx` for the music toggle. Do not add a theme toggle; the site is intentionally dark-only.
 - Keep the global header and footer in `App.tsx`; route pages should provide their own main content.
 - Add route title, description, canonical, social, and robots values to the metadata map in `App.tsx` when adding a route.
 - Preserve existing user changes and keep edits scoped to the requested task.

@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import DitherField from './DitherField';
 import { PixelPullRequestIcon } from './icons/PixelPullRequestIcon';
 import { ControlChip, MonoLabel, Section } from '../ds';
+import { scrollToElement } from '../lib/scroll';
 
 const navItems = [
   { label: 'Work', id: 'work' },
@@ -24,7 +25,7 @@ export default function Header() {
   const isArchive = location.pathname === '/pull-requests';
 
   useMotionValueEvent(scrollY, 'change', (value) => {
-    const next = value > 16;
+    const next = value > 16 ? true : value < 8 ? false : isScrolled;
     setIsScrolled((current) => (current === next ? current : next));
   });
 
@@ -48,12 +49,45 @@ export default function Header() {
     return () => observer.disconnect();
   }, [location.pathname]);
 
+  const wasMenuOpenRef = useRef(false);
+
+  useEffect(() => {
+    if (isMenuOpen) {
+      wasMenuOpenRef.current = true;
+      const firstItem = headerRef.current?.querySelector<HTMLElement>('#mobile-nav button, #mobile-nav a');
+      firstItem?.focus({ preventScroll: true });
+      return;
+    }
+    if (wasMenuOpenRef.current) {
+      wasMenuOpenRef.current = false;
+      if (document.activeElement === document.body) {
+        menuButtonRef.current?.focus({ preventScroll: true });
+      }
+    }
+  }, [isMenuOpen]);
+
   useEffect(() => {
     if (!isMenuOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setIsMenuOpen(false);
         menuButtonRef.current?.focus();
+        return;
+      }
+      if (event.key === 'Tab' && headerRef.current) {
+        const focusables = [...headerRef.current.querySelectorAll<HTMLElement>('button:not([disabled]), a[href]')].filter(
+          (el) => el.offsetParent !== null || el === document.activeElement,
+        );
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
     const handlePointerDown = (event: PointerEvent) => {
@@ -77,9 +111,15 @@ export default function Header() {
     setIsMenuOpen(false);
 
     if (location.pathname === '/') {
-      document.getElementById(id)?.scrollIntoView({
-        behavior: shouldReduceMotion ? 'auto' : 'smooth',
-      });
+      const target = document.getElementById(id);
+      if (target) {
+        scrollToElement(target, Boolean(shouldReduceMotion));
+        const heading = target.querySelector<HTMLElement>('h1, h2');
+        if (heading) {
+          if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+          heading.focus({ preventScroll: true });
+        }
+      }
       navigate({ pathname: '/', hash: `#${id}` }, { replace: true });
       return;
     }
@@ -87,10 +127,37 @@ export default function Header() {
     navigate({ pathname: '/', hash: `#${id}` });
   };
 
+  const menuContainerVariants = {
+    enter: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: shouldReduceMotion ? 0 : 0.28,
+        ease: [0.22, 1, 0.36, 1] as const,
+        staggerChildren: 0.05,
+        delayChildren: 0.04,
+      },
+    },
+    exit: {
+      opacity: 0,
+      y: -8,
+      transition: { duration: shouldReduceMotion ? 0 : 0.14, ease: [0.4, 0, 1, 1] as const },
+    },
+  };
+
+  const menuItemVariants = {
+    hidden: { opacity: 0, y: 10 },
+    enter: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: shouldReduceMotion ? 0 : 0.24, ease: 'easeOut' as const },
+    },
+  };
+
   return (
     <header
       ref={headerRef}
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
         isScrolled ? 'border-border bg-background/90 shadow-header backdrop-blur-xl' : 'border-transparent bg-background/0'
       }`}
     >
@@ -99,7 +166,7 @@ export default function Header() {
         <button
           type="button"
           onClick={() => scrollToSection('hero')}
-          className="group flex min-h-11 items-center gap-3 text-left transition-transform duration-150 active:scale-[0.97]"
+          className="group flex min-h-11 items-center gap-3 text-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px active:scale-[0.98]"
           aria-label="Go to top"
         >
           <MonoLabel
@@ -119,21 +186,27 @@ export default function Header() {
               type="button"
               onClick={() => scrollToSection(item.id)}
               aria-current={activeSection === item.id ? 'true' : undefined}
-              className={`min-h-11 px-4 font-mono text-label uppercase tracking-label-wide transition-[color,transform] duration-150 hover:text-text-primary active:scale-[0.97] ${
+              className={`group relative inline-flex min-h-11 items-center px-4 font-mono text-label uppercase tracking-label-wide transition-[color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:text-text-primary active:scale-[0.98] ${
                 activeSection === item.id ? 'text-text-primary' : 'text-text-secondary'
               }`}
             >
               {item.label}
+              <span
+                aria-hidden="true"
+                className={`absolute inset-x-4 bottom-1 h-px origin-left bg-accent transition-transform duration-300 ease-snap ${
+                  activeSection === item.id ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100'
+                }`}
+              />
             </button>
           ))}
           <Link
             to="/pull-requests"
             aria-current={isArchive ? 'page' : undefined}
-            className={`group relative ml-1 flex min-h-11 items-center gap-2.5 overflow-hidden border border-border-strong px-4 font-mono text-label uppercase tracking-label-wide transition-[border-color,color,transform] duration-150 hover:border-accent active:scale-[0.97] ${
+            className={`group relative ml-1 flex min-h-11 items-center gap-2.5 overflow-hidden border border-border-strong px-4 font-mono text-label uppercase tracking-label-wide transition-[border-color,color,transform] duration-500 hover:border-accent active:scale-[0.98] ${
               isArchive ? 'border-accent text-text-primary' : 'text-text-secondary'
             }`}
           >
-            <span aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-25 group-focus-visible:opacity-25">
+            <span aria-hidden="true" className="pointer-events-none absolute inset-0 scale-100 opacity-0 transition-[opacity,transform] duration-500 ease-out group-hover:scale-105 group-hover:opacity-30 group-focus-visible:scale-105 group-focus-visible:opacity-30">
               <DitherField scene="plasma" palette="accent" pixelSize={4} levels={2} speed={1.6} scale={2.6} />
             </span>
             <PixelPullRequestIcon className="relative h-4 w-4 text-accent" />
@@ -159,7 +232,18 @@ export default function Header() {
             aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
             className="flex h-11 w-11 items-center justify-center rounded-control border border-border text-text-primary transition-transform duration-150 active:scale-[0.97]"
           >
-            {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={isMenuOpen ? 'close' : 'open'}
+                initial={shouldReduceMotion ? false : { rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={shouldReduceMotion ? { duration: 0 } : { rotate: 90, opacity: 0 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
+                className="flex"
+              >
+                {isMenuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+              </motion.span>
+            </AnimatePresence>
           </button>
         </div>
         </Section>
@@ -169,48 +253,52 @@ export default function Header() {
         {isMenuOpen && (
           <motion.div
             id="mobile-nav"
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.2 }}
-            className="border-t border-border bg-surface-strong/95 px-4 py-6 shadow-header backdrop-blur-xl md:hidden"
+            variants={menuContainerVariants}
+            initial="exit"
+            animate="enter"
+            exit="exit"
+            className="max-h-[calc(100svh-4.5rem)] overflow-y-auto overscroll-contain border-t border-border bg-surface-strong/95 px-4 py-6 shadow-header backdrop-blur-xl md:hidden"
           >
             <nav aria-label="Mobile navigation" className="mx-auto flex max-w-[72rem] flex-col">
               {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => scrollToSection(item.id)}
-                  className="flex min-h-14 items-center justify-between border-b border-border font-mono text-label-lg uppercase tracking-label-wide text-text-primary transition-[color,transform] duration-150 active:scale-[0.97]"
-                >
-                  {item.label}
-                  <span className="text-accent" aria-hidden="true">
-                    ↘
-                  </span>
-                </button>
+                <motion.div key={item.id} variants={menuItemVariants}>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection(item.id)}
+                    className="flex min-h-14 w-full items-center justify-between border-b border-border font-mono text-label-lg uppercase tracking-label-wide text-text-primary transition-[color,transform] duration-fast ease-snap active:scale-[0.98]"
+                  >
+                    {item.label}
+                    <span className="text-accent" aria-hidden="true">
+                      ↘
+                    </span>
+                  </button>
+                </motion.div>
               ))}
-              <Link
-                to="/pull-requests"
-                aria-current={location.pathname === '/pull-requests' ? 'page' : undefined}
-                onClick={() => setIsMenuOpen(false)}
-                aria-current={isArchive ? 'page' : undefined}
-                className="flex min-h-14 items-center justify-between border-b border-border font-mono text-label-lg uppercase tracking-label-wide text-text-primary transition-[color,transform] duration-150 active:scale-[0.97]"
-              >
-                <span className="flex items-center gap-3">
-                  <PixelPullRequestIcon className="h-4 w-4 text-accent" />
-                  Open source
-                </span>
-                <span className="text-accent" aria-hidden="true">
-                  ↗
-                </span>
-              </Link>
-              <a
-                href="mailto:haroonbmc0@gmail.com"
-                onClick={() => setIsMenuOpen(false)}
-                className="mt-6 flex min-h-12 items-center justify-center rounded-control bg-accent px-5 font-mono text-label-lg uppercase tracking-label-wide text-accent-foreground transition-transform duration-150 active:scale-[0.97]"
-              >
-                Email ↗
-              </a>
+              <motion.div variants={menuItemVariants}>
+                <Link
+                  to="/pull-requests"
+                  aria-current={isArchive ? 'page' : undefined}
+                  onClick={() => setIsMenuOpen(false)}
+                  className="flex min-h-14 items-center justify-between border-b border-border font-mono text-label-lg uppercase tracking-label-wide text-text-primary transition-[color,transform] duration-fast ease-snap active:scale-[0.98]"
+                >
+                  <span className="flex items-center gap-3">
+                    <PixelPullRequestIcon className="h-4 w-4 text-accent" />
+                    Open source
+                  </span>
+                  <span className="text-accent" aria-hidden="true">
+                    ↗
+                  </span>
+                </Link>
+              </motion.div>
+              <motion.div variants={menuItemVariants}>
+                <a
+                  href="mailto:haroonbmc0@gmail.com"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="mt-6 flex min-h-12 items-center justify-center rounded-control bg-accent px-5 font-mono text-label-lg uppercase tracking-label-wide text-accent-foreground transition-transform duration-fast ease-snap active:scale-[0.98]"
+                >
+                  Email ↗
+                </a>
+              </motion.div>
             </nav>
           </motion.div>
         )}

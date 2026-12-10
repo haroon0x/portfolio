@@ -182,13 +182,13 @@ const rockGrain = (x: number, y: number, seed: number) => {
   return (latticeNoise(shiftX, shiftY) * 0.5 + latticeNoise(shiftX * 2.3, shiftY * 2.3) * 0.25) / 0.75;
 };
 
-const horizonLine = 0.44;
+const horizonLine = 0.38;
 const terrainLayers = 4;
 
 const terrainColumn = (x: number, time: number, out: Float64Array) => {
   for (let layer = 0; layer < terrainLayers; layer += 1) {
     const depth = layer / 3;
-    const scan = x * (2.4 + depth * 3.6) + time * (0.02 + depth * 0.075) + layer * 31;
+    const scan = x * (2.4 + depth * 3.6) + time * (0.07 + depth * 0.245) + layer * 31;
     out[layer] = horizonLine + depth * 0.26 - (0.07 + depth * 0.19) * ridged(scan, layer * 7);
     out[terrainLayers + layer] = ridged(scan + 0.05, layer * 7) - ridged(scan - 0.05, layer * 7);
   }
@@ -207,7 +207,7 @@ const terrainAt = (x: number, y: number, time: number, column: Float64Array) => 
     return clamp((1 - depth * 0.72) * (lit * 0.5 + fall * 0.5 + 0.2), 0, 1);
   }
 
-  const sky = starsAt(x, y, time * 0.3) * 0.85;
+  const sky = starsAt(x, y, time * 0.1) * 0.85;
   if (sky >= 0.3) return sky;
 
   const gap = (horizonLine - y) * 13;
@@ -257,8 +257,9 @@ export function renderFrame(
         const spanX = x - pointerX;
         const spanY = y - frame.pointerY;
         const distance = Math.sqrt(spanX * spanX + spanY * spanY);
-        if (distance < 0.294) {
-          value += frame.pointerStrength * (1 - distance * 3.4) * Math.cos(distance * 22 - time * 4);
+        if (distance < 0.22) {
+          const falloff = 1 - distance / 0.22;
+          value += frame.pointerStrength * falloff * falloff * Math.cos(distance * 34 - time * 6) * 0.5;
         }
       }
 

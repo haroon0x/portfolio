@@ -10,7 +10,7 @@ interface KineticTextProps {
   className?: string;
 }
 
-export default function KineticText({ text, delay = 0, stagger = 0.06, className }: KineticTextProps) {
+export default function KineticText({ text, delay = 0, stagger = 0.045, className }: KineticTextProps) {
   const shouldReduceMotion = useReducedMotion();
   const words = text.split(' ');
 
@@ -22,12 +22,12 @@ export default function KineticText({ text, delay = 0, stagger = 0.06, className
     <span className={cn('inline', className)}>
       {words.map((word, index) => (
         <Fragment key={`${word}-${index}`}>
-          <span className="inline-block overflow-hidden pb-[0.12em] align-bottom">
+          <span className="inline-block overflow-hidden pb-[0.18em] -mb-[0.18em] align-bottom">
             <motion.span
               className="inline-block"
               initial={{ y: '115%' }}
               animate={{ y: 0 }}
-              transition={{ duration: 0.9, delay: delay + index * stagger, ease: ease.out }}
+              transition={{ duration: 0.65, delay: delay + index * stagger, ease: ease.snap }}
             >
               {word}
             </motion.span>

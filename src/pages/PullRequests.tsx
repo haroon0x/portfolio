@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowDownUp, ArrowUpRight, ChevronDown, Filter } from 'lucide-react';
 import { curatePRData, loadPRData, type PRData, type PullRequest } from '../data/prData';
 import {
   ControlChip,
   Heading,
+  KineticText,
   MonoLabel,
   SearchField,
   Section,
@@ -57,7 +58,9 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
   const [sortOrder, setSortOrder] = useState<SortOrder>('desc');
   const [filterStatus, setFilterStatus] = useState<FilterStatus>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedQuery, setDebouncedQuery] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const mobileDetailsRef = useRef<HTMLDetailsElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const organizationParam = searchParams.get('org');
   const repositoryParam = searchParams.get('repo');
@@ -99,13 +102,17 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
 
       if (event.key === 'Escape' && document.activeElement === searchInputRef.current) {
         setSearchQuery('');
-        searchInputRef.current?.blur();
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setDebouncedQuery(searchQuery), 120);
+    return () => window.clearTimeout(timer);
+  }, [searchQuery]);
 
   const monthlyActivity = useMemo(() => {
     const now = new Date();
@@ -220,7 +227,7 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
     const statusFiltered = filterStatus === 'all'
       ? [...repositoryFiltered]
       : repositoryFiltered.filter((pr) => pr.status.toLowerCase() === filterStatus);
-    const query = searchQuery.trim().toLocaleLowerCase();
+    const query = debouncedQuery.trim().toLocaleLowerCase();
     return query
       ? statusFiltered.filter((pr) => (
           pr.title.toLocaleLowerCase().includes(query) ||
@@ -229,7 +236,7 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
           pr.languages.some((language) => language.toLocaleLowerCase().includes(query))
         ))
       : statusFiltered;
-  }, [activeRepository, filterStatus, organizationPRs, searchQuery]);
+  }, [activeRepository, filterStatus, organizationPRs, debouncedQuery]);
 
   const repositoryGroups = useMemo<RepositoryGroup[]>(() => {
     const groups = new Map<string, RepositoryGroup>();
@@ -297,7 +304,12 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
     setSearchParams(nextParams, { replace: true });
   };
 
+  const focusSearch = () => {
+    requestAnimationFrame(() => searchInputRef.current?.focus({ preventScroll: true }));
+  };
+
   const selectRepository = (repository: string | null) => {
+    if (mobileDetailsRef.current) mobileDetailsRef.current.open = false;
     const nextParams = new URLSearchParams(searchParams);
     if (repository) {
       nextParams.set('repo', repository);
@@ -363,7 +375,7 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
       <Section as="main" id="main-content" className="min-h-[100svh] pb-24 pt-32 sm:pb-32 sm:pt-40 lg:pb-40">
       <header className="max-w-5xl">
         <Heading level={1} size="display">
-          Open source contributions
+          <KineticText text="Open source contributions" delay={0.08} />
         </Heading>
         <Text size="lead" className="mt-8 max-w-2xl">
           Pull requests across Kubeflow, Supermemory, Gemma Facet, and other systems I use.
@@ -375,24 +387,32 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
           <StatDefinition
             label="Total"
             value={data.total}
+            delay={0}
+            duration={900}
             className="border-b border-r border-border py-6 pr-5 md:border-b-0 md:px-6 md:first:pl-0"
           />
           <StatDefinition
             label="Merged"
             value={data.merged}
             tone="merged"
+            delay={70}
+            duration={900}
             className="border-b border-border py-6 pl-5 md:border-b-0 md:border-r md:px-6"
           />
           <StatDefinition
             label="Open"
             value={data.open}
             tone="open"
+            delay={140}
+            duration={900}
             className="border-b border-r border-border py-6 pr-5 md:border-b-0 md:px-6"
           />
           <StatDefinition
             label="Organizations"
             value={organizations.length}
             tone="accent"
+            delay={210}
+            duration={900}
             className="border-b border-border py-6 pl-5 md:border-b-0 md:px-6"
           />
         </dl>
@@ -405,22 +425,29 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
             <MonoLabel numeric>{monthlyActivity.reduce((total, month) => total + month.count, 0)} PRs</MonoLabel>
           </div>
           <p className="sr-only">12-month activity: peak {peakMonth.count} pull requests in {peakMonthLabel}.</p>
-          <div aria-hidden="true" className="mt-5 grid h-[4.25rem] grid-cols-12 gap-1.5 sm:gap-3">
+          <div aria-hidden="true" className="mt-5 grid h-[5.25rem] grid-cols-12 gap-1.5 sm:gap-3">
             {monthlyActivity.map((month, index) => {
               const monthLabel = month.date.toLocaleDateString('en', { month: 'short', timeZone: 'UTC' });
               const showLabel = month.isCurrent || month.date.getUTCMonth() === 0;
-              const height = `${Math.max(month.count ? 4 : 1, (month.count / peakCount) * 48)}px`;
+              const heightPct = Math.max(month.count ? 6 : 2, (month.count / peakCount) * 100);
 
               return (
-                <div key={month.key} className="relative flex h-12 items-end">
+                <div key={month.key} className="relative flex h-16 items-end">
+                  {month.count > 0 && month.count === peakCount && (
+                    <span className="absolute -top-6 left-1/2 -translate-x-1/2 font-mono text-label tabular-nums text-text-primary">
+                      {month.count}
+                    </span>
+                  )}
                   <motion.span
-                    initial={shouldReduceMotion ? false : { height: 0 }}
-                    animate={{ height }}
-                    transition={{ duration: 0.3, delay: shouldReduceMotion ? 0 : index * 0.025, ease: ease.out }}
-                    className={`block w-full ${month.isCurrent ? 'bg-accent' : 'bg-border-strong'}`}
+                    initial={shouldReduceMotion ? false : { scaleY: 0 }}
+                    whileInView={{ scaleY: 1 }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : index * 0.035, ease: ease.snap }}
+                    style={{ height: `${heightPct}%` }}
+                    className={`block w-full origin-bottom ${month.isCurrent ? 'bg-accent' : 'bg-border-strong'}`}
                   />
                   {showLabel && (
-                    <span className={`absolute top-14 font-mono text-label uppercase tracking-label-tight ${month.isCurrent ? 'right-0 text-accent' : 'left-0 text-text-muted'}`}>
+                    <span className={`absolute top-[4.25rem] font-mono text-label uppercase tracking-label-tight ${month.isCurrent ? 'right-0 text-accent' : 'left-0 text-text-muted'}`}>
                       {monthLabel}
                     </span>
                   )}
@@ -432,11 +459,11 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
       )}
 
       {data && !loading && (
-        <section aria-labelledby="organization-index-title" className="mt-16 scroll-mt-28 sm:mt-24">
+        <section aria-labelledby="organization-index-title" className="mt-12 scroll-mt-28 sm:mt-16">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6 border-b border-border pb-9">
-            <h2 id="organization-index-title" className="max-w-3xl text-title font-medium leading-[0.92] tracking-[-0.055em] text-text-primary">
+            <Heading level={2} size="display" id="organization-index-title" className="max-w-3xl">
               Where the work landed.
-            </h2>
+            </Heading>
             <div className="flex flex-col items-start gap-4 sm:items-end">
               <button
         type="button"
@@ -468,7 +495,7 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
                     onClick={() => selectOrganization(isActive ? null : organization.name)}
                     aria-pressed={isActive}
                     aria-label={`${isActive ? 'Clear' : 'Show'} ${organization.name} contributions: ${organization.pullRequests} pull requests across ${organization.repositories} repositories`}
-                    className={`group relative flex min-h-40 w-full flex-col overflow-hidden p-5 text-left transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.985] sm:p-6 ${isActive ? 'bg-accent-muted' : 'hover:bg-surface'}`}
+                    className={`group relative flex min-h-36 w-full flex-col overflow-hidden p-5 text-left transition-[background-color,color,transform] duration-200 ease-snap hover:-translate-y-0.5 active:scale-[0.985] sm:p-6 ${isActive ? 'bg-accent-muted' : 'hover:bg-surface'}`}
                   >
                     <span className={`absolute inset-y-0 left-0 w-0.5 transition-colors duration-150 ${isActive ? 'bg-accent' : 'bg-transparent group-hover:bg-border-strong'}`} />
                     <span className="flex w-full items-start justify-between gap-5">
@@ -488,8 +515,15 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
                     </span>
 
                     <span className="mt-auto block w-full pt-5">
-                      <span className="block h-px w-full bg-border">
-                        <span className={`block h-px ${isActive ? 'bg-accent' : 'bg-border-strong'}`} style={{ width: `${contributionWidth}%` }} />
+                      <span className="block h-[3px] w-full bg-border">
+                        <motion.span
+                          initial={shouldReduceMotion ? false : { scaleX: 0 }}
+                          whileInView={{ scaleX: 1 }}
+                          viewport={{ once: true, amount: 0.4 }}
+                          transition={{ duration: 0.6, delay: shouldReduceMotion ? 0 : index * 0.06, ease: ease.snap }}
+                          className={`block h-full origin-left ${isActive ? 'bg-accent' : 'bg-border-strong'}`}
+                          style={{ width: `${contributionWidth}%` }}
+                        />
                       </span>
                       <span className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-mono text-label uppercase tracking-label-tight text-text-muted">
                         <span>{organization.repositories} {organization.repositories === 1 ? 'repository' : 'repositories'}</span>
@@ -508,14 +542,14 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
         </section>
       )}
 
-      <section aria-label="Pull request controls" className="mt-12 border-y border-border py-5 sm:mt-16">
+      <section aria-label="Pull request controls" className="mt-10 border-y border-border py-5 sm:mt-12">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
           <p aria-live="polite" className="font-mono text-label uppercase tracking-label-wide text-text-primary">
             {activeOrganization ? `${activeOrganization.name} / ` : ''}{activeRepository ? `${activeRepository.name.split('/')[1]} / ` : ''}{filteredPRs.length} matches
           </p>
           {data?.lastUpdated && (
             <p className="font-mono text-label uppercase tracking-label text-text-muted">
-              Updated {new Date(data.lastUpdated).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
+              Updated {new Date(data.lastUpdated).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}
             </p>
           )}
         </div>
@@ -595,7 +629,7 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
         </div>
       </section>
 
-      <section aria-label="Pull requests" className="mt-10 border-t border-border sm:mt-12">
+      <section aria-label="Pull requests" className="mt-8 border-t border-border sm:mt-10">
         <header className="flex flex-wrap items-end justify-between gap-6 border-b border-border py-7 sm:py-9">
           <div>
             <h2 className="text-2xl font-medium tracking-[-0.035em] text-text-primary sm:text-3xl">
@@ -609,8 +643,11 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
             {activeRepository && (
               <button
                 type="button"
-                onClick={() => selectRepository(null)}
-                className="min-h-11 rounded-control border border-accent bg-accent-muted px-4 font-mono text-label uppercase tracking-label text-accent transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]"
+                onClick={() => {
+                  selectRepository(null);
+                  focusSearch();
+                }}
+                className="min-h-11 rounded-control border border-accent bg-accent-muted px-4 font-mono text-label uppercase tracking-label text-accent transition-transform duration-fast ease-snap active:scale-[0.97]"
               >
                 Clear {activeRepository.name.split('/')[1]} ×
               </button>
@@ -618,8 +655,11 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
             {activeOrganization && (
               <button
                 type="button"
-                onClick={() => selectOrganization(null)}
-                className="min-h-11 rounded-control border border-border px-4 font-mono text-label uppercase tracking-label text-text-secondary transition-[border-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-accent hover:text-accent active:scale-[0.97]"
+                onClick={() => {
+                  selectOrganization(null);
+                  focusSearch();
+                }}
+                className="min-h-11 rounded-control border border-border-strong px-4 font-mono text-label uppercase tracking-label text-text-secondary transition-[border-color,color,transform] duration-fast ease-snap hover:border-accent hover:text-accent active:scale-[0.97]"
               >
                 Clear {activeOrganization.name} ×
               </button>
@@ -658,13 +698,17 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
           </div>
         ) : (
           <div className="lg:grid lg:grid-cols-[18rem_minmax(0,1fr)]">
-            <details className="group border-b border-border lg:hidden [&>summary::-webkit-details-marker]:hidden">
+            <details ref={mobileDetailsRef} className="group border-b border-border lg:hidden [&>summary::-webkit-details-marker]:hidden">
               <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-4 font-mono text-label uppercase tracking-label text-text-primary">
                 <span className="min-w-0 truncate">{activeRepository ? activeRepository.name : `Repository index / ${repositories.length}`}</span>
-                <ChevronDown className="h-4 w-4 shrink-0 text-text-muted transition-transform duration-150 group-open:rotate-180" />
+                <ChevronDown className="h-4 w-4 shrink-0 text-text-muted transition-transform duration-[250ms] group-open:rotate-180" />
               </summary>
-              <div className="max-h-[24rem] overflow-y-auto border-t border-border">
-                {renderRepositoryIndex()}
+              <div className="grid transition-[grid-template-rows] duration-[250ms] ease-snap [grid-template-rows:0fr] group-open:[grid-template-rows:1fr]">
+                <div className="overflow-hidden">
+                  <div className="max-h-[38svh] overflow-y-auto overscroll-contain border-t border-border">
+                    {renderRepositoryIndex()}
+                  </div>
+                </div>
               </div>
             </details>
 
@@ -683,7 +727,7 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
 
                 return (
                   <section key={repository.name} aria-labelledby={repositoryId} className="scroll-mt-24">
-                    <header className="sticky top-20 z-20 flex flex-wrap items-end justify-between gap-4 border-b border-border bg-background/95 px-4 py-4 backdrop-blur-xl sm:px-6 lg:top-24">
+                    <header className="sticky top-[4.5rem] z-20 flex flex-wrap items-end justify-between gap-4 border-b border-border bg-background/95 px-4 py-4 backdrop-blur-xl sm:px-6 lg:top-20">
                       <div>
                         <h3 id={repositoryId} className="text-lg font-medium tracking-[-0.025em] text-text-primary sm:text-xl">{repository.name}</h3>
                       </div>
@@ -699,6 +743,7 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
                     </header>
 
                     <ul>
+                      <AnimatePresence mode="popLayout" initial={false}>
                       {repository.prs.map((pr, index) => {
                         const number = pr.url.split('/').filter(Boolean).at(-1);
                         const branch = index === repository.prs.length - 1 ? '└─' : '├─';
@@ -707,13 +752,25 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
                         const deletionsWidth = totalChanges ? (pr.deletions / totalChanges) * 100 : 0;
 
                         return (
-                          <li key={pr.url} className="group border-b border-border transition-colors hover:bg-surface">
+                          <motion.li
+                            key={pr.url}
+                            layout={!shouldReduceMotion}
+                            initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, transition: { duration: shouldReduceMotion ? 0 : 0.12 } }}
+                            transition={{
+                              layout: { duration: shouldReduceMotion ? 0 : 0.32, ease: [0.23, 1, 0.32, 1] },
+                              opacity: { duration: shouldReduceMotion ? 0 : 0.18, delay: Math.min(index * 0.015, 0.15) },
+                              y: { duration: shouldReduceMotion ? 0 : 0.18, delay: Math.min(index * 0.015, 0.15) },
+                            }}
+                            className="group border-b border-border transition-colors hover:bg-surface"
+                          >
                             <a
                               href={pr.url}
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={`Open ${pr.title} on GitHub`}
-                              className="grid grid-cols-[auto_minmax(0,1fr)_2.5rem] gap-x-3 gap-y-3 px-4 py-5 sm:px-6 md:grid-cols-[5rem_7rem_minmax(0,1fr)_minmax(9rem,0.35fr)_2.5rem] md:items-center md:gap-5"
+                              className="grid grid-cols-[auto_minmax(0,1fr)_2.5rem] gap-x-3 gap-y-3 px-4 py-4 sm:px-6 md:grid-cols-[5rem_7rem_minmax(0,1fr)_minmax(9rem,0.35fr)_2.5rem] md:items-center md:gap-5"
                             >
                               <span className="flex items-center gap-2 font-mono text-label tabular-nums tracking-label-tight text-text-muted">
                                 <span aria-hidden="true">{branch}</span>
@@ -727,7 +784,7 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
 
                               <span className="col-span-3 min-w-0 md:col-span-1">
                                 <span className="block text-base font-medium leading-6 tracking-[-0.018em] text-text-primary transition-colors group-hover:text-accent sm:text-lg">{pr.title}</span>
-                                <span className="mt-1.5 block overflow-hidden text-ellipsis whitespace-nowrap text-sm leading-6 text-text-secondary">{cleanDescription(pr.description)}</span>
+                                <span className="mt-1.5 block overflow-hidden text-ellipsis whitespace-nowrap text-sm leading-5 text-text-secondary">{cleanDescription(pr.description)}</span>
                               </span>
 
                               <span className="col-span-2 flex flex-wrap items-center gap-x-3 gap-y-1 md:col-span-1 md:block">
@@ -746,9 +803,10 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
                                 <ArrowUpRight className="h-4.5 w-4.5" />
                               </span>
                             </a>
-                          </li>
+                          </motion.li>
                         );
                       })}
+                      </AnimatePresence>
                     </ul>
                   </section>
                 );

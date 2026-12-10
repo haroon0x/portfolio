@@ -27,7 +27,7 @@ type MonoLabelProps<E extends ElementType> = {
 export default function MonoLabel<E extends ElementType = 'span'>({
   as,
   size = 'sm',
-  tracking = 'wide',
+  tracking = 'base',
   tone = 'muted',
   numeric = false,
   className,

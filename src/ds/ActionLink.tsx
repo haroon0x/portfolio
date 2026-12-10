@@ -17,8 +17,8 @@ const arrowSizes = {
 } as const;
 
 const hoverTones = {
-  primary: 'hover:text-text-primary',
-  accent: 'hover:text-accent',
+  primary: 'hover:text-text-primary focus-visible:text-text-primary',
+  accent: 'hover:text-accent focus-visible:text-accent',
 } as const;
 
 interface CommonProps {
@@ -49,7 +49,7 @@ export default function ActionLink({
   ...rest
 }: ActionLinkProps) {
   const shell = cn(
-    'group inline-flex min-h-11 items-center gap-2 transition-[color,transform] duration-150 active:scale-[0.97]',
+    'group inline-flex min-h-11 items-center gap-2 transition-[color,transform] duration-fast ease-snap active:scale-[0.985]',
     sizes[size],
     toneMap[tone],
     hoverTones[hover],
@@ -58,12 +58,12 @@ export default function ActionLink({
   );
 
   const glyph = arrow === 'none' ? null : arrow === 'down' ? (
-    <ArrowDown className={cn(arrowSizes[size], 'transition-transform duration-300 group-hover:translate-y-1')} />
+    <ArrowDown className={cn(arrowSizes[size], 'transition-transform duration-fast ease-snap group-hover:translate-y-1 group-focus-visible:translate-y-1')} />
   ) : (
     <ArrowUpRight
       className={cn(
         arrowSizes[size],
-        'transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5',
+        'transition-transform duration-fast ease-snap group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-focus-visible:translate-x-0.5',
       )}
     />
   );

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { cn } from './cn';
 
 const sizes = {
-  sm: 'h-10 w-10',
+  sm: 'h-11 w-11',
   md: 'h-11 w-11',
 } as const;
 
@@ -23,8 +23,8 @@ type IconButtonProps = CommonProps &
 
 export default function IconButton({ size = 'md', lift = false, className, children, ...rest }: IconButtonProps) {
   const shell = cn(
-    'flex items-center justify-center rounded-control border border-border text-text-primary',
-    'transition-[border-color,color,transform] duration-150 hover:border-accent hover:text-accent active:scale-[0.97]',
+    'flex items-center justify-center rounded-control border border-border-strong text-text-primary',
+    'transition-[border-color,color,transform] duration-fast ease-snap hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent active:scale-[0.94]',
     sizes[size],
     lift && 'hover:-translate-y-0.5',
     className,

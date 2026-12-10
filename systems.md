@@ -82,7 +82,9 @@ There is no test runner besides Playwright, no formatter config, and no pre-comm
 ├── public/
 │   ├── pr-data.json            generated dataset (tracked; ~45 KB)
 │   ├── fonts/                  4 self-hosted woff2 (Geist, Geist Mono × latin/latin-ext)
-│   ├── swarm-cursors.js        vendored 158 KB "swarm rebuild" overlay, auto-runs 600 ms after load
+│   ├── swarm-cursors.js        vendored 158 KB "swarm rebuild" overlay, manual start only (footer button)
+│   ├── video/                  saul-intro.{webm,mp4} hero film, saul-poster.webp
+│   ├── audio/                  let-it-happen-loop.m4a looping site audio
 │   ├── og-card.png, og-image.svg, favicon.svg
 │   ├── hands-960.webp          source bitmap that AsciiHands samples into glyphs at runtime
 │   ├── resume.pdf              the résumé linked from Work
@@ -97,11 +99,10 @@ There is no test runner besides Playwright, no formatter config, and no pre-comm
 │   ├── entry-server.tsx        SSR entry: renderToString(AppContent) — used only at build
 │   ├── App.tsx                 router, route metadata, scroll manager, global shell
 │   ├── index.css               theme colour variables, @font-face, global resets/utilities
-│   ├── contexts/ThemeContext.tsx
 │   ├── data/prData.ts          PR types, schema validation, fetch cache, curation rule
 │   ├── ds/                     design-system primitives (barrel: src/ds/index.ts)
 │   ├── components/             page sections and effects
-│   ├── lib/                    dither scene math + web worker
+│   ├── lib/                    dither scene math + web worker, programmatic scroll helper
 │   └── pages/                  Home, Blog, PullRequests, NotFound
 ├── tests/ui.spec.ts            route/a11y/mobile-menu/PR-filter smoke tests
 ├── plans/                      historical redesign plans (003–007 DONE), audits
@@ -146,7 +147,7 @@ in `index.html` breaks the build by design instead of silently shipping wrong me
 
 ### Route shell (`src/App.tsx`)
 
-`ThemeProvider → skip link → RouteScrollManager → RouteMetadataManager → AppErrorBoundary →
+`skip link → RouteScrollManager → RouteMetadataManager → AppErrorBoundary → SoundProvider →
 MotionConfig → ScrollProgress + Header + AnimatedRoutes + Footer`.
 
 `RouteMetadataManager` keeps `document.title`, canonical, description, OG/Twitter tags, robots,
@@ -273,38 +274,45 @@ docs describe live UI.
 | `Reveal` | `src/ds/Reveal.tsx` | framer-motion entry/scroll reveal wrapper using house easing |
 | `DitherField` | `src/components/DitherField.tsx` | 2-bit ordered-dither canvas; worker-first with main-thread fallback |
 | `DitherBand` | `src/components/DitherBand.tsx` | full-bleed animated band with optional mono label/caption |
-| `DitherPlate` | `src/components/DitherPlate.tsx` | framed still with figure number and caption |
+| `DitherPlate` | `src/components/DitherPlate.tsx` | framed still with figure number and caption (currently unused on Home; the terrain band and footer stars carry the dither motif) |
 | Dither maths | `src/lib/ditherScenes.ts` | scenes `plasma`, `stars`, `bloom`, `terrain`; palettes `accent`, `spectrum`, `mono` |
 | Dither worker | `src/lib/ditherWorker.ts` | OffscreenCanvas via `transferControlToOffscreen`; stops when off-screen |
 | `AsciiHands` | `src/components/AsciiHands.tsx` | 52×59 ASCII glyph field behind the hero; pointer handoff + idle drift + decode sequence |
 | `Doodles` | `src/components/Doodles.tsx` | hand-drawn SVG accents with springy pop-in |
 | `ScrollProgress` | `src/components/ScrollProgress.tsx` | top hairline progress bar |
-| `swarm-cursors.js` | `public/swarm-cursors.js` | vendored overlay: wipes the page and rebuilds it with fake cursors |
+| `swarm-cursors.js` | `public/swarm-cursors.js` | vendored overlay: wipes the page and rebuilds it with fake cursors; manual start only, via the footer "don't click." button (`window.SwarmCursors.start()`) |
+| Hero intro film | `src/components/Hero.tsx`, `public/video/saul-intro.{webm,mp4}`, `public/video/saul-poster.webp` | Saul clip with its own audio track, uncropped `object-contain` in a theatre-darkness mask; unmuted play attempt with muted fallback and first-gesture unmute of the same element; from the 15.38s "Check it out" moment it dissolves (no pause) back to the normal hero while its audio hands off to the provider loop on unmount |
+| SoundProvider | `src/components/SoundProvider.tsx`, `public/audio/let-it-happen-loop.mp4` | owns the registered hero video plus an always-mounted hidden looping song video (linked guitar-loop track segment) so music survives route changes after the finish handoff; one fixed minimal Stop/Play pill is the only music control, and the stopped preference persists in `localStorage` (`haroon0x-sound`) |
 
-The swarm file is a vendored embed build. It carries one local patch: the intro logo
-`<img>` gets `alt = ""` so axe does not flag the decorative overlay (`image-alt`, critical).
-Re-apply that patch if the file is ever replaced from upstream.
+The swarm file is a vendored embed build. It carries local patches: the intro logo
+`<img>` gets `alt = ""` so axe does not flag the decorative overlay (`image-alt`, critical),
+and the `?swarm` URL auto-start branch is removed. Re-apply those patches if the file is
+ever replaced from upstream.
 
 Adding a dither scene means extending the `Scene` map in `ditherScenes.ts`; the worker and
 fallback path share one implementation. Keep per-column work out of per-row loops and respect
 the existing perf budget (see the terrain notes in `design/DESIGN_SYSTEM.md`).
 
-**Swarm overlay gotcha:** `index.html` loads it with `data-trigger="auto" data-delay="600"`,
-so it takes over the page shortly after load. It honours `prefers-reduced-motion` by skipping.
-For screenshots, e2e runs, or visual checks, launch with reduced motion or block
-`**/swarm-cursors.js`; otherwise captures show a half-rebuilt page with a status bar.
+**Swarm overlay gotcha:** `index.html` loads it with `data-trigger="none" data-hotkey=""`, so
+nothing auto-starts on load and the vendored floating button/hotkey are off. The only intended
+trigger is the footer "don't click." button calling `window.SwarmCursors.start()` (looked up
+lazily at click time; the script is `defer`). Manual starts ignore `prefers-reduced-motion` in
+the vendored code, so the explicit click is the consent. Local patches to the vendored file:
+the original `alt=""` patch on the intro logo image (see the snapshot section), `?swarm` URL
+auto-start removed, so the button really is the only trigger. For screenshots, e2e runs, or
+visual checks the script is inert unless clicked,
+but block `**/swarm-cursors.js` anyway if a capture must be swarm-free.
 
 ---
 
 ## 9. Theming
 
-- Two class-scoped palettes: `.theme-dark` (default) and `.theme-light`, defined in `index.css`.
-- An inline script in `index.html` reads `localStorage['portfolio-theme']` and the system
-  preference **before paint** to avoid a flash; the server-rendered HTML ships `theme-dark`.
-- `ThemeProvider` (`src/contexts/ThemeContext.tsx`) owns the live value, persists toggles,
-  follows system changes when no explicit preference is stored, and updates `theme-color`.
-- `ThemeToggle` adds `.theme-transition` to `<html>` for 350ms so surfaces and borders crossfade.
-- Dither fields read colour tokens at mount and re-initialise when the theme changes.
+- One theme only: `.theme-dark` on `<html>` in `index.html`, with all colour tokens defined in
+  `index.css`. There is no light palette, toggle, context, or pre-paint boot script; the old
+  theming system was removed in the "black-only theme" commit. Older notes mentioning
+  `ThemeProvider` or `localStorage['portfolio-theme']` are stale.
+- `theme-color` (`#070706`) and `color-scheme: dark` are static in `index.html`.
+- Dither fields read colour tokens at mount; the palette is fixed dark.
 
 ---
 
@@ -405,7 +413,7 @@ Behavioural things that will bite if ignored:
 
 | I want to… | Do this |
 |---|---|
-| Change the accent colour | edit `--color-accent*` in `.theme-dark` / `.theme-light` in `src/index.css` |
+| Change the accent colour | edit `--color-accent*` in `.theme-dark` in `src/index.css` |
 | Add a selected-work project | add to `featuredProjects` or `archiveProjects` in `src/components/Work.tsx`; mirror in `public/llms.txt` if notable |
 | Change the contact email | search `haroonbmc0@gmail.com` (Header desktop + mobile, Footer) |
 | Add a top-level page | see the six-step checklist in [Routes](#5-routes) |
@@ -413,7 +421,7 @@ Behavioural things that will bite if ignored:
 | Refresh the PR dataset | `npm run fetch-prs` (or trigger the Actions workflow) |
 | Add a dither scene | extend `ditherScenes.ts`, expose the name in `DitherScene`, pass `scene` to `DitherField` |
 | Change typography scale | `fontSize` / `letterSpacing` in `tailwind.config.js`; document in `design/DESIGN_SYSTEM.md` |
-| Change the homepage order | `src/pages/Home.tsx` (Hero → OpenSourceProof → DitherBand → Work → DitherPlate) |
+| Change the homepage order | `src/pages/Home.tsx` (Hero → OpenSourceProof → terrain DitherBand → Work → plasma DitherBand) |
 | Deploy the visitor worker | `npx wrangler@4.112.0 deploy --config visitor-counter/wrangler.jsonc`, then set `VITE_VISITOR_COUNTER_URL` and redeploy Render |
 | Regenerate the OG image | edit/use `scripts/og-template.html`, export to `public/og-card.png` (manual) |
 

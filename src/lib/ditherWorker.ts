@@ -11,6 +11,9 @@ interface WorkerField {
   speed: number;
   visible: boolean;
   lastDraw: number;
+  fieldTime: number;
+  lastPaintAt: number;
+  lastPointerAt: number;
 }
 
 type InboundMessage =
@@ -37,11 +40,19 @@ const resize = (field: WorkerField, columns: number, rows: number) => {
 const paint = (field: WorkerField, now: number) => {
   if (!field.image) return;
   field.lastDraw = now;
-  renderFrame(field.image.data, field.settings, field.frame, field.columnData, (now / 1000) * field.speed);
+  const delta = field.lastPaintAt > 0 ? (now - field.lastPaintAt) / 1000 : 0;
+  field.lastPaintAt = now;
+  const idleFactor = now - field.lastPointerAt < 1000 ? 1 : 0.35;
+  field.fieldTime += delta * field.speed * idleFactor;
+  renderFrame(field.image.data, field.settings, field.frame, field.columnData, field.fieldTime);
   field.context.putImageData(field.image, 0, 0);
 };
 
 const tick = () => {
+  if (fields.size === 0) {
+    ticking = false;
+    return;
+  }
   const now = performance.now();
 
   fields.forEach((field) => {
@@ -70,6 +81,9 @@ self.onmessage = ({ data }: MessageEvent<InboundMessage>) => {
       speed: data.speed,
       visible: true,
       lastDraw: 0,
+      fieldTime: 0,
+      lastPaintAt: 0,
+      lastPointerAt: 0,
     };
 
     fields.set(data.id, field);
@@ -105,6 +119,7 @@ self.onmessage = ({ data }: MessageEvent<InboundMessage>) => {
       field.frame.pointerX = data.x;
       field.frame.pointerY = data.y;
       field.frame.pointerStrength = data.strength;
+      field.lastPointerAt = performance.now();
       break;
     case 'visible':
       field.visible = data.visible;

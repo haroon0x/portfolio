@@ -3,8 +3,8 @@ import { cn } from './cn';
 import { tone as toneMap, type Tone } from './tokens';
 
 const sizes = {
-  lead: 'text-lg leading-8 sm:text-xl sm:leading-9',
-  base: 'leading-7',
+  lead: 'text-lead',
+  base: 'text-base leading-[1.65]',
   sm: 'text-sm leading-6',
 } as const;
 

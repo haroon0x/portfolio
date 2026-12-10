@@ -26,7 +26,9 @@ export const statusTone = {
   Closed: 'text-status-closed',
 } as const;
 
-export const press = 'transition-[border-color,background-color,color,transform] duration-150 ease-out active:scale-[0.97]';
+export const press = 'transition-[border-color,background-color,color,transform] duration-fast ease-snap active:scale-[0.97]';
+
+export const springPop = { stiffness: 260, damping: 18 } as const;
 
 export const control = 'min-h-11 rounded-control border px-4 font-mono text-label uppercase tracking-label';
 

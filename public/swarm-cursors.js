@@ -3980,11 +3980,6 @@
 
     const ready = (fn) => (document.readyState === "complete" ? fn() : window.addEventListener("load", fn, { once: true }));
     ready(() => {
-      const params = new URLSearchParams(location.search);
-      if (params.has("swarm") && params.get("swarm") !== "0") {
-        setTimeout(start, cfg.delay);
-        return;
-      }
       if (!pathOk()) return;
       if (cfg.trigger === "button") mountButton();
       else if (cfg.trigger === "auto") {
