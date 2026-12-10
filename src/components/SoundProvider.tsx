@@ -295,6 +295,7 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
         }
       }
       if (audibleRef.current && !adoptedRef.current) return;
+      if (!videoRef.current && !adoptedRef.current) return;
       const audio = audioRef.current;
       if (audibleRef.current && adoptedRef.current && audio && !audio.paused) return;
       startAudible();
