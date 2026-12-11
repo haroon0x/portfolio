@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { ActionLink, ControlChip, MonoLabel } from '../ds';
+import DontClickButton from './DontClickButton';
 import { useSound } from './SoundProvider';
 import { scrollToElement } from '../lib/scroll';
 
@@ -712,6 +713,7 @@ export default function Hero() {
               <ActionLink href="https://github.com/haroon0x" hover="accent">
                 GitHub
               </ActionLink>
+              <DontClickButton />
             </div>
           </div>
           <div
