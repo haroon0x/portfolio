@@ -24,6 +24,7 @@ export default function Footer() {
   const dontClickRef = useRef<HTMLButtonElement>(null);
   const noButtonRef = useRef<HTMLButtonElement>(null);
   const savedScrollRef = useRef(0);
+  const swarmLoadingRef = useRef(false);
   const [swarmRunning, setSwarmRunning] = useState(false);
   const [confirmingSwarm, setConfirmingSwarm] = useState(false);
   const [swarmUnavailable, setSwarmUnavailable] = useState(false);
@@ -54,9 +55,26 @@ export default function Footer() {
     if (window.SwarmCursors) {
       setSwarmUnavailable(false);
       window.SwarmCursors.start();
-    } else {
-      setSwarmUnavailable(true);
+      return;
     }
+    if (swarmLoadingRef.current) return;
+    swarmLoadingRef.current = true;
+    setSwarmUnavailable(false);
+    const script = document.createElement('script');
+    script.src = '/swarm-cursors.js';
+    script.async = true;
+    script.dataset.trigger = 'none';
+    script.dataset.hotkey = '';
+    script.onload = () => {
+      swarmLoadingRef.current = false;
+      if (window.SwarmCursors) window.SwarmCursors.start();
+      else setSwarmUnavailable(true);
+    };
+    script.onerror = () => {
+      swarmLoadingRef.current = false;
+      setSwarmUnavailable(true);
+    };
+    document.body.appendChild(script);
   };
 
   const handleDontClick = () => {

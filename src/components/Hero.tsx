@@ -8,7 +8,9 @@ const PHRASE_AT = 15;
 const FREEZE_AT = 15.38;
 const EXIT_MS = 1150;
 const SKIP_EXIT_MS = 420;
-const BAIL_MS = 2500;
+const STALL_MS = 3000;
+const TAP_FALLBACK_MS = 6000;
+const LOOP_PRIME_AT = 12;
 const GRAIN_BG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 
 interface CaptionWord {
@@ -39,7 +41,7 @@ const quantize = (value: number, step: number) => Math.round(value / step) * ste
 
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
-  const { attachVideo, detachVideo, duck, restore, finishToLoop } = useSound();
+  const { attachVideo, detachVideo, duck, restore, finishToLoop, primeLoop } = useSound();
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const handsRef = useRef<HTMLDivElement>(null);
@@ -84,18 +86,23 @@ export default function Hero() {
   const lastGrainOpacityRef = useRef(-1);
   const lastGrainStepRef = useRef(-1);
   const lastOriginRef = useRef('');
+  const lastOpacityRef = useRef('');
+  const lastTransformRef = useRef('');
+  const captionIndexRef = useRef(-1);
+  const loopPrimedRef = useRef(false);
   const isDesktopRef = useRef(false);
   const focusWasInControlsRef = useRef(false);
 
   const [phase, setPhase] = useState<IntroPhase>('done');
   const [constrained, setConstrained] = useState(false);
+  const [connectionReady, setConnectionReady] = useState(false);
   const [manualIntro, setManualIntro] = useState(false);
   const [hasPlayed, setHasPlayed] = useState(false);
+  const [needsTap, setNeedsTap] = useState(false);
   const [captionIndex, setCaptionIndex] = useState(-1);
-  const [visibilityTick, setVisibilityTick] = useState(0);
 
   const reduced = shouldReduceMotion === true;
-  const introAvailable = shouldReduceMotion === false && !constrained;
+  const introAvailable = shouldReduceMotion === false && connectionReady && !constrained;
   const showVideo = (introAvailable || manualIntro) && phase !== 'done' && !reduced;
   const copyVisible = phase === 'fading' || phase === 'done';
 
@@ -119,6 +126,7 @@ export default function Hero() {
         : undefined;
     const slowType = /2g|3g/.test(connection?.effectiveType ?? '');
     setConstrained(Boolean(connection?.saveData) || slowType);
+    setConnectionReady(true);
   }, []);
 
   useEffect(() => {
@@ -127,6 +135,10 @@ export default function Hero() {
       setPhase('intro');
     }
   }, [introAvailable]);
+
+  useEffect(() => {
+    if (showVideo && entranceStartRef.current === null) entranceStartRef.current = performance.now();
+  }, [showVideo]);
 
   const clearCopyStyles = useCallback(() => {
     for (const el of copyChildrenRef.current) {
@@ -201,11 +213,14 @@ export default function Hero() {
 
   useEffect(() => {
     if (phase !== 'intro' || hasPlayed) return;
-    const bailTimer = window.setTimeout(() => {
-      if (!document.hidden) startExit(SKIP_EXIT_MS);
-    }, BAIL_MS);
-    return () => window.clearTimeout(bailTimer);
-  }, [phase, hasPlayed, visibilityTick, startExit]);
+    const fallbackTimer = window.setTimeout(() => {
+      if (document.hidden) return;
+      const video = videoRef.current;
+      if (!video || !video.paused) return;
+      setNeedsTap(true);
+    }, TAP_FALLBACK_MS);
+    return () => window.clearTimeout(fallbackTimer);
+  }, [phase, hasPlayed]);
 
   useEffect(() => {
     if (phase !== 'fading') return;
@@ -228,8 +243,9 @@ export default function Hero() {
         lastAdvanceRef.current = performance.now();
         return;
       }
-      if (hasPlayed && performance.now() - lastAdvanceRef.current > 3000) {
-        startExit(SKIP_EXIT_MS);
+      if (hasPlayed && performance.now() - lastAdvanceRef.current > STALL_MS) {
+        if (video.paused) setNeedsTap(true);
+        else startExit(SKIP_EXIT_MS);
       }
     }, 500);
     return () => window.clearInterval(stall);
@@ -270,9 +286,9 @@ export default function Hero() {
         if (exitStartRef.current !== null) exitStartRef.current += delta;
         if (freezeAtRef.current !== null) freezeAtRef.current += delta;
       }
-      setVisibilityTick((value) => value + 1);
       if (phaseRef.current === 'intro' && !frozenRef.current) {
-        videoRef.current?.play().catch(() => undefined);
+        const video = videoRef.current;
+        if (video) void video.play().catch(() => setNeedsTap(true));
       }
     };
     document.addEventListener('visibilitychange', onVisibility);
@@ -288,10 +304,36 @@ export default function Hero() {
   }, [showVideo]);
 
   useEffect(() => {
-    if (manualIntro && phase === 'intro') {
-      videoRef.current?.play().catch(() => undefined);
-    }
-  }, [manualIntro, phase]);
+    if (!showVideo) return;
+    const video = videoRef.current;
+    if (!video) return;
+    let cancelled = false;
+    const start = () => {
+      const playback = video.play();
+      if (!playback) return;
+      void playback.catch(() => {
+        if (cancelled) return;
+        if (!video.muted) {
+          video.muted = true;
+          video.defaultMuted = true;
+          void video.play().catch(() => {
+            if (!cancelled) setNeedsTap(true);
+          });
+          return;
+        }
+        setNeedsTap(true);
+      });
+    };
+    start();
+    const fallback = window.setTimeout(() => {
+      if (cancelled || document.hidden) return;
+      if (video.paused && video.readyState >= 1) setNeedsTap(true);
+    }, 2600);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(fallback);
+    };
+  }, [showVideo]);
 
   useEffect(() => {
     if (!showVideo || reduced) return;
@@ -311,7 +353,10 @@ export default function Hero() {
       if (video) {
         if (frame % 6 === 0 || phaseRef.current !== 'intro') {
           const nextCaption = CAPTIONS.reduce((found, cue, index) => (t >= cue.at ? index : found), -1);
-          setCaptionIndex((current) => (current === nextCaption ? current : nextCaption));
+          if (nextCaption !== captionIndexRef.current) {
+            captionIndexRef.current = nextCaption;
+            setCaptionIndex(nextCaption);
+          }
         }
         const frameDelta = prevTRef.current >= 0 ? Math.min(0.1, Math.max(0, t - prevTRef.current)) : 0;
         prevTRef.current = t;
@@ -353,8 +398,16 @@ export default function Hero() {
           video.style.filter = filter;
           lastFilterRef.current = filter;
         }
-        video.style.opacity = String(opacity);
-        video.style.transform = `translate3d(0, 0, 0) scale(${scale})`;
+        const opacityValue = opacity.toFixed(3);
+        if (opacityValue !== lastOpacityRef.current) {
+          video.style.opacity = opacityValue;
+          lastOpacityRef.current = opacityValue;
+        }
+        const transform = `translate3d(0, 0, 0) scale(${scale.toFixed(4)})`;
+        if (transform !== lastTransformRef.current) {
+          video.style.transform = transform;
+          lastTransformRef.current = transform;
+        }
         const origin = '50% 50%';
         if (origin !== lastOriginRef.current) {
           video.style.transformOrigin = origin;
@@ -397,8 +450,11 @@ export default function Hero() {
       }
 
       if (captionRef.current) {
-        const currentCaption = CAPTIONS[captionIndex];
-        const nextCaption = captionIndex >= 0 && captionIndex < CAPTIONS.length - 1 ? CAPTIONS[captionIndex + 1] : null;
+        const currentCaption = CAPTIONS[captionIndexRef.current];
+        const nextCaption =
+          captionIndexRef.current >= 0 && captionIndexRef.current < CAPTIONS.length - 1
+            ? CAPTIONS[captionIndexRef.current + 1]
+            : null;
         let cueOut = 0;
         if (currentCaption && nextCaption && phaseRef.current === 'intro') {
           const untilNext = nextCaption.at - t;
@@ -443,16 +499,47 @@ export default function Hero() {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [showVideo, reduced, startExit, finishIntro, captionIndex]);
+  }, [showVideo, reduced, startExit, finishIntro]);
 
   const handlePlaying = () => {
     if (entranceStartRef.current === null) entranceStartRef.current = performance.now();
+    setNeedsTap(false);
     setHasPlayed(true);
+  };
+
+  const handleCanPlay = () => {
+    const video = videoRef.current;
+    if (!video || phaseRef.current === 'done' || !video.paused) return;
+    void video.play().catch(() => setNeedsTap(true));
+  };
+
+  const handleTimeUpdate = () => {
+    if (loopPrimedRef.current) return;
+    const video = videoRef.current;
+    if (!video || video.currentTime < LOOP_PRIME_AT) return;
+    loopPrimedRef.current = true;
+    primeLoop();
+  };
+
+  const handleTapPlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    setNeedsTap(false);
+    void video.play().catch(() => setNeedsTap(true));
+  };
+
+  const handlePause = () => {
+    if (document.hidden || phaseRef.current !== 'intro') return;
+    window.setTimeout(() => {
+      const video = videoRef.current;
+      if (video && video.paused && !document.hidden && phaseRef.current === 'intro') setNeedsTap(true);
+    }, 400);
   };
 
   const handlePlayIntro = () => {
     if (reduced) return;
     startedRef.current = true;
+    setNeedsTap(false);
     setManualIntro(true);
     setPhase('intro');
   };
@@ -509,14 +596,17 @@ export default function Hero() {
           ref={setVideoRef}
           muted
           playsInline
-          autoPlay={!manualIntro}
-          preload="metadata"
+          autoPlay
+          preload="auto"
           poster="/video/saul-poster.webp"
           aria-hidden="true"
           tabIndex={-1}
           disablePictureInPicture
           disableRemotePlayback
           onPlaying={handlePlaying}
+          onCanPlay={handleCanPlay}
+          onTimeUpdate={handleTimeUpdate}
+          onPause={handlePause}
           onEnded={() => {
             if (phaseRef.current === 'intro' || phaseRef.current === 'holding') startExit(EXIT_MS);
             else finishIntro();
@@ -551,6 +641,22 @@ export default function Hero() {
             style={{ backgroundImage: GRAIN_BG }}
           />
         </>
+      )}
+
+      {showVideo && needsTap && (
+        <button
+          type="button"
+          onClick={handleTapPlay}
+          aria-label="Play the intro film with sound"
+          className="absolute inset-0 z-[5] flex items-center justify-center bg-[rgb(var(--color-bg)/0.28)] px-6 text-center"
+        >
+          <span className="flex min-h-11 flex-col items-center justify-center gap-1 border border-border-strong bg-surface/90 px-6 py-3 backdrop-blur-xl">
+            <span className="font-mono text-label uppercase tracking-label-wide text-text-primary">Play intro</span>
+            <span className="font-mono text-[10px] uppercase tracking-label-wide text-text-secondary">
+              With sound · 15 seconds
+            </span>
+          </span>
+        </button>
       )}
 
       <h1 ref={headingRef} tabIndex={-1} className="sr-only">

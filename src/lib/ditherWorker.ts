@@ -54,15 +54,21 @@ const tick = () => {
     return;
   }
   const now = performance.now();
+  let active = false;
 
   fields.forEach((field) => {
     if (!field.visible) return;
+    active = true;
     if (now - field.lastDraw < field.interval) return;
     field.frame.pointerStrength *= 0.9;
     if (field.frame.pointerStrength < 0.01) field.frame.pointerStrength = 0;
     paint(field, now);
   });
 
+  if (!active) {
+    ticking = false;
+    return;
+  }
   setTimeout(tick, 8);
 };
 
@@ -79,7 +85,7 @@ self.onmessage = ({ data }: MessageEvent<InboundMessage>) => {
       columnData: new Float64Array(slotsFor(data.settings.scene)),
       interval: data.interval,
       speed: data.speed,
-      visible: true,
+      visible: false,
       lastDraw: 0,
       fieldTime: 0,
       lastPaintAt: 0,
@@ -88,12 +94,6 @@ self.onmessage = ({ data }: MessageEvent<InboundMessage>) => {
 
     fields.set(data.id, field);
     resize(field, data.columns, data.rows);
-    paint(field, performance.now());
-
-    if (!ticking) {
-      ticking = true;
-      tick();
-    }
     return;
   }
 
@@ -106,11 +106,11 @@ self.onmessage = ({ data }: MessageEvent<InboundMessage>) => {
       field.interval = data.interval;
       field.speed = data.speed;
       field.columnData = new Float64Array(slotsFor(data.settings.scene));
-      paint(field, performance.now());
+      if (field.visible) paint(field, performance.now());
       break;
     case 'size':
       resize(field, data.columns, data.rows);
-      paint(field, performance.now());
+      if (field.visible) paint(field, performance.now());
       break;
     case 'shift':
       field.frame.shift = data.shift;
@@ -123,6 +123,10 @@ self.onmessage = ({ data }: MessageEvent<InboundMessage>) => {
       break;
     case 'visible':
       field.visible = data.visible;
+      if (data.visible && !ticking) {
+        ticking = true;
+        tick();
+      }
       break;
     case 'release':
       fields.delete(data.id);

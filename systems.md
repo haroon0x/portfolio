@@ -68,7 +68,7 @@ There is no test runner besides Playwright, no formatter config, and no pre-comm
 ```
 .
 ├── index.html                  HTML shell: meta, OG/Twitter, JSON-LD, font preloads, GA tag,
-│                               inline theme boot script, #pr-data placeholder, swarm script
+│                               inline theme boot script, #pr-data placeholder
 ├── vite.config.ts              React plugin, manual vendor chunks, terser (drops console in prod)
 ├── tailwind.config.js          semantic token → Tailwind mapping, type scale, tracking, motion
 ├── postcss.config.js           tailwind + autoprefixer
@@ -281,8 +281,8 @@ docs describe live UI.
 | `Doodles` | `src/components/Doodles.tsx` | hand-drawn SVG accents with springy pop-in |
 | `ScrollProgress` | `src/components/ScrollProgress.tsx` | top hairline progress bar |
 | `swarm-cursors.js` | `public/swarm-cursors.js` | vendored overlay: wipes the page and rebuilds it with fake cursors; manual start only, via the footer "don't click." button (`window.SwarmCursors.start()`) |
-| Hero intro film | `src/components/Hero.tsx`, `public/video/saul-intro.{webm,mp4}`, `public/video/saul-poster.webp` | Saul clip with its own audio track, uncropped `object-contain` in a theatre-darkness mask; unmuted play attempt with muted fallback and first-gesture unmute of the same element; from the 15.38s "Check it out" moment it dissolves (no pause) back to the normal hero while its audio hands off to the provider loop on unmount |
-| SoundProvider | `src/components/SoundProvider.tsx`, `public/audio/let-it-happen-loop.mp4` | owns the registered hero video plus an always-mounted hidden looping song video (linked guitar-loop track segment) so music survives route changes after the finish handoff; one fixed minimal Stop/Play pill is the only music control, and the stopped preference persists in `localStorage` (`haroon0x-sound`) |
+| Hero intro film | `src/components/Hero.tsx`, `public/video/saul-intro.{webm,mp4}`, `public/video/saul-poster.webp` | Saul clip with its own audio track, uncropped `object-contain` in a theatre-darkness mask; MP4/AAC first, muted autoplay, an unmuted attempt that falls back to muted playback (Chrome pauses instead of rejecting when it unmutes without activation), and a poster-first tap overlay when autoplay is blocked; from the 15.38s "Check it out" moment it dissolves (no pause) back to the normal hero while its audio hands off to the provider loop on unmount |
+| SoundProvider | `src/components/SoundProvider.tsx`, `public/audio/let-it-happen-loop.mp4` | owns the registered hero video plus a hidden looping song video (linked guitar-loop track segment) that is primed at 12s and only unmuted when the browser allows audible playback; one fixed minimal Stop/Play pill is the only music control, and the stopped preference persists in `localStorage` (`haroon0x-sound`) |
 
 The swarm file is a vendored embed build. It carries local patches: the intro logo
 `<img>` gets `alt = ""` so axe does not flag the decorative overlay (`image-alt`, critical),
@@ -293,10 +293,10 @@ Adding a dither scene means extending the `Scene` map in `ditherScenes.ts`; the 
 fallback path share one implementation. Keep per-column work out of per-row loops and respect
 the existing perf budget (see the terrain notes in `design/DESIGN_SYSTEM.md`).
 
-**Swarm overlay gotcha:** `index.html` loads it with `data-trigger="none" data-hotkey=""`, so
-nothing auto-starts on load and the vendored floating button/hotkey are off. The only intended
-trigger is the footer "don't click." button calling `window.SwarmCursors.start()` (looked up
-lazily at click time; the script is `defer`). Manual starts ignore `prefers-reduced-motion` in
+**Swarm overlay gotcha:** it is no longer downloaded on page load. The footer "don't click."
+button injects `/swarm-cursors.js` on first click with `data-trigger="none" data-hotkey=""`, so
+nothing auto-starts and the vendored floating button/hotkey stay off, then calls
+`window.SwarmCursors.start()`. Manual starts ignore `prefers-reduced-motion` in
 the vendored code, so the explicit click is the consent. Local patches to the vendored file:
 the original `alt=""` patch on the intro logo image (see the snapshot section), `?swarm` URL
 auto-start removed, so the button really is the only trigger. For screenshots, e2e runs, or

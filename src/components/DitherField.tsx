@@ -136,11 +136,15 @@ export default function DitherField({
 
       const { id } = workerRef.current;
 
+      const syncVisible = () => {
+        worker.postMessage({ type: 'visible', id, visible: visibleRef.current && !document.hidden });
+      };
       const observer = new IntersectionObserver(([entry]) => {
         visibleRef.current = entry.isIntersecting;
-        worker.postMessage({ type: 'visible', id, visible: entry.isIntersecting });
+        syncVisible();
       }, { threshold: 0 });
       observer.observe(canvas);
+      document.addEventListener('visibilitychange', syncVisible);
 
       const resizeObserver = new ResizeObserver(() => worker.postMessage({ type: 'size', id, ...measure() }));
       resizeObserver.observe(canvas);
@@ -159,6 +163,7 @@ export default function DitherField({
       return () => {
         observer.disconnect();
         resizeObserver.disconnect();
+        document.removeEventListener('visibilitychange', syncVisible);
         if (shiftFrame !== undefined) window.cancelAnimationFrame(shiftFrame);
         worker.postMessage({ type: 'release', id });
         if (workerRef.current?.id === id) workerRef.current = undefined;

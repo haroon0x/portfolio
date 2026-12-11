@@ -4,6 +4,7 @@ import { Play, Square } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
 const STORAGE_KEY = 'haroon0x-sound';
+const LOOP_DURATION = 23;
 
 interface SoundContextValue {
   playing: boolean;
@@ -12,6 +13,7 @@ interface SoundContextValue {
   attachVideo: (element: HTMLVideoElement | null) => void;
   detachVideo: () => void;
   finishToLoop: () => void;
+  primeLoop: () => void;
   duck: (level?: number, durationMs?: number) => void;
   restore: (durationMs?: number) => void;
 }
@@ -46,23 +48,21 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
   const fadeRef = useRef<number | null>(null);
   const generationRef = useRef(0);
   const targetVolumeRef = useRef(1);
-  const prefOnRef = useRef(true);
+  const prefOnRef = useRef(typeof window === 'undefined' ? true : readStoredPreference());
   const audibleRef = useRef(false);
   const adoptedRef = useRef(false);
   const loopStartedRef = useRef(false);
+  const gestureRef = useRef(false);
+  const resumeVisibleRef = useRef(false);
+  const removeGestureRef = useRef<(() => void) | null>(null);
   const setAudioRef = useCallback((element: HTMLVideoElement | null) => {
     audioRef.current = element;
     if (element) element.muted = true;
   }, []);
-  const removeGestureRef = useRef<(() => void) | null>(null);
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
   const [liftBottom, setLiftBottom] = useState<number | null>(null);
   const shouldReduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    prefOnRef.current = readStoredPreference();
-  }, []);
 
   const clearFade = useCallback(() => {
     if (fadeRef.current !== null) {
@@ -104,41 +104,69 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
     setStarted(true);
   }, []);
 
-  const beginLoop = useCallback(
-    (offset: number, fadeMs = 300) => {
-      const audio = audioRef.current;
-      if (!audio) return;
-      adoptedRef.current = true;
-      const generation = ++generationRef.current;
-      const wasAudible = audibleRef.current;
-      audio.currentTime = Math.max(0, offset);
-      if (!audio.paused) {
-        if (wasAudible && prefOnRef.current) {
-          audio.muted = false;
-          audio.volume = 0;
-          markAudible();
-          fadeTo(audio, targetVolumeRef.current, fadeMs);
+  const hasActivation = useCallback(() => {
+    if (gestureRef.current) return true;
+    const activation = (navigator as Navigator & { userActivation?: { hasBeenActive?: boolean } }).userActivation;
+    return activation?.hasBeenActive === true;
+  }, []);
+
+  const attemptAudible = useCallback(
+    (element: HTMLMediaElement, generation: number, fadeMs: number) => {
+      if (generation !== generationRef.current) return;
+      const isVideo = element === videoRef.current && !adoptedRef.current;
+      let pausedByPolicy = false;
+      const onPause = () => {
+        pausedByPolicy = true;
+      };
+      element.addEventListener('pause', onPause);
+      element.muted = false;
+      if (isVideo) element.defaultMuted = false;
+      if (element.volume > 0) element.volume = 0;
+
+      const revert = () => {
+        element.removeEventListener('pause', onPause);
+        if (generation !== generationRef.current) return;
+        element.muted = true;
+        if (isVideo) element.defaultMuted = true;
+        element.volume = targetVolumeRef.current;
+        audibleRef.current = false;
+        setPlaying(false);
+        if (element.paused) void element.play().catch(() => undefined);
+      };
+
+      const settle = (allowed: boolean) => {
+        element.removeEventListener('pause', onPause);
+        if (generation !== generationRef.current) return;
+        if (!allowed || pausedByPolicy || element.paused || document.hidden) {
+          revert();
+          return;
         }
+        markAudible();
+        const guard = () => {
+          if (generation !== generationRef.current || document.hidden || !prefOnRef.current) return;
+          element.muted = true;
+          if (isVideo) element.defaultMuted = true;
+          audibleRef.current = false;
+          setPlaying(false);
+          if (element.paused) void element.play().catch(() => undefined);
+        };
+        element.addEventListener('pause', guard, { once: true });
+        window.setTimeout(() => element.removeEventListener('pause', guard), 1200);
+        fadeTo(element, targetVolumeRef.current, fadeMs);
+      };
+
+      let playback: Promise<void>;
+      try {
+        playback = element.play();
+      } catch {
+        revert();
         return;
       }
-      audio.muted = true;
-      audio.volume = 0;
-      const startPlayback = () =>
-        audio.play().then(() => {
-          if (generation !== generationRef.current) return;
-          if (wasAudible && prefOnRef.current) {
-            audio.muted = false;
-            markAudible();
-            fadeTo(audio, targetVolumeRef.current, fadeMs);
-          }
-        });
-      void startPlayback().catch(() => {
-        const retry = () => {
-          audio.removeEventListener('canplay', retry);
-          void startPlayback().catch(() => undefined);
-        };
-        audio.addEventListener('canplay', retry);
-      });
+      if (!playback) {
+        revert();
+        return;
+      }
+      playback.then(() => window.setTimeout(() => settle(true), 0)).catch(revert);
     },
     [fadeTo, markAudible],
   );
@@ -147,88 +175,131 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
     const element = getActiveMedia();
     if (!element) return;
     const generation = ++generationRef.current;
-    const isVideo = element === videoRef.current && !adoptedRef.current;
-    if (isVideo) {
-      const video = element as HTMLVideoElement;
-      video.defaultMuted = false;
+    if (element === audioRef.current) {
+      adoptedRef.current = true;
+      setStarted(true);
     }
-    element.muted = false;
-    element.volume = 0;
-    void element
-      .play()
-      .then(() => {
+    if (element.paused) {
+      element.muted = true;
+      if (element === videoRef.current) element.defaultMuted = true;
+      void element
+        .play()
+        .then(() => {
+          if (generation === generationRef.current) attemptAudible(element, generation, 480);
+        })
+        .catch(() => {
+          if (generation === generationRef.current) setPlaying(false);
+        });
+      return;
+    }
+    attemptAudible(element, generation, 480);
+  }, [attemptAudible, getActiveMedia]);
+
+  const startMutedLoop = useCallback(
+    (audio: HTMLVideoElement, offset: number, generation: number, onReady?: () => void) => {
+      audio.muted = true;
+      audio.volume = 0;
+      const seek = () => {
+        try {
+          audio.currentTime = offset;
+        } catch {
+          return;
+        }
+      };
+      if (audio.readyState >= 1) seek();
+      else audio.addEventListener('loadedmetadata', seek, { once: true });
+      const finish = () => {
         if (generation !== generationRef.current) return;
-        markAudible();
-        fadeTo(element, targetVolumeRef.current, 480);
-      })
-      .catch(() => {
-        if (generation !== generationRef.current || !isVideo) return;
-        const video = element as HTMLVideoElement;
-        video.muted = true;
-        video.defaultMuted = true;
-        void video.play().catch(() => undefined);
-      });
-  }, [fadeTo, getActiveMedia, markAudible]);
+        seek();
+        onReady?.();
+      };
+      void audio
+        .play()
+        .then(finish)
+        .catch(() => {
+          if (generation !== generationRef.current) return;
+          audio.addEventListener(
+            'canplay',
+            () => {
+              void audio.play().then(finish).catch(() => undefined);
+            },
+            { once: true },
+          );
+        });
+    },
+    [],
+  );
+
+  const beginLoop = useCallback(
+    (offset: number, fadeMs = 300) => {
+      const audio = audioRef.current;
+      if (!audio) return;
+      const wasAudible = audibleRef.current;
+      adoptedRef.current = true;
+      loopStartedRef.current = true;
+      const generation = ++generationRef.current;
+      const target = Number.isFinite(offset) ? Math.max(0, Math.min(offset, LOOP_DURATION - 0.5)) : 0;
+      setStarted(true);
+      audibleRef.current = false;
+      setPlaying(false);
+      const afterReady = () => {
+        if (generation !== generationRef.current) return;
+        if (wasAudible || hasActivation()) attemptAudible(audio, generation, fadeMs);
+      };
+      if (!audio.paused) {
+        afterReady();
+        return;
+      }
+      startMutedLoop(audio, target, generation, afterReady);
+    },
+    [attemptAudible, hasActivation, startMutedLoop],
+  );
+
+  const primeLoop = useCallback(() => {
+    if (loopStartedRef.current || adoptedRef.current || !prefOnRef.current) return;
+    const audio = audioRef.current;
+    const video = videoRef.current;
+    if (!audio || !video) return;
+    loopStartedRef.current = true;
+    const offset = Math.max(0, Math.min(video.currentTime, LOOP_DURATION - 0.5));
+    startMutedLoop(audio, offset, ++generationRef.current);
+  }, [startMutedLoop]);
 
   const attachVideo = useCallback(
     (element: HTMLVideoElement | null) => {
       videoRef.current = element;
       if (!element || adoptedRef.current || !prefOnRef.current) return;
       const generation = ++generationRef.current;
-      element.defaultMuted = false;
-      element.muted = false;
-      element.volume = 0;
-      void element
-        .play()
-        .then(() => {
-          if (generation !== generationRef.current) return;
-          markAudible();
-          fadeTo(element, targetVolumeRef.current, 480);
-        })
-        .catch(() => {
-          if (generation !== generationRef.current) return;
-          element.muted = true;
-          element.defaultMuted = true;
-          void element.play().catch(() => undefined);
-        });
+      attemptAudible(element, generation, 480);
     },
-    [fadeTo, markAudible],
+    [attemptAudible],
   );
 
-  const detachVideo = useCallback(
-    () => {
-      videoRef.current = null;
-      if (adoptedRef.current) return;
-      adoptedRef.current = true;
-      if (!audibleRef.current || !prefOnRef.current) return;
-      const audio = audioRef.current;
-      if (audio && !audio.paused) {
-        audio.muted = false;
-        audio.volume = 0;
-        fadeTo(audio, targetVolumeRef.current, 300);
-        return;
-      }
-      beginLoop(0);
-    },
-    [beginLoop, fadeTo],
-  );
+  const detachVideo = useCallback(() => {
+    const video = videoRef.current;
+    const offset = video && Number.isFinite(video.currentTime) ? video.currentTime : 0;
+    const wasAudible = audibleRef.current;
+    videoRef.current = null;
+    if (adoptedRef.current) return;
+    adoptedRef.current = true;
+    generationRef.current += 1;
+    if (!wasAudible || !prefOnRef.current) return;
+    targetVolumeRef.current = 1;
+    beginLoop(offset, 300);
+  }, [beginLoop]);
 
   const finishToLoop = useCallback(() => {
     if (adoptedRef.current) return;
-    adoptedRef.current = true;
-    const wasAudible = audibleRef.current;
     const video = videoRef.current;
-    const audio = audioRef.current;
+    const offset = video && Number.isFinite(video.currentTime) ? video.currentTime : 0;
     if (video) video.volume = 0;
-    if (!wasAudible || !prefOnRef.current) return;
-    if (audio && !audio.paused) {
-      audio.muted = false;
-      audio.volume = 0;
-      fadeTo(audio, targetVolumeRef.current, 300);
+    if (!prefOnRef.current) {
+      adoptedRef.current = true;
       return;
     }
-    beginLoop(0, 300);
-  }, [beginLoop, fadeTo]);
+    targetVolumeRef.current = 1;
+    beginLoop(offset, 300);
+  }, [beginLoop]);
 
   const duck = useCallback(
     (level = 0.6, durationMs = 160) => {
@@ -256,15 +327,19 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
     generationRef.current += 1;
     prefOnRef.current = false;
     storePreference(false);
+    gestureRef.current = false;
     removeGestureRef.current?.();
+    removeGestureRef.current = null;
     clearFade();
     const element = getActiveMedia();
     if (element) {
       element.volume = 0;
       if (element === videoRef.current && !adoptedRef.current) {
         element.muted = true;
+        element.defaultMuted = true;
       } else {
         element.pause();
+        element.muted = true;
       }
       element.volume = targetVolumeRef.current;
     }
@@ -273,29 +348,24 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
   }, [clearFade, getActiveMedia]);
 
   const toggleStop = useCallback(() => {
-    if (audibleRef.current) {
+    if (audibleRef.current || playing) {
       stopAll();
       return;
     }
     prefOnRef.current = true;
     storePreference(true);
     startAudible();
-  }, [startAudible, stopAll]);
+  }, [playing, startAudible, stopAll]);
 
   useEffect(() => {
-    const unlock = () => {
+    const unlock = (event: Event) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('[data-sound-control]')) return;
       if (!prefOnRef.current) return;
-      if (!loopStartedRef.current) {
-        loopStartedRef.current = true;
-        const audio = audioRef.current;
-        if (audio && audio.paused) {
-          audio.muted = true;
-          audio.volume = 0;
-          void audio.play().catch(() => undefined);
-        }
-      }
+      gestureRef.current = true;
+      const video = videoRef.current;
+      if (!video && !adoptedRef.current) return;
       if (audibleRef.current && !adoptedRef.current) return;
-      if (!videoRef.current && !adoptedRef.current) return;
       const audio = audioRef.current;
       if (audibleRef.current && adoptedRef.current && audio && !audio.paused) return;
       startAudible();
@@ -303,6 +373,7 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
     const remove = () => {
       window.removeEventListener('pointerdown', unlock, { capture: true });
       window.removeEventListener('keydown', unlock, { capture: true });
+      if (removeGestureRef.current === remove) removeGestureRef.current = null;
     };
     removeGestureRef.current = remove;
     window.addEventListener('pointerdown', unlock, { capture: true, passive: true });
@@ -312,24 +383,39 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const onVisibility = () => {
-      if (!document.hidden) {
-        const audio = audioRef.current;
-        if (adoptedRef.current && audibleRef.current && audio && audio.paused) {
-          beginLoop(audio.currentTime, 300);
-        }
+      const element = getActiveMedia();
+      if (document.hidden) {
+        if (!element || !audibleRef.current) return;
+        resumeVisibleRef.current = true;
+        clearFade();
+        element.pause();
+        element.volume = targetVolumeRef.current;
+        audibleRef.current = false;
+        setPlaying(false);
         return;
       }
-      const element = getActiveMedia();
-      if (!element || !audibleRef.current) return;
-      clearFade();
-      element.pause();
-      element.volume = targetVolumeRef.current;
-      audibleRef.current = false;
-      setPlaying(false);
+      if (!resumeVisibleRef.current) return;
+      resumeVisibleRef.current = false;
+      if (!prefOnRef.current) return;
+      const active = getActiveMedia();
+      if (!active) return;
+      const generation = ++generationRef.current;
+      if (active.paused) {
+        active.muted = true;
+        if (active === videoRef.current) active.defaultMuted = true;
+        void active
+          .play()
+          .then(() => {
+            if (generation === generationRef.current) attemptAudible(active, generation, 300);
+          })
+          .catch(() => undefined);
+        return;
+      }
+      attemptAudible(active, generation, 300);
     };
     document.addEventListener('visibilitychange', onVisibility);
     return () => document.removeEventListener('visibilitychange', onVisibility);
-  }, [beginLoop, clearFade, getActiveMedia]);
+  }, [attemptAudible, clearFade, getActiveMedia]);
 
   useEffect(() => {
     const footer = document.querySelector('footer');
@@ -358,6 +444,7 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
     attachVideo,
     detachVideo,
     finishToLoop,
+    primeLoop,
     duck,
     restore,
   };
@@ -370,9 +457,8 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
         src="/audio/let-it-happen-loop.mp4"
         loop
         muted
-        autoPlay
         playsInline
-        preload="auto"
+        preload="none"
         aria-hidden="true"
         tabIndex={-1}
         className="pointer-events-none fixed right-0 bottom-0 h-px w-px opacity-0"
@@ -382,6 +468,7 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
           <motion.button
             key="music-stop"
             type="button"
+            data-sound-control=""
             onClick={toggleStop}
             aria-pressed={playing}
             aria-label={playing ? 'Stop Let It Happen music' : 'Play Let It Happen music'}
