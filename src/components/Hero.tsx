@@ -79,6 +79,15 @@ export default function Hero() {
     },
     [detachVideo],
   );
+
+  const retryMutedPlayback = useCallback(() => {
+    const video = videoRef.current;
+    if (!video || video.paused === false || document.hidden || phaseRef.current === 'done') return;
+    video.muted = true;
+    video.defaultMuted = true;
+    void video.play().catch(() => undefined);
+  }, []);
+
   const hiddenAtRef = useRef<number | null>(null);
   const lastAdvanceRef = useRef(0);
   const lastTimeRef = useRef(-1);
@@ -94,16 +103,12 @@ export default function Hero() {
   const focusWasInControlsRef = useRef(false);
 
   const [phase, setPhase] = useState<IntroPhase>('done');
-  const [constrained, setConstrained] = useState(false);
-  const [connectionReady, setConnectionReady] = useState(false);
-  const [manualIntro, setManualIntro] = useState(false);
   const [hasPlayed, setHasPlayed] = useState(false);
-  const [needsTap, setNeedsTap] = useState(false);
   const [captionIndex, setCaptionIndex] = useState(-1);
 
   const reduced = shouldReduceMotion === true;
-  const introAvailable = shouldReduceMotion === false && connectionReady && !constrained;
-  const showVideo = (introAvailable || manualIntro) && phase !== 'done' && !reduced;
+  const introAvailable = shouldReduceMotion === false;
+  const showVideo = introAvailable && phase !== 'done' && !reduced;
   const copyVisible = phase === 'fading' || phase === 'done';
 
   useEffect(() => {
@@ -118,16 +123,6 @@ export default function Hero() {
     duckRef.current = duck;
     restoreRef.current = restore;
   }, [duck, restore]);
-
-  useEffect(() => {
-    const connection =
-      'connection' in navigator
-        ? (navigator.connection as { saveData?: boolean; effectiveType?: string } | undefined)
-        : undefined;
-    const slowType = /2g|3g/.test(connection?.effectiveType ?? '');
-    setConstrained(Boolean(connection?.saveData) || slowType);
-    setConnectionReady(true);
-  }, []);
 
   useEffect(() => {
     if (introAvailable && !startedRef.current) {
@@ -217,10 +212,10 @@ export default function Hero() {
       if (document.hidden) return;
       const video = videoRef.current;
       if (!video || !video.paused) return;
-      setNeedsTap(true);
+      retryMutedPlayback();
     }, TAP_FALLBACK_MS);
     return () => window.clearTimeout(fallbackTimer);
-  }, [phase, hasPlayed]);
+  }, [phase, hasPlayed, retryMutedPlayback]);
 
   useEffect(() => {
     if (phase !== 'fading') return;
@@ -244,12 +239,12 @@ export default function Hero() {
         return;
       }
       if (hasPlayed && performance.now() - lastAdvanceRef.current > STALL_MS) {
-        if (video.paused) setNeedsTap(true);
+        if (video.paused) retryMutedPlayback();
         else startExit(SKIP_EXIT_MS);
       }
     }, 500);
     return () => window.clearInterval(stall);
-  }, [phase, hasPlayed, startExit]);
+  }, [phase, hasPlayed, startExit, retryMutedPlayback]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -288,12 +283,12 @@ export default function Hero() {
       }
       if (phaseRef.current === 'intro' && !frozenRef.current) {
         const video = videoRef.current;
-        if (video) void video.play().catch(() => setNeedsTap(true));
+        if (video) void video.play().catch(() => retryMutedPlayback());
       }
     };
     document.addEventListener('visibilitychange', onVisibility);
     return () => document.removeEventListener('visibilitychange', onVisibility);
-  }, [showVideo, finishIntro]);
+  }, [showVideo, finishIntro, retryMutedPlayback]);
 
   useEffect(() => {
     if (showVideo) attachVideo(videoRef.current);
@@ -313,27 +308,21 @@ export default function Hero() {
       if (!playback) return;
       void playback.catch(() => {
         if (cancelled) return;
-        if (!video.muted) {
-          video.muted = true;
-          video.defaultMuted = true;
-          void video.play().catch(() => {
-            if (!cancelled) setNeedsTap(true);
-          });
-          return;
-        }
-        setNeedsTap(true);
+        video.muted = true;
+        video.defaultMuted = true;
+        void video.play().catch(() => undefined);
       });
     };
     start();
     const fallback = window.setTimeout(() => {
       if (cancelled || document.hidden) return;
-      if (video.paused && video.readyState >= 1) setNeedsTap(true);
+      if (video.paused && video.readyState >= 1) retryMutedPlayback();
     }, 2600);
     return () => {
       cancelled = true;
       window.clearTimeout(fallback);
     };
-  }, [showVideo]);
+  }, [showVideo, retryMutedPlayback]);
 
   useEffect(() => {
     if (!showVideo || reduced) return;
@@ -503,14 +492,13 @@ export default function Hero() {
 
   const handlePlaying = () => {
     if (entranceStartRef.current === null) entranceStartRef.current = performance.now();
-    setNeedsTap(false);
     setHasPlayed(true);
   };
 
   const handleCanPlay = () => {
     const video = videoRef.current;
     if (!video || phaseRef.current === 'done' || !video.paused) return;
-    void video.play().catch(() => setNeedsTap(true));
+    retryMutedPlayback();
   };
 
   const handleTimeUpdate = () => {
@@ -521,27 +509,12 @@ export default function Hero() {
     primeLoop();
   };
 
-  const handleTapPlay = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    setNeedsTap(false);
-    void video.play().catch(() => setNeedsTap(true));
-  };
-
   const handlePause = () => {
     if (document.hidden || phaseRef.current !== 'intro') return;
     window.setTimeout(() => {
       const video = videoRef.current;
-      if (video && video.paused && !document.hidden && phaseRef.current === 'intro') setNeedsTap(true);
+      if (video && video.paused && !document.hidden && phaseRef.current === 'intro') retryMutedPlayback();
     }, 400);
-  };
-
-  const handlePlayIntro = () => {
-    if (reduced) return;
-    startedRef.current = true;
-    setNeedsTap(false);
-    setManualIntro(true);
-    setPhase('intro');
   };
 
   const scrollToWork = () => {
@@ -643,22 +616,6 @@ export default function Hero() {
         </>
       )}
 
-      {showVideo && needsTap && (
-        <button
-          type="button"
-          onClick={handleTapPlay}
-          aria-label="Play the intro film with sound"
-          className="absolute inset-0 z-[5] flex items-center justify-center bg-[rgb(var(--color-bg)/0.28)] px-6 text-center"
-        >
-          <span className="flex min-h-11 flex-col items-center justify-center gap-1 border border-border-strong bg-surface/90 px-6 py-3 backdrop-blur-xl">
-            <span className="font-mono text-label uppercase tracking-label-wide text-text-primary">Play intro</span>
-            <span className="font-mono text-[10px] uppercase tracking-label-wide text-text-secondary">
-              With sound · 15 seconds
-            </span>
-          </span>
-        </button>
-      )}
-
       <h1 ref={headingRef} tabIndex={-1} className="sr-only">
         Muhammed Haroon is an AI engineer in India building on-device memory, retrieval, and agent
         infrastructure.
@@ -702,11 +659,6 @@ export default function Hero() {
               <ActionLink href="https://github.com/haroon0x" hover="accent">
                 GitHub
               </ActionLink>
-              {constrained && !reduced && !manualIntro && (
-                <ActionLink onClick={handlePlayIntro} hover="accent">
-                  Play 15s intro (uses mobile data)
-                </ActionLink>
-              )}
             </div>
           </div>
           <div
