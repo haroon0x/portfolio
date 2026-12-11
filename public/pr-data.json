@@ -1,11 +1,26 @@
 {
   "prs": [
     {
+      "title": "fix(cli): report zero-run batches and passing system shrinks as inconclusive",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/12",
+      "description": "I found this by running tear on itself. Shrinking a passing token on a system target exited 0 with `status: pass`, where the same shrink on a single-host test already exits 2 as...",
+      "status": "Merged",
+      "date": "Dec 11, 2026",
+      "additions": 338,
+      "deletions": 26,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
       "title": "fix(mbt): run the reply phase in the live stepper",
       "repo": "anomalyco/tear",
       "url": "https://github.com/anomalyco/tear/pull/2",
       "description": "I found this while using `tear view --explore` on a single-host test with a fake service. The test passed in the explorer, then failed when I replayed the token with `tear test`...",
-      "status": "Open",
+      "status": "Merged",
       "date": "Dec 10, 2026",
       "additions": 253,
       "deletions": 10,
@@ -1558,8 +1573,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-10T22:11:37.027Z",
-  "total": 105,
-  "open": 20,
-  "merged": 26
+  "lastUpdated": "2026-12-11T23:02:46.574Z",
+  "total": 106,
+  "open": 19,
+  "merged": 28
 }
