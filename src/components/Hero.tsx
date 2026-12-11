@@ -88,6 +88,13 @@ export default function Hero() {
     void video.play().catch(() => undefined);
   }, []);
 
+  const markBlockedIfStillPaused = useCallback((delayMs = 800) => {
+    window.setTimeout(() => {
+      const video = videoRef.current;
+      if (video && video.paused && !document.hidden && phaseRef.current === 'intro') setBlocked(true);
+    }, delayMs);
+  }, []);
+
   const hiddenAtRef = useRef<number | null>(null);
   const lastAdvanceRef = useRef(0);
   const lastTimeRef = useRef(-1);
@@ -104,6 +111,7 @@ export default function Hero() {
 
   const [phase, setPhase] = useState<IntroPhase>('done');
   const [hasPlayed, setHasPlayed] = useState(false);
+  const [blocked, setBlocked] = useState(false);
   const [captionIndex, setCaptionIndex] = useState(-1);
 
   const reduced = shouldReduceMotion === true;
@@ -213,9 +221,10 @@ export default function Hero() {
       const video = videoRef.current;
       if (!video || !video.paused) return;
       retryMutedPlayback();
+      markBlockedIfStillPaused();
     }, TAP_FALLBACK_MS);
     return () => window.clearTimeout(fallbackTimer);
-  }, [phase, hasPlayed, retryMutedPlayback]);
+  }, [phase, hasPlayed, retryMutedPlayback, markBlockedIfStillPaused]);
 
   useEffect(() => {
     if (phase !== 'fading') return;
@@ -239,12 +248,14 @@ export default function Hero() {
         return;
       }
       if (hasPlayed && performance.now() - lastAdvanceRef.current > STALL_MS) {
-        if (video.paused) retryMutedPlayback();
-        else startExit(SKIP_EXIT_MS);
+        if (video.paused) {
+          retryMutedPlayback();
+          markBlockedIfStillPaused();
+        } else startExit(SKIP_EXIT_MS);
       }
     }, 500);
     return () => window.clearInterval(stall);
-  }, [phase, hasPlayed, startExit, retryMutedPlayback]);
+  }, [phase, hasPlayed, startExit, retryMutedPlayback, markBlockedIfStillPaused]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -283,12 +294,16 @@ export default function Hero() {
       }
       if (phaseRef.current === 'intro' && !frozenRef.current) {
         const video = videoRef.current;
-        if (video) void video.play().catch(() => retryMutedPlayback());
+        if (video)
+          void video.play().catch(() => {
+            retryMutedPlayback();
+            markBlockedIfStillPaused();
+          });
       }
     };
     document.addEventListener('visibilitychange', onVisibility);
     return () => document.removeEventListener('visibilitychange', onVisibility);
-  }, [showVideo, finishIntro, retryMutedPlayback]);
+  }, [showVideo, finishIntro, retryMutedPlayback, markBlockedIfStillPaused]);
 
   useEffect(() => {
     if (showVideo) attachVideo(videoRef.current);
@@ -310,19 +325,26 @@ export default function Hero() {
         if (cancelled) return;
         video.muted = true;
         video.defaultMuted = true;
-        void video.play().catch(() => undefined);
+        void video
+          .play()
+          .catch(() => {
+            if (!cancelled) markBlockedIfStillPaused(0);
+          });
       });
     };
     start();
     const fallback = window.setTimeout(() => {
       if (cancelled || document.hidden) return;
-      if (video.paused && video.readyState >= 1) retryMutedPlayback();
+      if (video.paused && video.readyState >= 1) {
+        retryMutedPlayback();
+        markBlockedIfStillPaused();
+      }
     }, 2600);
     return () => {
       cancelled = true;
       window.clearTimeout(fallback);
     };
-  }, [showVideo, retryMutedPlayback]);
+  }, [showVideo, retryMutedPlayback, markBlockedIfStillPaused]);
 
   useEffect(() => {
     if (!showVideo || reduced) return;
@@ -492,6 +514,7 @@ export default function Hero() {
 
   const handlePlaying = () => {
     if (entranceStartRef.current === null) entranceStartRef.current = performance.now();
+    setBlocked(false);
     setHasPlayed(true);
   };
 
@@ -499,6 +522,17 @@ export default function Hero() {
     const video = videoRef.current;
     if (!video || phaseRef.current === 'done' || !video.paused) return;
     retryMutedPlayback();
+    markBlockedIfStillPaused();
+  };
+
+  const handleTapPlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    setBlocked(false);
+    void video
+      .play()
+      .then(() => setBlocked(false))
+      .catch(() => setBlocked(true));
   };
 
   const handleTimeUpdate = () => {
@@ -513,7 +547,10 @@ export default function Hero() {
     if (document.hidden || phaseRef.current !== 'intro') return;
     window.setTimeout(() => {
       const video = videoRef.current;
-      if (video && video.paused && !document.hidden && phaseRef.current === 'intro') retryMutedPlayback();
+      if (video && video.paused && !document.hidden && phaseRef.current === 'intro') {
+        retryMutedPlayback();
+        markBlockedIfStillPaused();
+      }
     }, 400);
   };
 
@@ -614,6 +651,22 @@ export default function Hero() {
             style={{ backgroundImage: GRAIN_BG }}
           />
         </>
+      )}
+
+      {showVideo && blocked && (
+        <button
+          type="button"
+          onClick={handleTapPlay}
+          aria-label="Play the intro film with sound"
+          className="absolute inset-0 z-[5] flex items-center justify-center bg-[rgb(var(--color-bg)/0.28)] px-6 text-center"
+        >
+          <span className="flex min-h-11 flex-col items-center justify-center gap-1 border border-border-strong bg-surface/90 px-6 py-3 backdrop-blur-xl">
+            <span className="font-mono text-label uppercase tracking-label-wide text-text-primary">Play intro</span>
+            <span className="font-mono text-[10px] uppercase tracking-label-wide text-text-secondary">
+              With sound · 15 seconds
+            </span>
+          </span>
+        </button>
       )}
 
       <h1 ref={headingRef} tabIndex={-1} className="sr-only">
