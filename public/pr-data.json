@@ -1,6 +1,66 @@
 {
   "prs": [
     {
+      "title": "fix(mbt): probe choices after the last frame so choices failures replay as failures",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/82",
+      "description": "A failure from `choices()` after the last recorded step made a token replay as passing, because replay only walked recorded frames. Token `tpbt1_VFBCVAEDsxiADk5zZUMCAAABAAAAAAAA...",
+      "status": "Merged",
+      "date": "Dec 12, 2026",
+      "additions": 1624,
+      "deletions": 12,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(cli): reject inline values on boolean test flags",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/80",
+      "description": "I found this by running tear's own CLI against `examples/counter` with equals-form flags, the way scripts commonly generate them. Boolean flags discarded the value and always sw...",
+      "status": "Merged",
+      "date": "Dec 12, 2026",
+      "additions": 199,
+      "deletions": 25,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(mbt): split AST slices per declarator and keep decorator refs",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/79",
+      "description": "I found three problems in the component AST splitter by running tear on itself with bun repros against `extractBrowserSlice` and `extractHostSlice`. I fixed all three here. Firs...",
+      "status": "Open",
+      "date": "Dec 12, 2026",
+      "additions": 397,
+      "deletions": 23,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(pbt): abort draws past the span cap as DataTooLarge instead of panicking at encode",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/58",
+      "description": "I found this by running tear's own property testing on a large structured generator. This draws fine and stays under the atom cap, but panics when its tape is encoded: ```rust s...",
+      "status": "Closed",
+      "date": "Dec 12, 2026",
+      "additions": 347,
+      "deletions": 21,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
       "title": "fix(cli): report zero-run batches and passing system shrinks as inconclusive",
       "repo": "anomalyco/tear",
       "url": "https://github.com/anomalyco/tear/pull/12",
@@ -891,8 +951,8 @@
       "description": "Resolves Issue #1794 Adds a dedicated **Friend Requests** tab to the Network page so incoming connection attempts are visible beyond the one-time feed/toaster notification. The ...",
       "status": "Open",
       "date": "May 12, 2026",
-      "additions": 577,
-      "deletions": 5,
+      "additions": 768,
+      "deletions": 6,
       "languages": [
         "C++",
         "C",
@@ -921,7 +981,7 @@
       "description": "Fixes #19221 **Summary:** Fixes #19221 `changeAdapterStatus` in `adapter.go` had two bugs: 1. **Swallowed errors:** When `DeployAdapter`/`UndeployAdapter` failed, the error was ...",
       "status": "Closed",
       "date": "May 11, 2026",
-      "additions": 0,
+      "additions": 17950045,
       "deletions": 0,
       "languages": [
         "Go",
@@ -1573,8 +1633,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-11T23:02:46.574Z",
-  "total": 106,
-  "open": 19,
-  "merged": 28
+  "lastUpdated": "2026-12-12T21:49:36.319Z",
+  "total": 110,
+  "open": 20,
+  "merged": 30
 }
