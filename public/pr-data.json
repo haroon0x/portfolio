@@ -1,6 +1,126 @@
 {
   "prs": [
     {
+      "title": "fix(mbt): support documented driver forms and reject unknown schedule nodes",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/112",
+      "description": "Two documented system driver forms did not work, and a typo in a schedule override passed silently. `env.advance` by `\"next\"` and by `{ns}` both failed with \"ms must be a finite...",
+      "status": "Open",
+      "date": "Dec 13, 2026",
+      "additions": 399,
+      "deletions": 16,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(det): virtualize getsid, getpgid, sched_getattr and pidfd_open on Linux",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/113",
+      "description": "Four syscalls leaked real host ids under tear det, and two input classes were accepted that the host kernel rejects. `getsid(0)` returned the host session id. `getpgid(0)` retur...",
+      "status": "Open",
+      "date": "Dec 13, 2026",
+      "additions": 1319,
+      "deletions": 57,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(view): cap pacing flags at one day and saturate playback sums",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/109",
+      "description": "`tear view` panicked on huge pacing values. I reproduced it on a fresh recording: ```text $ tear view <rec> --info --frame-ms 18446744073709551615 --jump-pause-ms 1 exit 101, pa...",
+      "status": "Merged",
+      "date": "Dec 13, 2026",
+      "additions": 132,
+      "deletions": 10,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(system): reject fake-service replies through the wrong service",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/108",
+      "description": "A fake-service reply addressed through the wrong service was silently accepted. In a system with two services, `llm` and `other`, answering the `llm#1` call through the `other` ...",
+      "status": "Merged",
+      "date": "Dec 13, 2026",
+      "additions": 213,
+      "deletions": 0,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(mbt): record masked steps and keep the stop token",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/106",
+      "description": "A masked known bug in `act` or `reply` made the trial end with no step recorded. Under `--masks skip` the action that hit the bug vanished from steps, step counts, and the token...",
+      "status": "Merged",
+      "date": "Dec 13, 2026",
+      "additions": 582,
+      "deletions": 38,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(det): reset pid allocators per trial and scrub inherited TEAR_SEED",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/107",
+      "description": "Warm hosts inherit pid allocation state across trials. `sync_trial` reset the seed and clocks for a new trial, but not the pid allocators. Trial two then gave its first child a ...",
+      "status": "Merged",
+      "date": "Dec 13, 2026",
+      "additions": 640,
+      "deletions": 32,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(mbt): report unmatched labelled schedule deviations as stale tokens",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/103",
+      "description": "Guided replay silently passed when a recorded schedule deviation was never applied. I proved it both ways with the fiber-race lost-update tokens: a token captured on one host re...",
+      "status": "Merged",
+      "date": "Dec 13, 2026",
+      "additions": 533,
+      "deletions": 10,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(mbt-core): use a shrink candidate's primary identity only",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/102",
+      "description": "Shrink could claim the wrong failure identity. I found it with a small guided test where one action breaks two state fields. Exploration failed on one field. Shrink accepted a c...",
+      "status": "Merged",
+      "date": "Dec 13, 2026",
+      "additions": 238,
+      "deletions": 45,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
       "title": "fix(mbt): probe choices after the last frame so choices failures replay as failures",
       "repo": "anomalyco/tear",
       "url": "https://github.com/anomalyco/tear/pull/82",
@@ -102,7 +222,7 @@
       "languages": [
         "TypeScript",
         "MDX",
-        "Kotlin"
+        "Swift"
       ]
     },
     {
@@ -117,7 +237,7 @@
       "languages": [
         "TypeScript",
         "MDX",
-        "Kotlin"
+        "Swift"
       ]
     },
     {
@@ -132,7 +252,7 @@
       "languages": [
         "TypeScript",
         "MDX",
-        "Kotlin"
+        "Swift"
       ]
     },
     {
@@ -231,7 +351,7 @@
       "languages": [
         "TypeScript",
         "MDX",
-        "Kotlin"
+        "Swift"
       ]
     },
     {
@@ -246,7 +366,7 @@
       "languages": [
         "TypeScript",
         "MDX",
-        "Kotlin"
+        "Swift"
       ]
     },
     {
@@ -261,7 +381,7 @@
       "languages": [
         "TypeScript",
         "MDX",
-        "Kotlin"
+        "Swift"
       ]
     },
     {
@@ -276,7 +396,7 @@
       "languages": [
         "TypeScript",
         "MDX",
-        "Kotlin"
+        "Swift"
       ]
     },
     {
@@ -291,7 +411,7 @@
       "languages": [
         "TypeScript",
         "MDX",
-        "Kotlin"
+        "Swift"
       ]
     },
     {
@@ -981,7 +1101,7 @@
       "description": "Fixes #19221 **Summary:** Fixes #19221 `changeAdapterStatus` in `adapter.go` had two bugs: 1. **Swallowed errors:** When `DeployAdapter`/`UndeployAdapter` failed, the error was ...",
       "status": "Closed",
       "date": "May 11, 2026",
-      "additions": 17950045,
+      "additions": 0,
       "deletions": 0,
       "languages": [
         "Go",
@@ -1633,8 +1753,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-12T21:49:36.319Z",
-  "total": 110,
-  "open": 20,
-  "merged": 30
+  "lastUpdated": "2026-12-13T21:06:33.742Z",
+  "total": 118,
+  "open": 22,
+  "merged": 36
 }
