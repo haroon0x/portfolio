@@ -8,10 +8,22 @@ services:
       - path: /assets/*
         name: Cache-Control
         value: public, max-age=31536000, immutable
+      - path: /fonts/*
+        name: Cache-Control
+        value: public, max-age=2592000, stale-while-revalidate=86400
+      - path: /video/*
+        name: Cache-Control
+        value: public, max-age=604800, stale-while-revalidate=86400
+      - path: /audio/*
+        name: Cache-Control
+        value: public, max-age=604800, stale-while-revalidate=86400
     routes:
       - type: rewrite
         source: /blog
         destination: /blog/index.html
+      - type: rewrite
+        source: /blog/can-an-llm-learn-someones-taste
+        destination: /blog/can-an-llm-learn-someones-taste/index.html
       - type: rewrite
         source: /blog/*
         destination: /index.html
@@ -20,4 +32,19 @@ services:
         destination: /pull-requests/index.html
       - type: rewrite
         source: /pull-requests/*
+        destination: /index.html
+      - type: rewrite
+        source: /work/wake-ai
+        destination: /work/wake-ai/index.html
+      - type: rewrite
+        source: /work/deaddrop
+        destination: /work/deaddrop/index.html
+      - type: rewrite
+        source: /work/zyquor
+        destination: /work/zyquor/index.html
+      - type: rewrite
+        source: /work/herald
+        destination: /work/herald/index.html
+      - type: rewrite
+        source: /work/*
         destination: /index.html

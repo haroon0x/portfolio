@@ -140,9 +140,17 @@ safe-x sm:px-8 lg:px-12        gutters, respecting env(safe-area-inset-*)
 The header is a fixed 72/80px bar whose inner nav sits inside the same 72rem column. The hero is the one
 full-bleed composition: two transparent hand cutouts are the ground, and the role, availability, and links sit
 in the 72rem column, bottom-left on desktop and top-left on mobile. The name is the header wordmark and the
-accessible H1; it is not repeated in the hero. The work section is a two-column index of all 14 projects at
-equal weight, with no featured split. The Projects and About headings are uppercase display, with the second
-clause in text-muted. The orange bands break the column full-bleed.
+accessible H1; it is not repeated in the hero. The work section opens with a two-column grid of four case
+studies, each with a top hairline, mono case number, display title, one-line summary, stack line, and a
+"Read case study" affordance. The remaining twelve projects sit below as a two-column compact index with
+numbered rows, short descriptions, stack lines, and optional status labels (Archived, In progress). The
+Projects and About headings are uppercase display, with the second clause in text-muted. The orange bands
+break the column full-bleed.
+
+Case study pages use a 72rem column with a hairline "On this page" nav, numbered sections (Problem,
+Architecture, Decision, Artifact, Limits), a five-step architecture grid built from hairlines, a
+monospace artifact panel, and previous/next case navigation. Writing pages share the same column, with a
+route-level index and an essay page that keeps the long-form 42rem measure.
 
 Rhythm scale for the few places that need fixed steps: `1u` 4px, `4u` 16px, `9u` 36px.
 

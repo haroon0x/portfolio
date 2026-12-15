@@ -1,5 +1,6 @@
 import { useReducedMotion } from 'framer-motion';
 import { Github, Linkedin } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { XIcon } from './icons/XIcon';
 import DitherField from './DitherField';
 import VisitorCounter from './VisitorCounter';
@@ -9,7 +10,7 @@ import { scrollToY } from '../lib/scroll';
 const socialLinks = [
   { name: 'GitHub', icon: Github, url: 'https://github.com/haroon0x' },
   { name: 'LinkedIn', icon: Linkedin, url: 'https://linkedin.com/in/muhammed-haroon-0399962b8' },
-  { name: 'X', icon: XIcon, url: 'https://x.com/skywalkerr0x' },
+  { name: 'X', icon: XIcon, url: 'https://x.com/haroon0x' },
 ];
 
 export default function Footer() {
@@ -42,18 +43,41 @@ export default function Footer() {
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
-              {socialLinks.map((social) => (
-                <IconButton
-                  key={social.name}
-                  href={social.url}
-                  rel="me noopener noreferrer"
-                  aria-label={social.name}
-                  lift
+            <div className="flex flex-col gap-6 lg:items-end">
+              <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-6 gap-y-1 lg:justify-end">
+                <Link
+                  to="/#work"
+                  className="inline-flex min-h-11 items-center font-mono text-label uppercase tracking-label text-text-secondary transition-colors duration-fast hover:text-accent"
                 >
-                  <social.icon className="h-4 w-4" />
-                </IconButton>
-              ))}
+                  Work
+                </Link>
+                <Link
+                  to="/pull-requests"
+                  className="inline-flex min-h-11 items-center font-mono text-label uppercase tracking-label text-text-secondary transition-colors duration-fast hover:text-accent"
+                >
+                  Open source
+                </Link>
+                <Link
+                  to="/blog"
+                  className="inline-flex min-h-11 items-center font-mono text-label uppercase tracking-label text-text-secondary transition-colors duration-fast hover:text-accent"
+                >
+                  Writing
+                </Link>
+              </nav>
+
+              <div className="flex items-center gap-3">
+                {socialLinks.map((social) => (
+                  <IconButton
+                    key={social.name}
+                    href={social.url}
+                    rel="me noopener noreferrer"
+                    aria-label={social.name}
+                    lift
+                  >
+                    <social.icon className="h-4 w-4" />
+                  </IconButton>
+                ))}
+              </div>
             </div>
           </div>
 

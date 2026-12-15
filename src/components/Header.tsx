@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { FileText, Menu, X } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import DitherField from './DitherField';
 import { PixelPullRequestIcon } from './icons/PixelPullRequestIcon';
@@ -23,6 +23,9 @@ export default function Header() {
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const isArchive = location.pathname === '/pull-requests';
+  const isWriting = location.pathname === '/blog' || location.pathname.startsWith('/blog/');
+  const isNavActive = (id: string) =>
+    activeSection === id || (id === 'work' && location.pathname.startsWith('/work/'));
 
   useMotionValueEvent(scrollY, 'change', (value) => {
     const next = value > 16 ? true : value < 8 ? false : isScrolled;
@@ -185,24 +188,39 @@ export default function Header() {
               key={item.id}
               type="button"
               onClick={() => scrollToSection(item.id)}
-              aria-current={activeSection === item.id ? 'true' : undefined}
-              className={`group relative inline-flex min-h-11 items-center px-4 font-mono text-label uppercase tracking-label-wide transition-[color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:text-text-primary active:scale-[0.98] ${
-                activeSection === item.id ? 'text-text-primary' : 'text-text-secondary'
+              aria-current={isNavActive(item.id) ? 'true' : undefined}
+              className={`group relative inline-flex min-h-11 items-center px-3 font-mono text-label uppercase tracking-label-wide transition-[color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:text-text-primary active:scale-[0.98] lg:px-4 ${
+                isNavActive(item.id) ? 'text-text-primary' : 'text-text-secondary'
               }`}
             >
               {item.label}
               <span
                 aria-hidden="true"
-                className={`absolute inset-x-4 bottom-1 h-px origin-left bg-accent transition-transform duration-300 ease-snap ${
-                  activeSection === item.id ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100'
+                className={`absolute inset-x-3 bottom-1 h-px origin-left bg-accent transition-transform duration-300 ease-snap lg:inset-x-4 ${
+                  isNavActive(item.id) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100'
                 }`}
               />
             </button>
           ))}
           <Link
+            to="/blog"
+            aria-current={isWriting ? 'page' : undefined}
+            className={`group relative inline-flex min-h-11 items-center px-3 font-mono text-label uppercase tracking-label-wide transition-[color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:text-text-primary active:scale-[0.98] lg:px-4 ${
+              isWriting ? 'text-text-primary' : 'text-text-secondary'
+            }`}
+          >
+            Writing
+            <span
+              aria-hidden="true"
+              className={`absolute inset-x-3 bottom-1 h-px origin-left bg-accent transition-transform duration-300 ease-snap lg:inset-x-4 ${
+                isWriting ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100'
+              }`}
+            />
+          </Link>
+          <Link
             to="/pull-requests"
             aria-current={isArchive ? 'page' : undefined}
-            className={`group relative ml-1 flex min-h-11 items-center gap-2.5 overflow-hidden border border-border-strong px-4 font-mono text-label uppercase tracking-label-wide transition-[border-color,color,transform] duration-500 hover:border-accent active:scale-[0.98] ${
+            className={`group relative ml-1 flex min-h-11 items-center gap-2.5 overflow-hidden border border-border-strong px-3 font-mono text-label uppercase tracking-label-wide transition-[border-color,color,transform] duration-500 hover:border-accent active:scale-[0.98] lg:px-4 ${
               isArchive ? 'border-accent text-text-primary' : 'text-text-secondary'
             }`}
           >
@@ -212,11 +230,11 @@ export default function Header() {
             <PixelPullRequestIcon className="relative h-4 w-4 text-accent" />
             <span className="relative">Open source</span>
           </Link>
-          <div className="mx-4 h-5 w-px bg-border" aria-hidden="true" />
+          <div className="mx-2 h-5 w-px bg-border lg:mx-4" aria-hidden="true" />
           <ControlChip
             href="mailto:haroonbmc0@gmail.com"
             hover="primary"
-            className="ml-2 px-4 text-label tracking-label-wide"
+            className="ml-1 px-3 text-label tracking-label-wide lg:ml-2 lg:px-4"
           >
             Email ↗
           </ControlChip>
@@ -274,6 +292,24 @@ export default function Header() {
                   </button>
                 </motion.div>
               ))}
+              <motion.div variants={menuItemVariants}>
+                <Link
+                  to="/blog"
+                  aria-current={isWriting ? 'page' : undefined}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`flex min-h-14 items-center justify-between border-b border-border font-mono text-label-lg uppercase tracking-label-wide transition-[color,transform] duration-fast ease-snap active:scale-[0.98] ${
+                    isWriting ? 'text-accent' : 'text-text-primary'
+                  }`}
+                >
+                  <span className="flex items-center gap-3">
+                    <FileText className="h-4 w-4 text-accent" aria-hidden="true" />
+                    Writing
+                  </span>
+                  <span className="text-accent" aria-hidden="true">
+                    ↗
+                  </span>
+                </Link>
+              </motion.div>
               <motion.div variants={menuItemVariants}>
                 <Link
                   to="/pull-requests"

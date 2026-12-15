@@ -3,6 +3,13 @@ import { curatePRData, loadPRData, type PRData } from '../data/prData';
 import { ActionLink, MonoLabel, Reveal, Section, Text } from '../ds';
 import { StatValue } from '../ds/Stat';
 
+const MERGED_ORG_LABELS: Array<[string, string]> = [
+  ['kubeflow', 'Kubeflow'],
+  ['supermemoryai', 'Supermemory'],
+  ['gemma-facet', 'Gemma Facet'],
+  ['vercel-labs', 'Vercel Labs'],
+];
+
 export default function OpenSourceProof({ initialData }: { initialData?: PRData }) {
   const [rawData, setRawData] = useState<PRData | null>(initialData ?? null);
   const [loading, setLoading] = useState(!initialData);
@@ -38,6 +45,17 @@ export default function OpenSourceProof({ initialData }: { initialData?: PRData 
     return { repositories: repositories.size, organizations: organizations.size };
   }, [data]);
 
+  const mergedOrgSummary = useMemo(() => {
+    if (!data) return 'Kubeflow, Supermemory, Gemma Facet, and more.';
+    const mergedOwners = new Set(
+      data.prs
+        .filter((pr) => pr.status === 'Merged')
+        .map((pr) => pr.repo.split('/')[0].toLocaleLowerCase()),
+    );
+    const labels = MERGED_ORG_LABELS.filter(([owner]) => mergedOwners.has(owner)).map(([, label]) => label);
+    return labels.length ? `${labels.join(', ')}, and more.` : 'Open-source contributions across production systems.';
+  }, [data]);
+
   const updatedLabel = data?.lastUpdated
     ? new Date(data.lastUpdated).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
     : null;
@@ -55,8 +73,8 @@ export default function OpenSourceProof({ initialData }: { initialData?: PRData 
             aria-busy={loading || undefined}
             aria-label={loading ? 'Loading open-source statistics' : undefined}
           >
-            <ProofStat value={data?.total} label="pull requests" loading={loading} delay={0} size="xl" />
-            <ProofStat value={data?.merged} label="merged" loading={loading} delay={120} size="lg" />
+            <ProofStat value={data?.merged} label="merged PRs" loading={loading} delay={0} size="xl" />
+            <ProofStat value={data?.total} label="pull requests" loading={loading} delay={120} size="lg" />
             <ProofStat value={scope?.repositories} label="repositories" loading={loading} delay={240} size="md" />
             <ProofStat value={scope?.organizations} label="organizations" loading={loading} delay={360} size="md" />
           </div>
@@ -66,7 +84,7 @@ export default function OpenSourceProof({ initialData }: { initialData?: PRData 
           <div className="flex flex-wrap items-center gap-x-7 gap-y-2">
             <div className="max-w-xs">
               <Text size="sm" tone="muted">
-                Kubeflow, Supermemory, Gemma Facet, and more.
+                {mergedOrgSummary}
               </Text>
               {updatedLabel && (
                 <p className="mt-2 font-mono text-xs text-text-muted">Updated {updatedLabel}</p>

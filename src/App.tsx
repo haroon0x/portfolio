@@ -8,17 +8,25 @@ import Footer from './components/Footer';
 import SoundProvider from './components/SoundProvider';
 import Home from './pages/Home';
 import Blog from './pages/Blog';
+import BlogPost from './pages/BlogPost';
+import CaseStudy from './pages/CaseStudy';
 import PullRequests from './pages/PullRequests';
 import NotFound from './pages/NotFound';
 import type { PRData } from './data/prData';
+import routeManifest from './data/route-manifest.json';
 
-const SITE_ORIGIN = 'https://haroon0x.dev';
+const SITE_ORIGIN = routeManifest.siteOrigin;
+
+type SchemaType = 'ProfilePage' | 'Blog' | 'BlogPosting' | 'CollectionPage' | 'TechArticle' | 'WebPage';
 
 interface RouteMetadata {
   title: string;
   description: string;
-  schemaType: 'ProfilePage' | 'Blog' | 'CollectionPage' | 'WebPage';
+  schemaType: SchemaType;
   robots: string;
+  headline?: string;
+  datePublished?: string;
+  about?: string;
 }
 
 const PERSON_SCHEMA = {
@@ -31,7 +39,7 @@ const PERSON_SCHEMA = {
   sameAs: [
     'https://github.com/haroon0x',
     'https://linkedin.com/in/muhammed-haroon-0399962b8',
-    'https://x.com/skywalkerr0x',
+    'https://x.com/haroon0x',
   ],
   knowsAbout: [
     'Artificial intelligence',
@@ -52,26 +60,12 @@ const WEBSITE_SCHEMA = {
   inLanguage: 'en',
 };
 
-const ROUTE_METADATA: Record<string, RouteMetadata> = {
-  '/': {
-    title: 'Muhammed Haroon | AI Engineer',
-    description: 'Muhammed Haroon is an AI engineer in India building on-device memory, retrieval, and agent infrastructure.',
-    schemaType: 'ProfilePage',
-    robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
-  },
-  '/pull-requests': {
-    title: 'Open-Source Contributions | Muhammed Haroon',
-    description: "Open-source pull requests from Muhammed Haroon across Kubeflow, Supermemory, Gemma Facet, and other systems.",
-    schemaType: 'CollectionPage',
-    robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
-  },
-  '/blog': {
-    title: 'Notes | Muhammed Haroon',
-    description: "Notes from Muhammed Haroon. Can an LLM learn someone's taste?",
-    schemaType: 'Blog',
-    robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
-  },
-};
+const ROUTE_METADATA = Object.fromEntries(
+  routeManifest.routes.map((route) => [
+    route.pathname,
+    { ...route, robots: routeManifest.indexableRobots } as RouteMetadata,
+  ]),
+) as Record<string, RouteMetadata>;
 
 const NOT_FOUND_METADATA: RouteMetadata = {
   title: 'Page Not Found | Muhammed Haroon',
@@ -94,6 +88,15 @@ function createStructuredData(pathname: string, metadata: RouteMetadata) {
 
   if (metadata.schemaType === 'ProfilePage') {
     page.mainEntity = { '@id': `${SITE_ORIGIN}/#person` };
+  } else if (metadata.schemaType === 'TechArticle') {
+    page.headline = metadata.headline ?? metadata.title;
+    page.author = { '@id': `${SITE_ORIGIN}/#person` };
+    page.about = { '@type': 'SoftwareSourceCode', name: metadata.about ?? metadata.headline ?? metadata.title };
+  } else if (metadata.schemaType === 'BlogPosting') {
+    page.headline = metadata.headline ?? metadata.title;
+    page.datePublished = metadata.datePublished;
+    page.author = { '@id': `${SITE_ORIGIN}/#person` };
+    page.about = { '@id': `${SITE_ORIGIN}/#person` };
   } else if (metadata.schemaType !== 'WebPage') {
     page.author = { '@id': `${SITE_ORIGIN}/#person` };
     page.about = { '@id': `${SITE_ORIGIN}/#person` };
@@ -127,8 +130,9 @@ function RouteMetadataManager() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const metadata = ROUTE_METADATA[pathname] ?? NOT_FOUND_METADATA;
-    const pageUrl = new URL(pathname, SITE_ORIGIN).href;
+    const normalizedPathname = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+    const metadata = ROUTE_METADATA[normalizedPathname] ?? NOT_FOUND_METADATA;
+    const pageUrl = new URL(normalizedPathname, SITE_ORIGIN).href;
     const updateMeta = (selector: string, content: string) => {
       document.querySelector<HTMLMetaElement>(selector)?.setAttribute('content', content);
     };
@@ -144,7 +148,7 @@ function RouteMetadataManager() {
     updateMeta('meta[name="robots"]', metadata.robots);
     const structuredData = document.querySelector<HTMLScriptElement>('#structured-data');
     if (structuredData) {
-      structuredData.textContent = JSON.stringify(createStructuredData(pathname, metadata)).replaceAll('<', '\\u003c');
+      structuredData.textContent = JSON.stringify(createStructuredData(normalizedPathname, metadata)).replaceAll('<', '\\u003c');
     }
   }, [pathname]);
 
@@ -184,6 +188,8 @@ function AnimatedRoutes({ initialPRData }: { initialPRData?: PRData }) {
           <Routes location={location}>
             <Route path="/" element={<Home initialData={initialPRData} />} />
             <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="/work/:slug" element={<CaseStudy />} />
             <Route path="/pull-requests" element={<PullRequests initialData={initialPRData} />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

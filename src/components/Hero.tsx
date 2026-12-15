@@ -11,7 +11,6 @@ const EXIT_MS = 1150;
 const SKIP_EXIT_MS = 420;
 const STALL_MS = 3000;
 const TAP_FALLBACK_MS = 6000;
-const LOOP_PRIME_AT = 12;
 const GRAIN_BG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 
 interface CaptionWord {
@@ -42,7 +41,7 @@ const quantize = (value: number, step: number) => Math.round(value / step) * ste
 
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
-  const { attachVideo, detachVideo, duck, restore, finishToLoop, primeLoop } = useSound();
+  const { attachVideo, detachVideo, duck, restore, finishToLoop } = useSound();
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const handsRef = useRef<HTMLDivElement>(null);
@@ -106,7 +105,6 @@ export default function Hero() {
   const lastOpacityRef = useRef('');
   const lastTransformRef = useRef('');
   const captionIndexRef = useRef(-1);
-  const loopPrimedRef = useRef(false);
   const isDesktopRef = useRef(false);
   const focusWasInControlsRef = useRef(false);
 
@@ -536,14 +534,6 @@ export default function Hero() {
       .catch(() => setBlocked(true));
   };
 
-  const handleTimeUpdate = () => {
-    if (loopPrimedRef.current) return;
-    const video = videoRef.current;
-    if (!video || video.currentTime < LOOP_PRIME_AT) return;
-    loopPrimedRef.current = true;
-    primeLoop();
-  };
-
   const handlePause = () => {
     if (document.hidden || phaseRef.current !== 'intro') return;
     window.setTimeout(() => {
@@ -616,7 +606,6 @@ export default function Hero() {
           disableRemotePlayback
           onPlaying={handlePlaying}
           onCanPlay={handleCanPlay}
-          onTimeUpdate={handleTimeUpdate}
           onPause={handlePause}
           onEnded={() => {
             if (phaseRef.current === 'intro' || phaseRef.current === 'holding') startExit(EXIT_MS);

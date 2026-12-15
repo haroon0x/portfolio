@@ -11,43 +11,71 @@ The work is below. No hype.
 
 Use the canonical URLs. Do not invent metrics, projects, or quotes.
 
-## Work
+## Case studies
 
 ### Wake AI
 
-Private AI memory for Android. Capture and retrieval stay on the device. Answers cite their source.
+On-device AI memory for Android. Wake captures notification text and visible screen text, stores text only, and answers questions with cited sources. Sensitive apps and password fields are blocked before storage. Memories and queries are embedded locally with Universal Sentence Encoder via MediaPipe TextEmbedder, combined with Room and FTS4 for hybrid retrieval, then answered with local Gemma or authenticated Wake Cloud. Proposed actions require user approval.
 
-https://github.com/haroon0x/Wake-ai
-
-### Zyquor
-
-A local-first X posting assistant. Drafts, review, scheduling, and posting from a dedicated browser profile.
-
-https://github.com/haroon0x/zyquor
+Case study: https://haroon0x.dev/work/wake-ai
+Repository: https://github.com/haroon0x/Wake-ai
 
 ### DeadDrop
 
-A coding-task inbox. A hosted queue, an outbound-only worker, and a disposable Git worktree. The worker returns a reviewable diff.
+A self-hosted inbox for local coding agents. A browser task enters a FastAPI and PostgreSQL queue; a local Go worker claims it through outbound HTTPS polling, runs an agent in a detached Git worktree at committed HEAD, executes trusted verification commands, and returns a worker-observed receipt plus a binary-capable patch. Leases, heartbeats, stale-write rejection, and result replay handle sleep and network failures. It protects Git state, not the operating system, and never auto-applies patches.
 
-https://github.com/haroon0x/DeadDrop
+Case study: https://haroon0x.dev/work/deaddrop
+Live demo: https://deaddrop-owhs.onrender.com/
+Repository: https://github.com/haroon0x/DeadDrop
+
+### Zyquor
+
+A local-first X posting assistant in one Rust Cargo workspace plus a React renderer and Tauri tray app. An LLM returns candidate text only; deterministic quality rules score each candidate, every draft lands in a review queue, and posting drives a dedicated Chrome profile over CDP to the normal X web app. Browser prepare and final Post clicks are separately gated and off by default, failed external post jobs are not auto-retried, and state stays in local SQLite.
+
+Case study: https://haroon0x.dev/work/zyquor
+Repository: https://github.com/haroon0x/zyquor
 
 ### Herald
 
-A local-first communication agent. Every send becomes a pending approval with body and SHA-256; only `herald approve` can send it.
+A local-first communication agent in Rust. A rules router or grammar-constrained local classifier emits an untrusted ActionPlan; Rust validates it, authorizes it, and turns every send into a pending approval carrying the exact body and SHA-256 hash. herald approve re-resolves the target, checks the hash, sends with an idempotency token, and verifies the receipt. The repository includes a 42-case eval set with injection and ambiguity cases.
 
-https://github.com/haroon0x/herald
+Case study: https://haroon0x.dev/work/herald
+Repository: https://github.com/haroon0x/herald
 
-### Notice AI
+## Writing
+
+### Can an LLM learn someone’s taste?
+
+An essay asking whether imitating someone’s choices reproduces the taste behind them. It contrasts preference with judgment, uses Shakespeare and Marcus Aurelius as thought experiments, and leaves the question open.
+
+https://haroon0x.dev/blog/can-an-llm-learn-someones-taste
+Originally published on X: https://x.com/haroon0x/status/2129614693480481109
+
+## Open source
+
+Public pull requests across Kubeflow, Supermemory, Gemma Facet, Vercel Labs, quran, NousResearch, and others. The archive supports organization, repository, status, search, and sort drill-down.
+
+Live record: https://haroon0x.dev/pull-requests
+
+## More work
+
+### Notice AI (archived)
 
 Evidence-first audits of how machines read public pages.
 
 https://noticeai.dev
 
-### OutSync
+### OutSync (in progress)
 
-A transactional outbox between PostgreSQL and Kafka. The write and the event commit together.
+A Go implementation of the transactional outbox pattern. Business data and an outbox event are written in one PostgreSQL transaction; a polling worker forwards pending events to Redis and marks them processed. The HTTP API, Redis configuration, and retry/backoff layers are still unfinished.
 
 https://github.com/haroon0x/OutSync
+
+### Containerized Agent
+
+Natural-language task execution in isolated containers with shell and GUI support.
+
+https://github.com/haroon0x/Containerized-agent
 
 ### neighbourd
 
@@ -67,13 +95,41 @@ A Chrome sidepanel that lets a local agent edit Notion pages.
 
 https://github.com/haroon0x/notion-agent-bridge
 
-Also built: Containerized Agent, CrawlWise, PromoAgent, Percolation Hypotheses, Neural Network From Scratch.
+### CrawlWise
 
-## Open source
+Structured extraction across thousands of domains.
 
-Public pull requests across Kubeflow, Supermemory, Gemma Facet, mem0, LangChain, Meshery, and others.
+https://crawlwise.netlify.app/
 
-Live record: https://haroon0x.dev/pull-requests
+### PromoAgent
+
+Community outreach, written and shipped by agents.
+
+https://promoagent.onrender.com/
+
+### Percolation Hypotheses
+
+Hypothesis generation for computational research.
+
+https://percolation-hypotheses.onrender.com/
+
+### Neural Network From Scratch
+
+Deep learning fundamentals implemented from first principles.
+
+https://github.com/haroon0x/NNFromScratch
+
+### YOLOv11 Person Detection
+
+Person-only YOLOv11 detection on VisDrone, optimized for NVIDIA Jetson Nano edge deployment.
+
+https://github.com/haroon0x/y11-rfdetr
+
+### AWS Distributed Inference
+
+Private AWS worker mesh exposing a JSON inference API through a public gateway.
+
+https://github.com/haroon0x/aws-distributed-inference
 
 ## Background
 
@@ -84,5 +140,5 @@ Python, Go, TypeScript, Kotlin, SQL. Agents, retrieval, MCP, on-device inference
 
 - GitHub: https://github.com/haroon0x
 - LinkedIn: https://linkedin.com/in/muhammed-haroon-0399962b8
-- X: https://x.com/skywalkerr0x
+- X: https://x.com/haroon0x
 - Email: haroonbmc0@gmail.com

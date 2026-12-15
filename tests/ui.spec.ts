@@ -3,6 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 test.describe('core routes', () => {
   test('home renders and has no critical accessibility violations', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1, name: /muhammed haroon is an ai engineer/i })).toBeAttached();
     await expect(page.getByRole('button', { name: /projects/i })).toBeVisible();
@@ -38,12 +39,50 @@ test.describe('core routes', () => {
     await expect(page.getByRole('link', { name: /back to the homepage/i })).toBeVisible();
   });
 
+  test('case study direct route survives refresh and links to the repository', async ({ page }) => {
+    await page.goto('/work/wake-ai');
+    await expect(page.getByRole('heading', { level: 1, name: /wake ai/i })).toBeVisible();
+    await page.reload();
+    await expect(page).toHaveURL(/\/work\/wake-ai$/);
+    await expect(page.getByRole('heading', { level: 1, name: /wake ai/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /^repository$/i })).toHaveAttribute(
+      'href',
+      'https://github.com/haroon0x/Wake-ai',
+    );
+  });
+
+  test('dead drop case study points to the working demo and blog routes resolve', async ({ page }) => {
+    await page.goto('/work/deaddrop');
+    await expect(page.getByRole('link', { name: /live demo/i })).toHaveAttribute(
+      'href',
+      'https://deaddrop-owhs.onrender.com/',
+    );
+
+    await page.goto('/blog');
+    await expect(page.getByRole('heading', { level: 1, name: /notes on ai, taste/i })).toBeVisible();
+    await page.getByRole('link', { name: /can an llm learn someone/i }).click();
+    await expect(page).toHaveURL(/\/blog\/can-an-llm-learn-someones-taste$/);
+    await expect(page.getByRole('heading', { level: 1, name: /can an llm learn someone/i })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole('heading', { level: 1, name: /can an llm learn someone/i })).toBeVisible();
+  });
+
+  test('resume link serves the self-hosted PDF', async ({ page, request }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await expect(page.getByRole('link', { name: /résumé/i })).toHaveAttribute('href', '/resume.pdf');
+    const pdf = await request.get('/resume.pdf');
+    expect(pdf.ok()).toBeTruthy();
+    expect(pdf.headers()['content-type']).toContain('application/pdf');
+  });
+
   test('mobile menu opens and navigates', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'mobile-only interaction');
     await page.goto('/');
     await page.getByRole('button', { name: /open menu/i }).click();
     const navigation = page.getByRole('navigation', { name: /mobile navigation/i });
     await expect(navigation).toBeVisible();
+    await expect(navigation.getByRole('link', { name: /writing/i })).toBeVisible();
     await navigation.getByRole('link', { name: /open source/i }).click();
     await expect(page.getByRole('heading', { name: /open source contributions/i })).toBeVisible();
   });
@@ -92,5 +131,19 @@ test.describe('core routes', () => {
       ['serious', 'critical'].includes(violation.impact ?? '')
     );
     expect(seriousOrCritical).toEqual([]);
+  });
+
+  test('case studies and writing have no critical accessibility violations', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+
+    for (const path of ['/work/deaddrop', '/blog/can-an-llm-learn-someones-taste']) {
+      await page.goto(path);
+      await page.waitForTimeout(300);
+      const accessibilityScanResults = await new AxeBuilder({ page }).analyze();
+      const seriousOrCritical = accessibilityScanResults.violations.filter((violation) =>
+        ['serious', 'critical'].includes(violation.impact ?? '')
+      );
+      expect(seriousOrCritical, path).toEqual([]);
+    }
   });
 });

@@ -7,18 +7,19 @@ Muhammed Haroon's portfolio as an AI engineer working on on-device memory, retri
 - A responsive React, TypeScript, Vite, and Tailwind CSS frontend
 - Framer Motion transitions with reduced-motion support
 - A single near-black theme controlled by global semantic design tokens
+- Four on-site case studies, a compact index of the remaining projects, and a writing section
 - Static pull-request data discovered by GitHub author search and presented on a dedicated route
 
-## Selected work
+## Case studies
 
-- **Wake AI** — Private, searchable on-device AI memory for Android
-- **DeadDrop** — A sovereign asynchronous task inbox and local agent runner
-- **OutSync** — Reliable PostgreSQL event delivery through the transactional outbox pattern
-- **Containerized Agent** — Natural-language task execution in isolated Docker environments
-- **CrawlWise** — High-performance crawling and structured extraction across thousands of domains
-- **PromoAgent** — Autonomous community outreach with tailored content
-- **Percolation Hypotheses** — A hypothesis generation engine for computational research
-- **Neural Network From Scratch** — Deep learning fundamentals implemented from first principles
+- **Wake AI**: Private, searchable on-device AI memory for Android
+- **DeadDrop**: A self-hosted task inbox for local coding agents with outbound polling and verified patches
+- **Zyquor**: A local-first X posting assistant with grounded drafts and a review queue
+- **Herald**: A local-first communication agent that sends only after explicit approval
+
+## Writing
+
+- [Can an LLM learn someone’s taste?](https://haroon0x.dev/blog/can-an-llm-learn-someones-taste)
 
 ## Development
 
@@ -28,17 +29,20 @@ npm run dev
 npm run lint
 npm run type-check
 npm run build
+npm run check:links
 npm run fetch-prs
 npm run test:e2e
 ```
+
+`npm run check:links` scans the built `dist/` HTML for missing internal targets and broken external anchors. CI runs it after the production build.
 
 The scheduled `fetch-prs` workflow discovers public pull requests authored by `haroon0x`, refreshes `public/pr-data.json`, and retains the last valid dataset if GitHub is unavailable. The frontend reads that static file at runtime.
 
 ## Deployment routing
 
-The production origin is hosted as a free Render static site. The production build emits `dist/pull-requests/index.html` with route-specific metadata, so direct navigation and refresh work without a catch-all rewrite. `render.yaml` also defines exact Rewrite rules for compatibility and gives hashed assets a one-year immutable browser cache.
+The production origin is hosted as a free Render static site. The production build reads `src/data/route-manifest.json` and emits prerendered HTML with route-specific metadata for the home page, `/pull-requests`, `/blog`, `/blog/can-an-llm-learn-someones-taste`, and the four `/work/*` case studies, so direct navigation and refresh work without a catch-all rewrite. `render.yaml` defines exact Rewrite rules for those routes plus prefix fallbacks, and sets cache headers: one-year immutable caching for hashed `/assets/*`, 30-day stale-while-revalidate for `/fonts/*`, and 7-day stale-while-revalidate for `/video/*` and `/audio/*`.
 
-If the existing Render service is not managed as a Blueprint, add the same two rules under Redirects/Rewrites in its dashboard; Render does not automatically apply a new Blueprint file to an independently created service. The client also renders its own not-found page for unknown routes reached through in-app navigation and applies `noindex, nofollow` metadata there. `public/_redirects` mirrors the primary exact-route behavior for hosts that support that file.
+If the existing Render service is not managed as a Blueprint, add the same Rewrite and header rules in its dashboard; Render does not automatically apply a new Blueprint file to an independently created service. The client also renders its own not-found page for unknown routes reached through in-app navigation and applies `noindex, nofollow` metadata there. `public/_redirects` and `public/_headers` mirror the same rules for hosts that support those files.
 
 ## Visitor counter
 

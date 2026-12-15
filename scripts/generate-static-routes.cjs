@@ -6,37 +6,13 @@ const distPath = path.join(__dirname, '../dist');
 const sourcePath = path.join(distPath, 'index.html');
 const serverEntryPath = path.join(__dirname, '../dist-ssr/entry-server.js');
 const prDataPath = path.join(__dirname, '../public/pr-data.json');
-const siteOrigin = 'https://haroon0x.dev';
-
-const routes = [
-  {
-    path: '',
-    pathname: '/',
-    title: 'Muhammed Haroon | AI Engineer',
-    description: 'Muhammed Haroon is an AI engineer in India building on-device memory, retrieval, and agent infrastructure.',
-    canonical: 'https://haroon0x.dev/',
-    schemaType: 'ProfilePage',
-    robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
-  },
-  {
-    path: 'pull-requests',
-    pathname: '/pull-requests',
-    title: 'Open-Source Contributions | Muhammed Haroon',
-    description: "Open-source pull requests from Muhammed Haroon across Kubeflow, Supermemory, Gemma Facet, and other systems.",
-    canonical: 'https://haroon0x.dev/pull-requests',
-    schemaType: 'CollectionPage',
-    robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
-  },
-  {
-    path: 'blog',
-    pathname: '/blog',
-    title: 'Notes | Muhammed Haroon',
-    description: "Notes from Muhammed Haroon. Can an LLM learn someone's taste?",
-    canonical: 'https://haroon0x.dev/blog',
-    schemaType: 'Blog',
-    robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
-  },
-];
+const routeManifest = require('../src/data/route-manifest.json');
+const siteOrigin = routeManifest.siteOrigin;
+const routes = routeManifest.routes.map((route) => ({
+  ...route,
+  canonical: new URL(route.pathname, siteOrigin).href,
+  robots: routeManifest.indexableRobots,
+}));
 
 const personSchema = {
   '@type': 'Person',
@@ -48,7 +24,7 @@ const personSchema = {
   sameAs: [
     'https://github.com/haroon0x',
     'https://linkedin.com/in/muhammed-haroon-0399962b8',
-    'https://x.com/skywalkerr0x',
+    'https://x.com/haroon0x',
   ],
   knowsAbout: [
     'Artificial intelligence',
@@ -95,6 +71,15 @@ function buildStructuredData(route) {
 
   if (route.schemaType === 'ProfilePage') {
     page.mainEntity = { '@id': `${siteOrigin}/#person` };
+  } else if (route.schemaType === 'TechArticle') {
+    page.headline = route.headline ?? route.title;
+    page.author = { '@id': `${siteOrigin}/#person` };
+    page.about = { '@type': 'SoftwareSourceCode', name: route.about ?? route.headline ?? route.title };
+  } else if (route.schemaType === 'BlogPosting') {
+    page.headline = route.headline ?? route.title;
+    page.datePublished = route.datePublished;
+    page.author = { '@id': `${siteOrigin}/#person` };
+    page.about = { '@id': `${siteOrigin}/#person` };
   } else {
     page.author = { '@id': `${siteOrigin}/#person` };
     page.about = { '@id': `${siteOrigin}/#person` };
@@ -140,9 +125,9 @@ async function main() {
 
   for (const route of routes) {
     const content = render(route.pathname, prData);
-    const routeDirectory = route.path ? path.join(distPath, route.path) : distPath;
-    fs.mkdirSync(routeDirectory, { recursive: true });
-    fs.writeFileSync(path.join(routeDirectory, 'index.html'), buildRouteHtml(source, route, content, prData));
+    const outputPath = path.join(distPath, route.output);
+    fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+    fs.writeFileSync(outputPath, buildRouteHtml(source, route, content, prData));
   }
 }
 

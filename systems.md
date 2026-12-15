@@ -26,7 +26,7 @@ future agents, alongside `Agents.md` and `.github/copilot-instructions.md`.
                                              ▼
   npm run build ──▶ vite build (client) ──▶ vite build --ssr ──▶ scripts/generate-static-routes.cjs
                                              │                        │
-                                             │                        ├─ renders /, /pull-requests, /blog to HTML
+                                             │                        ├─ renders every route in src/data/route-manifest.json
                                              │                        ├─ writes route-specific <title>/OG/JSON-LD
                                              │                        └─ embeds pr-data JSON in every page
                                              ▼
@@ -40,9 +40,11 @@ Three content systems feed the UI:
 
 | Content | Source | Rendered by |
 |---|---|---|
-| Selected work + about quote | hardcoded arrays in `src/components/Work.tsx` | `Work` |
+| Case studies + other projects | `src/data/projects.ts` | `Work`, `CaseStudy` |
+| Writing | `src/data/posts.ts` | `Blog`, `BlogPost` |
+| Route metadata | `src/data/route-manifest.json` | `App`, `generate-static-routes.cjs` |
 | Open-source PRs | `public/pr-data.json` (generated) | `PullRequests` page, `OpenSourceProof` strip |
-| Everything else (hero, footer, blog) | hardcoded JSX | `Hero`, `Footer`, `Blog` |
+| Everything else (hero, about copy, footer) | hardcoded JSX | `Hero`, `Footer`, `Work` |
 
 ---
 
@@ -52,7 +54,8 @@ Three content systems feed the UI:
 |---|---|---|
 | `npm install` | install deps | Node 20 in CI, developed on newer Node locally |
 | `npm run dev` | Vite dev server | no SSR; PR data fetched from `/pr-data.json` |
-| `npm run build` | client build → SSR build → static route generation | slow (~4–5 min on this machine); fails loudly if `public/pr-data.json` is missing or a route template marker is not found |
+| `npm run build` | client build → SSR build → static route generation | renders every entry in `src/data/route-manifest.json`; fails loudly if `public/pr-data.json` is missing or a route template marker is not found |
+| `npm run check:links` | validate built HTML links | scans `dist/` for missing internal paths and broken external anchors; run after `npm run build` |
 | `npm run preview` | serve `dist/` on :4173 | Playwright's `webServer` uses this |
 | `npm run lint` | ESLint (`eslint .`) | can take minutes; background it |
 | `npm run type-check` | `tsc --noEmit` over the project references | fast |
@@ -80,18 +83,20 @@ There is no test runner besides Playwright, no formatter config, and no pre-comm
 ├── PR_DATA_README.md           PR pipeline docs (partly stale, see §6.5)
 ├── systems.md                  this file
 ├── public/
-│   ├── pr-data.json            generated dataset (tracked; ~45 KB)
+│   ├── pr-data.json            generated dataset (tracked)
 │   ├── fonts/                  4 self-hosted woff2 (Geist, Geist Mono × latin/latin-ext)
-│   ├── swarm-cursors.js        vendored 158 KB "swarm rebuild" overlay, manual start only (footer button)
+│   ├── swarm-cursors.js        vendored 158 KB "swarm rebuild" overlay, manual start from hero button
 │   ├── video/                  saul-intro.{webm,mp4} hero film, saul-poster.webp
-│   ├── audio/                  let-it-happen-loop.m4a looping site audio
+│   ├── audio/                  let-it-happen-loop.mp4 looping site audio
 │   ├── og-card.png, og-image.svg, favicon.svg
 │   ├── hands-960.webp          source bitmap that AsciiHands samples into glyphs at runtime
-│   ├── resume.pdf              the résumé linked from Work
-│   ├── llms.txt, robots.txt, sitemap.xml
-│   └── _redirects              host-level rewrite mirror for non-Render hosts
+│   ├── resume.pdf              the résumé linked from Work (copy of the latest root PDF)
+│   ├── llms.txt, llms-full.txt, robots.txt, sitemap.xml
+│   ├── _redirects              host-level rewrite mirror for non-Render hosts
+│   └── _headers                host-level cache header mirror for Netlify-style hosts
 ├── scripts/
 │   ├── fetch-prs.cjs           GitHub author search → public/pr-data.json
+│   ├── check-links.mjs         validates internal paths and external anchors in built HTML
 │   ├── generate-static-routes.cjs  SSR render + metadata injection + JSON embedding
 │   └── og-template.html        standalone 1200×630 HTML for rendering og-card.png by hand
 ├── src/
@@ -99,11 +104,15 @@ There is no test runner besides Playwright, no formatter config, and no pre-comm
 │   ├── entry-server.tsx        SSR entry: renderToString(AppContent) — used only at build
 │   ├── App.tsx                 router, route metadata, scroll manager, global shell
 │   ├── index.css               theme colour variables, @font-face, global resets/utilities
-│   ├── data/prData.ts          PR types, schema validation, fetch cache, curation rule
+│   ├── data/
+│   │   ├── prData.ts           PR types, schema validation, fetch cache, curation rule
+│   │   ├── projects.ts         case studies + compact project index content
+│   │   ├── posts.ts            essay content and metadata
+│   │   └── route-manifest.json single source for prerendered routes and metadata
 │   ├── ds/                     design-system primitives (barrel: src/ds/index.ts)
 │   ├── components/             page sections and effects
 │   ├── lib/                    dither scene math + web worker, programmatic scroll helper
-│   └── pages/                  Home, Blog, PullRequests, NotFound
+│   └── pages/                  Home, Blog, BlogPost, CaseStudy, PullRequests, NotFound
 ├── tests/ui.spec.ts            route/a11y/mobile-menu/PR-filter smoke tests
 ├── plans/                      historical redesign plans (003–007 DONE), audits
 ├── design/DESIGN_SYSTEM.md     visual spec: palette, type, motion, imagery, rules
@@ -126,12 +135,13 @@ There is no test runner besides Playwright, no formatter config, and no pre-comm
 
 1. `vite build` → `dist/` (hashed assets, vendor chunks: react / framer-motion / lucide)
 2. `vite build --ssr src/entry-server.tsx --outDir dist-ssr` → Node module exporting `render(url, prData)`
-3. `node scripts/generate-static-routes.cjs` → for `/`, `/pull-requests`, `/blog`:
+3. `node scripts/generate-static-routes.cjs` → for every entry in `src/data/route-manifest.json`
+   (home, `/pull-requests`, `/blog`, the essay URL, and four `/work/*` case studies):
    - calls `render(pathname, prData)` (`renderToString` + `StaticRouter`)
    - injects the rendered HTML into `<div id="root">`
    - rewrites title, description, canonical, robots, OG/Twitter title+description+URL, JSON-LD
    - injects the full PR dataset into `<script id="pr-data">`
-   - writes `dist/index.html`, `dist/pull-requests/index.html`, `dist/blog/index.html`
+   - writes to the route's `output` path under `dist/`, e.g. `dist/work/wake-ai/index.html`
 
 `generate-static-routes.cjs` uses `replaceRequired()`, so a change to those exact HTML markers
 in `index.html` breaks the build by design instead of silently shipping wrong metadata.
@@ -161,20 +171,20 @@ and JSON-LD in sync for client-side navigation (the prerendered HTML handles fir
 |---|---|---|---|
 | `/` | `pages/Home.tsx` | yes | sections with ids `hero`, `work`, `about`; nav scrolls to these |
 | `/pull-requests` | `pages/PullRequests.tsx` | yes | the main data page |
-| `/blog` | `pages/Blog.tsx` | `noindex, follow` | deliberately empty state; no post system exists |
-| anything else | `pages/NotFound.tsx` | `noindex, nofollow` | rendered client-side; Render rewrites only known prefixes |
+| `/blog` | `pages/Blog.tsx` | yes | writing index; reads `POSTS` |
+| `/blog/can-an-llm-learn-someones-taste` | `pages/BlogPost.tsx` | yes | essay page; `BlogPosting` structured data |
+| `/work/wake-ai`, `/work/deaddrop`, `/work/zyquor`, `/work/herald` | `pages/CaseStudy.tsx` | yes | case studies; `TechArticle` structured data |
+| `/blog/:slug` or `/work/:slug` unknown | `pages/NotFound.tsx` | `noindex, nofollow` | client-rendered 404 metadata; wildcard rewrites fall back to the SPA |
+| anything else | `pages/NotFound.tsx` | `noindex, nofollow` | rendered client-side, Render rewrites only known prefixes |
 
 Adding a route means touching **all** of:
 
-1. `src/App.tsx` — `<Route>` + entry in `ROUTE_METADATA`
-2. `scripts/generate-static-routes.cjs` — entry in `routes` (prerendered file + metadata)
+1. `src/data/route-manifest.json`: add the pathname, output file, title, description, schema type, and optional structured-data fields
+2. `src/App.tsx`: add the `<Route>` element (metadata is read from the manifest)
 3. `render.yaml` — `rewrite` rule for the exact path (and a prefix rule if it has children)
 4. `public/_redirects` — mirror for other hosts
 5. `public/sitemap.xml` and `public/llms.txt` — public discovery
-6. CI: `frontend-quality.yml` runs the full gate, so `npm run build` must pass
-
-Metadata is duplicated between `App.tsx` (runtime) and `generate-static-routes.cjs` (build).
-Keep the two copies identical.
+6. CI: `frontend-quality.yml` runs lint, type-check, build, `check:links`, and e2e
 
 ---
 
@@ -337,26 +347,32 @@ Privacy model: no IP, route, or referrer stored; only a random id and first-seen
 ## 11. Deployment and hosting
 
 - Render **static site** (`render.yaml`): `npm ci && npm run build`, publish `./dist`.
-- Exact rewrites: `/blog` → `/blog/index.html`, `/blog/*` → `/index.html`,
-  `/pull-requests` → `/pull-requests/index.html`, `/pull-requests/*` → `/index.html`.
-  Any new top-level route needs its own rewrite; there is intentionally no catch-all.
+- Exact rewrites for every manifest route: `/blog`, `/blog/can-an-llm-learn-someones-taste`,
+  `/pull-requests`, `/work/wake-ai`, `/work/deaddrop`, `/work/zyquor`, `/work/herald`.
+  Prefix rewrites (`/blog/*`, `/pull-requests/*`, `/work/*`) fall back to `/index.html`.
 - `public/_redirects` mirrors this for hosts that read that file (Netlify-style).
-- `/assets/*` gets `Cache-Control: public, max-age=31536000, immutable` (hashed filenames).
+- Cache headers live in `render.yaml` (and `public/_headers` for Netlify-style hosts):
+  `/assets/*` is `public, max-age=31536000, immutable`; `/fonts/*` is 30 days with
+  stale-while-revalidate; `/video/*` and `/audio/*` are 7 days with stale-while-revalidate.
+  Render's live service headers only update after the service is synced to `render.yaml` or the
+  same rules are added in the Render dashboard.
 - Analytics: Google tag `G-EHVPNSB7K1` in `index.html` (no consent UI).
-- SEO surface: `robots.txt`, `sitemap.xml` (home + PR page only), `llms.txt` (curated summary
-  for LLM crawlers), OG image at `public/og-card.png`, canonical to `https://haroon0x.dev`.
+- SEO surface: `robots.txt`, `sitemap.xml` (home, four case studies, PR archive, writing index
+  and essay), `llms.txt` and `llms-full.txt` (curated summaries for LLM crawlers), OG image at
+  `public/og-card.png`, canonical to `https://haroon0x.dev`.
 
 ---
 
 ## 12. Quality gates and CI
 
 - `.github/workflows/frontend-quality.yml` — on PR and push to `main`: `npm ci` → lint →
-  type-check → build → install Chromium → Playwright. 20-minute timeout.
+  type-check → build → `npm run check:links` → install Chromium → Playwright. 20-minute timeout.
 - `.github/workflows/fetch-prs.yml` — daily 06:00 UTC and manual: runs the fetcher, then
   auto-commits `public/pr-data.json` to `main` as `chore: update PR data`.
 - `tests/ui.spec.ts` covers: home renders + axe serious/critical, direct `/pull-requests`
-  refresh, 404 page, mobile menu navigation, merged-only filter, favicon/OG availability,
-  PR page a11y. It asserts against content, not dataset size — keep it that way.
+  refresh, 404 page, case study and blog direct routes, resume PDF link, mobile menu
+  navigation, merged-only filter, favicon/OG availability, and PR/case-study/blog a11y.
+  It asserts against content, not dataset size.
 - Playwright config runs against `npm run preview` on `127.0.0.1:4173`, chromium + Pixel 7.
 - Repo guidance says do **not** add or modify tests unless explicitly requested.
 
@@ -368,8 +384,9 @@ Behavioural things that will bite if ignored:
 
 1. **`total === prs.length`** is enforced at runtime; any new dataset must keep counts consistent.
    `curatePRData` recomputes them after filtering — do not hand-edit counts.
-2. **Two metadata sources** (`App.tsx` + `generate-static-routes.cjs`) plus `render.yaml` must
-   stay in step for any route change.
+2. **Route metadata lives in `src/data/route-manifest.json`** and is read by both `App.tsx` and
+   `generate-static-routes.cjs`. `render.yaml`, `public/_redirects`, `sitemap.xml`, and the
+   `llms` files still need to be kept in step for any route change.
 3. **`index.html` markers matter.** `generate-static-routes.cjs` replaces exact title/meta/OG/
    JSON-LD/root/pr-data markers and throws if one is missing.
 4. **No SSR in dev.** `npm run dev` cannot catch prerender regressions; run `npm run build` for
@@ -381,7 +398,8 @@ Behavioural things that will bite if ignored:
 7. **No code comments** by repo convention (`.github/copilot-instructions.md`). Rationale goes
    in docs like this one.
 8. **Do not commit or add `resume.html`** (`Agents.md`). It is nonetheless tracked at the repo
-   root today; `public/resume.pdf` is the file actually linked.
+   root today. Work links directly to `/resume.pdf`, so copy the updated root PDF to
+   `public/resume.pdf` whenever the résumé changes.
 9. **Mobile-first and responsive** is a stated requirement; the CSS enforces 44px targets under
    640px and hides horizontal overflow.
 10. **`console.*` is stripped from production** builds via terser; do not rely on it for
@@ -402,9 +420,10 @@ Behavioural things that will bite if ignored:
 | `PR_DATA_README.md` | "Adding new PRs" / "Configuration" describe a removed `prUrls`/`topRepos` flow |
 | PR descriptions | Fetcher stores raw PR body; UI strips only some markdown, so rows can show `[link](url)` and leftover `Summary` / `Description` headings |
 | Org grid | At `xl` the first card spans two columns, so 14 cards make 15 cells in a 4-column grid and the last row keeps one empty cell (no filler element) |
-| `resume.html` | Tracked at repo root despite the Agents.md rule; duplicates `public/resume.pdf` |
+| `resume.html` | Tracked at repo root despite the Agents.md rule; `public/resume.pdf` is a manual copy of the latest root PDF |
 | `AppErrorBoundary` | Uses raw Tailwind sizes/copy rather than design-system primitives |
-| `Blog` | Intentional empty state — there is no post/markdown pipeline |
+| `Blog` | Content is a typed `POSTS` array in `src/data/posts.ts`; there is no markdown/CMS pipeline yet |
+| Render headers | The live Render service has served `max-age=0, s-maxage=300` for assets; verify the dashboard or sync the Blueprint after cache rule changes |
 | Tests | Cover smoke/a11y only; no unit tests for `curatePRData` or `parsePRData` |
 
 ---
@@ -414,7 +433,10 @@ Behavioural things that will bite if ignored:
 | I want to… | Do this |
 |---|---|
 | Change the accent colour | edit `--color-accent*` in `.theme-dark` in `src/index.css` |
-| Add a selected-work project | add to `featuredProjects` or `archiveProjects` in `src/components/Work.tsx`; mirror in `public/llms.txt` if notable |
+| Add a case study | add a `CaseStudy` to `CASE_STUDIES` in `src/data/projects.ts`, add its route to `route-manifest.json`, `render.yaml`, `public/_redirects`, `sitemap.xml`, and the `llms` files |
+| Add a compact project | add a `ProjectSummary` to `OTHER_PROJECTS` in `src/data/projects.ts`; mirror in the `llms` files if notable |
+| Add a writing post | add a `Post` to `POSTS` in `src/data/posts.ts`, add its URL to `route-manifest.json`, `render.yaml`, `public/_redirects`, `sitemap.xml`, and the `llms` files |
+| Check links after a build | `npm run build && npm run check:links` (external anchors are checked; LinkedIn bot-protection 999 is a warning) |
 | Change the contact email | search `haroonbmc0@gmail.com` (Header desktop + mobile, Footer) |
 | Add a top-level page | see the six-step checklist in [Routes](#5-routes) |
 | Change what counts as a showcased org | `curatePRData` in `src/data/prData.ts` |

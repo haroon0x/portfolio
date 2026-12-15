@@ -1,0 +1,72 @@
+{
+  "siteOrigin": "https://haroon0x.dev",
+  "indexableRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+  "routes": [
+    {
+      "pathname": "/",
+      "output": "index.html",
+      "title": "Muhammed Haroon | AI Engineer",
+      "description": "Muhammed Haroon is an AI engineer in India building on-device memory, retrieval, and agent infrastructure.",
+      "schemaType": "ProfilePage"
+    },
+    {
+      "pathname": "/pull-requests",
+      "output": "pull-requests/index.html",
+      "title": "Open-Source Contributions | Muhammed Haroon",
+      "description": "Open-source pull requests from Muhammed Haroon across Kubeflow, Supermemory, Gemma Facet, and other systems.",
+      "schemaType": "CollectionPage"
+    },
+    {
+      "pathname": "/blog",
+      "output": "blog/index.html",
+      "title": "Writing | Muhammed Haroon",
+      "description": "Notes by Muhammed Haroon on AI systems, taste, and the engineering choices behind the work.",
+      "schemaType": "Blog"
+    },
+    {
+      "pathname": "/blog/can-an-llm-learn-someones-taste",
+      "output": "blog/can-an-llm-learn-someones-taste/index.html",
+      "title": "Can an LLM learn someone’s taste? | Muhammed Haroon",
+      "description": "An essay on imitation, judgment, and whether reproducing someone’s choices reproduces their taste.",
+      "schemaType": "BlogPosting",
+      "headline": "Can an LLM learn someone’s taste?",
+      "datePublished": "2026-12-06"
+    },
+    {
+      "pathname": "/work/wake-ai",
+      "output": "work/wake-ai/index.html",
+      "title": "Wake AI case study | Muhammed Haroon",
+      "description": "How Wake AI captures, embeds, and retrieves private on-device memory on Android, with cited answers and local-first guardrails.",
+      "schemaType": "TechArticle",
+      "headline": "Wake AI: Private, searchable memory for what your phone already saw.",
+      "about": "Wake AI"
+    },
+    {
+      "pathname": "/work/deaddrop",
+      "output": "work/deaddrop/index.html",
+      "title": "DeadDrop case study | Muhammed Haroon",
+      "description": "Inside DeadDrop: a self-hosted task inbox for local coding agents with outbound polling, disposable Git worktrees, and worker-verified receipts.",
+      "schemaType": "TechArticle",
+      "headline": "DeadDrop: Leave a coding task from anywhere. Come back to evidence and a patch.",
+      "about": "DeadDrop"
+    },
+    {
+      "pathname": "/work/zyquor",
+      "output": "work/zyquor/index.html",
+      "title": "Zyquor case study | Muhammed Haroon",
+      "description": "How Zyquor drafts from grounded sources and keeps a human approval gate before posting to X through a dedicated browser profile.",
+      "schemaType": "TechArticle",
+      "headline": "Zyquor: A review queue between a model and your X account.",
+      "about": "Zyquor"
+    },
+    {
+      "pathname": "/work/herald",
+      "output": "work/herald/index.html",
+      "title": "Herald case study | Muhammed Haroon",
+      "description": "How Herald turns plain-language instructions into typed, approval-gated actions while a local model stays outside the trust boundary.",
+      "schemaType": "TechArticle",
+      "headline": "Herald: An agent that can read your mail and still cannot speak for you.",
+      "about": "Herald"
+    }
+  ]
+}

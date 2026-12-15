@@ -13,7 +13,6 @@ interface SoundContextValue {
   attachVideo: (element: HTMLVideoElement | null) => void;
   detachVideo: () => void;
   finishToLoop: () => void;
-  primeLoop: () => void;
   duck: (level?: number, durationMs?: number) => void;
   restore: (durationMs?: number) => void;
 }
@@ -255,16 +254,6 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
     [attemptAudible, hasActivation, startMutedLoop],
   );
 
-  const primeLoop = useCallback(() => {
-    if (loopStartedRef.current || adoptedRef.current || !prefOnRef.current) return;
-    const audio = audioRef.current;
-    const video = videoRef.current;
-    if (!audio || !video) return;
-    loopStartedRef.current = true;
-    const offset = Math.max(0, Math.min(video.currentTime, LOOP_DURATION - 0.5));
-    startMutedLoop(audio, offset, ++generationRef.current);
-  }, [startMutedLoop]);
-
   const attachVideo = useCallback(
     (element: HTMLVideoElement | null) => {
       videoRef.current = element;
@@ -444,7 +433,6 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
     attachVideo,
     detachVideo,
     finishToLoop,
-    primeLoop,
     duck,
     restore,
   };
