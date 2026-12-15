@@ -11,7 +11,15 @@ if (!fs.existsSync(indexPath)) {
   process.exit(1);
 }
 
-const SOFT_BLOCK_HOSTS = new Set(['linkedin.com', 'www.linkedin.com']);
+const SOFT_BLOCK_HOSTS = new Set([
+  'linkedin.com',
+  'www.linkedin.com',
+  'x.com',
+  'www.x.com',
+  'twitter.com',
+  'www.twitter.com',
+]);
+const SOFT_BLOCK_STATUSES = new Set([401, 403, 429, 999]);
 const USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const TIMEOUT_MS = 25_000;
@@ -105,7 +113,7 @@ async function checkExternal(url) {
         return { url, ok: true, status: response.status, finalUrl: response.url };
       }
 
-      if (softHost || response.status === 999) {
+      if (response.status === 999 || (softHost && SOFT_BLOCK_STATUSES.has(response.status))) {
         return { url, ok: true, soft: true, status: response.status, finalUrl: response.url };
       }
 
