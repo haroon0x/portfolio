@@ -1,0 +1,37 @@
+WEBVTT
+
+1
+00:00.000 --> 00:02.700
+Today view: tracked screen time, 9 moments, and the current window.
+
+2
+00:02.700 --> 00:05.200
+Timeline: one hour of screen time across 9 moments, mostly VS Code.
+
+3
+00:05.200 --> 00:10.800
+Search: the query Harborlight brings up matching captured frames.
+
+4
+00:10.800 --> 00:12.700
+Search results for Harborlight, with source excerpts.
+
+5
+00:12.700 --> 00:16.400
+Search for tile cache and open a captured VS Code frame. The drawer shows its captured text.
+
+6
+00:16.400 --> 00:19.300
+Canvas tab: 9 controls reconstructed from UI Automation geometry. Evidence, not an instruction.
+
+7
+00:19.300 --> 00:27.000
+Ask Seen: "What was the Slack chart bug?" With no model configured, Seen returns local recall and cites the frames behind it.
+
+8
+00:27.000 --> 00:30.100
+Settings: choose a model provider, base URL, chat model, and background model.
+
+9
+00:30.100 --> 00:36.200
+Settings Capture: the Windows capture agent command and loopback-only status. Return to Today.

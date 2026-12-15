@@ -33,6 +33,15 @@
       "datePublished": "2026-12-06"
     },
     {
+      "pathname": "/work/seen",
+      "output": "work/seen/index.html",
+      "title": "Seen case study | Muhammed Haroon",
+      "description": "How Seen captures foreground window text on Windows, redacts it locally, stores it in SQLite, and answers questions with cited frames.",
+      "schemaType": "TechArticle",
+      "headline": "Seen: Your screen, remembered locally. No screenshots required.",
+      "about": "Seen"
+    },
+    {
       "pathname": "/work/wake-ai",
       "output": "work/wake-ai/index.html",
       "title": "Wake AI case study | Muhammed Haroon",

@@ -17,6 +17,9 @@ services:
       - path: /audio/*
         name: Cache-Control
         value: public, max-age=604800, stale-while-revalidate=86400
+      - path: /media/*
+        name: Cache-Control
+        value: public, max-age=604800, stale-while-revalidate=86400
     routes:
       - type: rewrite
         source: /blog
@@ -33,6 +36,9 @@ services:
       - type: rewrite
         source: /pull-requests/*
         destination: /index.html
+      - type: rewrite
+        source: /work/seen
+        destination: /work/seen/index.html
       - type: rewrite
         source: /work/wake-ai
         destination: /work/wake-ai/index.html

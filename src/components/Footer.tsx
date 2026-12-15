@@ -3,6 +3,7 @@ import { Github, Linkedin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { XIcon } from './icons/XIcon';
 import DitherField from './DitherField';
+import CopyEmailButton, { CONTACT_EMAIL } from './CopyEmailButton';
 import VisitorCounter from './VisitorCounter';
 import { IconButton, MonoLabel, Section } from '../ds';
 import { scrollToY } from '../lib/scroll';
@@ -32,12 +33,15 @@ export default function Footer() {
               <MonoLabel as="p" tracking="wide">
                 Contact
               </MonoLabel>
-              <a
-                href="mailto:haroonbmc0@gmail.com"
-                className="mt-4 block w-fit max-w-full break-words font-heading text-[clamp(1.75rem,5.5vw,4.25rem)] font-medium leading-[1.05] tracking-[-0.045em] text-text-primary underline decoration-border-strong decoration-2 underline-offset-[0.18em] transition-[color,text-decoration-color,transform] duration-200 hover:-translate-y-0.5 hover:text-accent hover:decoration-accent hover:underline-offset-[0.1em] focus-visible:text-accent focus-visible:decoration-accent"
-              >
-                haroonbmc0@gmail.com
-              </a>
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="block w-fit max-w-full break-words font-heading text-[clamp(1.75rem,5.5vw,4.25rem)] font-medium leading-[1.05] tracking-[-0.045em] text-text-primary underline decoration-border-strong decoration-2 underline-offset-[0.18em] transition-[color,text-decoration-color,transform] duration-200 hover:-translate-y-0.5 hover:text-accent hover:decoration-accent hover:underline-offset-[0.1em] focus-visible:text-accent focus-visible:decoration-accent"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+                <CopyEmailButton />
+              </div>
               <p className="mt-4 max-w-sm text-sm leading-6 text-text-secondary">
                 Open to remote work now. In person soon.
               </p>

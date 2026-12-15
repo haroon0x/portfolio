@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScro
 import { FileText, Menu, X } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import DitherField from './DitherField';
+import CopyEmailButton from './CopyEmailButton';
 import { PixelPullRequestIcon } from './icons/PixelPullRequestIcon';
 import { ControlChip, MonoLabel, Section } from '../ds';
 import { scrollToElement } from '../lib/scroll';
@@ -326,14 +327,15 @@ export default function Header() {
                   </span>
                 </Link>
               </motion.div>
-              <motion.div variants={menuItemVariants}>
+              <motion.div variants={menuItemVariants} className="mt-6 flex flex-col gap-2">
                 <a
                   href="mailto:haroonbmc0@gmail.com"
                   onClick={() => setIsMenuOpen(false)}
-                  className="mt-6 flex min-h-12 items-center justify-center rounded-control bg-accent px-5 font-mono text-label-lg uppercase tracking-label-wide text-accent-foreground transition-transform duration-fast ease-snap active:scale-[0.98]"
+                  className="flex min-h-12 items-center justify-center rounded-control bg-accent px-5 font-mono text-label-lg uppercase tracking-label-wide text-accent-foreground transition-transform duration-fast ease-snap active:scale-[0.98]"
                 >
                   Email ↗
                 </a>
+                <CopyEmailButton size="md" />
               </motion.div>
             </nav>
           </motion.div>

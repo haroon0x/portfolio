@@ -42,6 +42,7 @@ Three content systems feed the UI:
 |---|---|---|
 | Case studies + other projects | `src/data/projects.ts` | `Work`, `CaseStudy` |
 | Writing | `src/data/posts.ts` | `Blog`, `BlogPost` |
+| Selected merged PRs | `src/data/selectedMerges.ts` | `SelectedMerges` above the archive |
 | Route metadata | `src/data/route-manifest.json` | `App`, `generate-static-routes.cjs` |
 | Open-source PRs | `public/pr-data.json` (generated) | `PullRequests` page, `OpenSourceProof` strip |
 | Everything else (hero, about copy, footer) | hardcoded JSX | `Hero`, `Footer`, `Work` |
@@ -88,6 +89,7 @@ There is no test runner besides Playwright, no formatter config, and no pre-comm
 │   ├── swarm-cursors.js        vendored 158 KB "swarm rebuild" overlay, manual start from hero button
 │   ├── video/                  saul-intro.{webm,mp4} hero film, saul-poster.webp
 │   ├── audio/                  let-it-happen-loop.mp4 looping site audio
+│   ├── media/seen/             Seen product-tour poster and demo video for the Seen case study
 │   ├── og-card.png, og-image.svg, favicon.svg
 │   ├── hands-960.webp          source bitmap that AsciiHands samples into glyphs at runtime
 │   ├── resume.pdf              the résumé linked from Work (copy of the latest root PDF)
@@ -107,6 +109,7 @@ There is no test runner besides Playwright, no formatter config, and no pre-comm
 │   ├── data/
 │   │   ├── prData.ts           PR types, schema validation, fetch cache, curation rule
 │   │   ├── projects.ts         case studies + compact project index content
+│   │   ├── selectedMerges.ts   three curated merged PRs featured above the archive
 │   │   ├── posts.ts            essay content and metadata
 │   │   └── route-manifest.json single source for prerendered routes and metadata
 │   ├── ds/                     design-system primitives (barrel: src/ds/index.ts)
@@ -136,7 +139,7 @@ There is no test runner besides Playwright, no formatter config, and no pre-comm
 1. `vite build` → `dist/` (hashed assets, vendor chunks: react / framer-motion / lucide)
 2. `vite build --ssr src/entry-server.tsx --outDir dist-ssr` → Node module exporting `render(url, prData)`
 3. `node scripts/generate-static-routes.cjs` → for every entry in `src/data/route-manifest.json`
-   (home, `/pull-requests`, `/blog`, the essay URL, and four `/work/*` case studies):
+   (home, `/pull-requests`, `/blog`, the essay URL, and five `/work/*` case studies):
    - calls `render(pathname, prData)` (`renderToString` + `StaticRouter`)
    - injects the rendered HTML into `<div id="root">`
    - rewrites title, description, canonical, robots, OG/Twitter title+description+URL, JSON-LD
@@ -173,7 +176,7 @@ and JSON-LD in sync for client-side navigation (the prerendered HTML handles fir
 | `/pull-requests` | `pages/PullRequests.tsx` | yes | the main data page |
 | `/blog` | `pages/Blog.tsx` | yes | writing index; reads `POSTS` |
 | `/blog/can-an-llm-learn-someones-taste` | `pages/BlogPost.tsx` | yes | essay page; `BlogPosting` structured data |
-| `/work/wake-ai`, `/work/deaddrop`, `/work/zyquor`, `/work/herald` | `pages/CaseStudy.tsx` | yes | case studies; `TechArticle` structured data |
+| `/work/seen`, `/work/wake-ai`, `/work/deaddrop`, `/work/zyquor`, `/work/herald` | `pages/CaseStudy.tsx` | yes | case studies; `TechArticle` structured data. Seen also renders a poster-backed demo video above the sections |
 | `/blog/:slug` or `/work/:slug` unknown | `pages/NotFound.tsx` | `noindex, nofollow` | client-rendered 404 metadata; wildcard rewrites fall back to the SPA |
 | anything else | `pages/NotFound.tsx` | `noindex, nofollow` | rendered client-side, Render rewrites only known prefixes |
 
@@ -348,12 +351,12 @@ Privacy model: no IP, route, or referrer stored; only a random id and first-seen
 
 - Render **static site** (`render.yaml`): `npm ci && npm run build`, publish `./dist`.
 - Exact rewrites for every manifest route: `/blog`, `/blog/can-an-llm-learn-someones-taste`,
-  `/pull-requests`, `/work/wake-ai`, `/work/deaddrop`, `/work/zyquor`, `/work/herald`.
+  `/pull-requests`, `/work/seen`, `/work/wake-ai`, `/work/deaddrop`, `/work/zyquor`, `/work/herald`.
   Prefix rewrites (`/blog/*`, `/pull-requests/*`, `/work/*`) fall back to `/index.html`.
 - `public/_redirects` mirrors this for hosts that read that file (Netlify-style).
 - Cache headers live in `render.yaml` (and `public/_headers` for Netlify-style hosts):
   `/assets/*` is `public, max-age=31536000, immutable`; `/fonts/*` is 30 days with
-  stale-while-revalidate; `/video/*` and `/audio/*` are 7 days with stale-while-revalidate.
+  stale-while-revalidate; `/video/*`, `/audio/*`, and `/media/*` are 7 days with stale-while-revalidate.
   Render's live service headers only update after the service is synced to `render.yaml` or the
   same rules are added in the Render dashboard.
 - Analytics: Google tag `G-EHVPNSB7K1` in `index.html` (no consent UI).
@@ -433,7 +436,7 @@ Behavioural things that will bite if ignored:
 | I want to… | Do this |
 |---|---|
 | Change the accent colour | edit `--color-accent*` in `.theme-dark` in `src/index.css` |
-| Add a case study | add a `CaseStudy` to `CASE_STUDIES` in `src/data/projects.ts`, add its route to `route-manifest.json`, `render.yaml`, `public/_redirects`, `sitemap.xml`, and the `llms` files |
+| Add a case study | add a `CaseStudy` to `CASE_STUDIES` in `src/data/projects.ts` (optional `preview`/`visual` assets under `public/media/`), add its route to `route-manifest.json`, `render.yaml`, `public/_redirects`, `sitemap.xml`, and the `llms` files |
 | Add a compact project | add a `ProjectSummary` to `OTHER_PROJECTS` in `src/data/projects.ts`; mirror in the `llms` files if notable |
 | Add a writing post | add a `Post` to `POSTS` in `src/data/posts.ts`, add its URL to `route-manifest.json`, `render.yaml`, `public/_redirects`, `sitemap.xml`, and the `llms` files |
 | Check links after a build | `npm run build && npm run check:links` (external anchors are checked; LinkedIn bot-protection 999 is a warning) |

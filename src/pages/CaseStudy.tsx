@@ -76,9 +76,56 @@ export default function CaseStudy() {
             </div>
           </Reveal>
 
+          {study.visual && (
+            <Reveal amount={0.1} y={12} className="mt-10 sm:mt-12">
+              <figure>
+                <div className="overflow-hidden border border-border bg-surface">
+                  {study.visual.video ? (
+                    <video
+                      controls
+                      playsInline
+                      preload="none"
+                      src={study.visual.video}
+                      poster={study.visual.poster}
+                      width={1280}
+                      height={618}
+                      aria-label={study.visual.alt}
+                      className="block h-auto w-full"
+                    >
+                      <track
+                        kind="captions"
+                        src="/media/seen/seen-demo.vtt"
+                        srcLang="en"
+                        label="English captions"
+                        default
+                      />
+                      <a href={study.visual.video}>Download the product tour</a>
+                    </video>
+                  ) : (
+                    <img
+                      src={study.visual.poster}
+                      alt={study.visual.alt}
+                      width={1280}
+                      height={618}
+                      loading="lazy"
+                      decoding="async"
+                      className="block h-auto w-full"
+                    />
+                  )}
+                </div>
+                <figcaption className="mt-3 flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
+                  <p className="max-w-2xl text-sm leading-6 text-text-muted">{study.visual.caption}</p>
+                  <MonoLabel as="span" size="xs" tracking="tight">
+                    {study.visual.label}
+                  </MonoLabel>
+                </figcaption>
+              </figure>
+            </Reveal>
+          )}
+
           <nav
             aria-label="On this page"
-            className="mt-10 flex flex-wrap gap-x-6 gap-y-0 border-y border-border sm:mt-12"
+            className={cn('flex flex-wrap gap-x-6 gap-y-0 border-y border-border', study.visual ? 'mt-8 sm:mt-10' : 'mt-10 sm:mt-12')}
           >
             {SECTION_LINKS.map((item) => (
               <a

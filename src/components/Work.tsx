@@ -1,6 +1,6 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { ActionLink, Heading, MonoLabel, Reveal, Section, Text } from '../ds';
+import { ActionLink, Heading, MonoLabel, Reveal, Section, Text, cn } from '../ds';
 import { CASE_STUDIES, OTHER_PROJECTS, PROJECT_COUNT } from '../data/projects';
 
 export default function Work() {
@@ -17,41 +17,74 @@ export default function Work() {
         </Reveal>
 
         <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:gap-x-16 lg:gap-y-14">
-          {CASE_STUDIES.map((study, index) => (
-            <Reveal key={study.slug} as="article" amount={0.15} y={12} delay={(index % 2) * 0.08} className="h-full">
-              <Link
-                to={`/work/${study.slug}`}
-                className="group flex h-full min-w-0 flex-col border-t border-border pt-5 transition-colors duration-300 hover:border-accent focus-visible:border-accent"
+          {CASE_STUDIES.map((study, index) => {
+            const hasPreview = Boolean(study.preview);
+            return (
+              <Reveal
+                key={study.slug}
+                as="article"
+                amount={0.15}
+                y={12}
+                delay={(index % 2) * 0.08}
+                className={cn('h-full', hasPreview && 'sm:col-span-2')}
               >
-                <div className="flex items-center justify-between gap-4">
-                  <MonoLabel size="sm" tracking="tight" numeric>
-                    Case study {study.order}
-                  </MonoLabel>
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="h-4 w-4 text-text-muted transition-[color,transform] duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent group-focus-visible:-translate-y-0.5 group-focus-visible:translate-x-0.5"
-                  />
-                </div>
-                <Heading
-                  level={3}
-                  size="heading"
-                  className="mt-5 text-text-primary transition-colors duration-300 group-hover:text-accent sm:mt-7"
+                <Link
+                  to={`/work/${study.slug}`}
+                  className={cn(
+                    'group flex h-full min-w-0 flex-col border-t border-border pt-5 transition-colors duration-300 hover:border-accent focus-visible:border-accent',
+                    hasPreview && 'gap-6 lg:grid lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-10',
+                  )}
                 >
-                  {study.title}
-                </Heading>
-                <Text size="base" tone="secondary" className="mt-3 max-w-md">
-                  {study.description}
-                </Text>
-                <MonoLabel as="p" size="xs" tracking="tight" className="mt-4">
-                  {study.stack.join(' / ')}
-                </MonoLabel>
-                <span className="mt-auto flex items-center gap-2 pt-8 font-mono text-label uppercase tracking-label text-text-secondary transition-colors duration-300 group-hover:text-accent">
-                  Read case study
-                  <span aria-hidden="true">→</span>
-                </span>
-              </Link>
-            </Reveal>
-          ))}
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    <div className="flex items-center justify-between gap-4">
+                      <MonoLabel size="sm" tracking="tight" numeric>
+                        Case study {study.order}
+                      </MonoLabel>
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="h-4 w-4 text-text-muted transition-[color,transform] duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent group-focus-visible:-translate-y-0.5 group-focus-visible:translate-x-0.5"
+                      />
+                    </div>
+                    <Heading
+                      level={3}
+                      size="heading"
+                      className="mt-5 text-text-primary transition-colors duration-300 group-hover:text-accent sm:mt-7"
+                    >
+                      {study.title}
+                    </Heading>
+                    <Text size="base" tone="secondary" className="mt-3 max-w-md">
+                      {study.description}
+                    </Text>
+                    <MonoLabel as="p" size="xs" tracking="tight" className="mt-4">
+                      {study.stack.join(' / ')}
+                    </MonoLabel>
+                    <span className="mt-auto flex items-center gap-2 pt-8 font-mono text-label uppercase tracking-label text-text-secondary transition-colors duration-300 group-hover:text-accent">
+                      Read case study
+                      <span aria-hidden="true">→</span>
+                    </span>
+                  </div>
+
+                  {study.preview && (
+                    <div className="relative min-w-0 self-start overflow-hidden border border-border bg-surface transition-colors duration-300 group-hover:border-border-strong lg:self-center">
+                      <img
+                        src={study.preview.image}
+                        alt={study.preview.alt}
+                        width={1280}
+                        height={618}
+                        loading="lazy"
+                        decoding="async"
+                        className="block aspect-[1280/618] h-auto w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                      />
+                      <span className="absolute left-3 top-3 inline-flex items-center gap-2 border border-border-strong bg-background/85 px-2.5 py-1.5 font-mono text-label-xs uppercase tracking-label text-text-primary backdrop-blur-sm">
+                        <Play className="h-3 w-3 fill-current text-accent" aria-hidden="true" />
+                        {study.preview.label}
+                      </span>
+                    </div>
+                  )}
+                </Link>
+              </Reveal>
+            );
+          })}
         </div>
 
         <div className="mt-20 sm:mt-24">

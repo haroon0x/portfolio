@@ -11,6 +11,7 @@ The work is below. No hype.
 
 ## Case studies
 
+- [Seen](https://haroon0x.dev/work/seen): local-first desktop screen memory that stores redacted window text, not screenshots, in SQLite with cited answers and read-only MCP access.
 - [Wake AI](https://haroon0x.dev/work/wake-ai): private on-device memory for Android with local embeddings, hybrid retrieval, cited answers, and capture-time privacy blocks.
 - [DeadDrop](https://haroon0x.dev/work/deaddrop): self-hosted inbox for local coding agents with outbound polling, disposable Git worktrees, and worker-verified receipts.
 - [Zyquor](https://haroon0x.dev/work/zyquor): local-first X posting assistant with grounded drafts, a review queue, and dedicated-profile browser posting.

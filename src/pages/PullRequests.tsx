@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowDownUp, ArrowUpRight, ChevronDown, Filter } from 'lucide-react';
 import { curatePRData, loadPRData, type PRData, type PullRequest } from '../data/prData';
+import SelectedMerges from '../components/SelectedMerges';
 import {
   ControlChip,
   Heading,
@@ -541,6 +542,8 @@ const PullRequests = ({ initialData }: { initialData?: PRData }) => {
           </ol>
         </section>
       )}
+
+      <SelectedMerges />
 
       <section aria-label="Pull request controls" className="mt-10 border-y border-border py-5 sm:mt-12">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">

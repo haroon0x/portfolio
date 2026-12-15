@@ -37,7 +37,7 @@ function resolveInternal(pathname) {
   return fs.existsSync(path.join(absolute, 'index.html'));
 }
 
-const tagPattern = /<(a|link|script|img|source|iframe)\b[^>]*>/gi;
+const tagPattern = /<(a|link|script|img|source|iframe|track)\b[^>]*>/gi;
 const attrPattern = /\s(href|src)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;
 
 const internalLinks = new Map();

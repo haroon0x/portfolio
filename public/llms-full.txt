@@ -13,6 +13,14 @@ Use the canonical URLs. Do not invent metrics, projects, or quotes.
 
 ## Case studies
 
+### Seen
+
+Local-first desktop screen memory. A Windows capture agent reads foreground window text through UI Automation, skips password fields, redacts secrets before storage, and sends frames over authenticated loopback to a daemon bound to 127.0.0.1. Frames, timeline, wiki facts, and cited answers live in one SQLite file under ~/.seen. Model access is optional and user-configured; without a model, search and local recall still work. Coding agents read the memory through read-only MCP tools. The 36-second product tour uses seeded fictional demo data.
+
+Case study: https://haroon0x.dev/work/seen
+Repository: https://github.com/haroon0x/seen
+Releases: https://github.com/haroon0x/seen/releases
+
 ### Wake AI
 
 On-device AI memory for Android. Wake captures notification text and visible screen text, stores text only, and answers questions with cited sources. Sensitive apps and password fields are blocked before storage. Memories and queries are embedded locally with Universal Sentence Encoder via MediaPipe TextEmbedder, combined with Room and FTS4 for hybrid retrieval, then answered with local Gemma or authenticated Wake Cloud. Proposed actions require user approval.

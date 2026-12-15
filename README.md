@@ -7,11 +7,12 @@ Muhammed Haroon's portfolio as an AI engineer working on on-device memory, retri
 - A responsive React, TypeScript, Vite, and Tailwind CSS frontend
 - Framer Motion transitions with reduced-motion support
 - A single near-black theme controlled by global semantic design tokens
-- Four on-site case studies, a compact index of the remaining projects, and a writing section
+- Five on-site case studies, a compact index of the remaining projects, and a writing section
 - Static pull-request data discovered by GitHub author search and presented on a dedicated route
 
 ## Case studies
 
+- **Seen**: Local-first desktop screen memory that stores redacted window text in SQLite, with cited answers and read-only MCP access
 - **Wake AI**: Private, searchable on-device AI memory for Android
 - **DeadDrop**: A self-hosted task inbox for local coding agents with outbound polling and verified patches
 - **Zyquor**: A local-first X posting assistant with grounded drafts and a review queue
@@ -40,7 +41,7 @@ The scheduled `fetch-prs` workflow discovers public pull requests authored by `h
 
 ## Deployment routing
 
-The production origin is hosted as a free Render static site. The production build reads `src/data/route-manifest.json` and emits prerendered HTML with route-specific metadata for the home page, `/pull-requests`, `/blog`, `/blog/can-an-llm-learn-someones-taste`, and the four `/work/*` case studies, so direct navigation and refresh work without a catch-all rewrite. `render.yaml` defines exact Rewrite rules for those routes plus prefix fallbacks, and sets cache headers: one-year immutable caching for hashed `/assets/*`, 30-day stale-while-revalidate for `/fonts/*`, and 7-day stale-while-revalidate for `/video/*` and `/audio/*`.
+The production origin is hosted as a free Render static site. The production build reads `src/data/route-manifest.json` and emits prerendered HTML with route-specific metadata for the home page, `/pull-requests`, `/blog`, `/blog/can-an-llm-learn-someones-taste`, and the five `/work/*` case studies, so direct navigation and refresh work without a catch-all rewrite. `render.yaml` defines exact Rewrite rules for those routes plus prefix fallbacks, and sets cache headers: one-year immutable caching for hashed `/assets/*`, 30-day stale-while-revalidate for `/fonts/*`, and 7-day stale-while-revalidate for `/video/*`, `/audio/*`, and `/media/*`.
 
 If the existing Render service is not managed as a Blueprint, add the same Rewrite and header rules in its dashboard; Render does not automatically apply a new Blueprint file to an independently created service. The client also renders its own not-found page for unknown routes reached through in-app navigation and applies `noindex, nofollow` metadata there. `public/_redirects` and `public/_headers` mirror the same rules for hosts that support those files.
 

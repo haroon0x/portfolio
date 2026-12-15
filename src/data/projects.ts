@@ -3,6 +3,20 @@ export interface CaseStudyStep {
   detail: string;
 }
 
+export interface CaseStudyPreview {
+  image: string;
+  alt: string;
+  label: string;
+}
+
+export interface CaseStudyVisual {
+  poster: string;
+  video?: string;
+  alt: string;
+  caption: string;
+  label: string;
+}
+
 export interface CaseStudy {
   slug: string;
   order: string;
@@ -13,6 +27,8 @@ export interface CaseStudy {
   intro: string;
   stack: string[];
   status: string;
+  preview?: CaseStudyPreview;
+  visual?: CaseStudyVisual;
   links: {
     repo: string;
     demo?: string;
@@ -58,8 +74,109 @@ export interface ProjectSummary {
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    slug: 'wake-ai',
+    slug: 'seen',
     order: '01',
+    title: 'Seen',
+    kicker: 'Local-first screen memory',
+    description: 'Your screen, remembered locally. Searchable window text with cited answers and no screenshots.',
+    headline: 'Your screen, remembered locally. No screenshots required.',
+    intro:
+      'Seen is a desktop screen memory: a Windows capture agent reads the foreground window through UI Automation, sends redacted text over authenticated loopback, and stores it in one SQLite file. Search, Ask, a timeline, a wiki, and read-only MCP tools all read from that same local memory.',
+    stack: ['TypeScript', 'Bun', 'SQLite', 'MCP'],
+    status: 'v0.1.2',
+    preview: {
+      image: '/media/seen/poster.jpg',
+      alt: 'Seen desktop app in the Ask view, showing a question and a local-recall answer with cited frames.',
+      label: '36-second tour',
+    },
+    visual: {
+      poster: '/media/seen/poster.jpg',
+      video: '/media/seen/seen-demo.mp4',
+      alt: 'Seen desktop app product tour: Today, Timeline, Search, the captured-moment canvas, Ask with local recall, and Settings.',
+      caption:
+        '36-second product tour, recorded from the running app with seeded fictional demo data and no model configured. No audio.',
+      label: '36-second product tour',
+    },
+    links: {
+      repo: 'https://github.com/haroon0x/seen',
+    },
+    problem: {
+      title: 'What you saw five minutes ago is already gone.',
+      paragraphs: [
+        'Work moves across Slack, VS Code, a terminal, and a dozen browser tabs. Later you remember the gist, not which window held the exact error or the line that explained the fix.',
+        'Screenshot tools capture pixels and cloud memory tools ask you to upload context first. Seen keeps the useful part, text, on the machine and lets you trace every answer back to the frame it came from.',
+      ],
+    },
+    architecture: {
+      title: 'Capture text, redact early, derive with citations.',
+      intro:
+        'A local daemon, a Windows capture agent, a SQLite store, and a web UI run on one machine. Model access is optional and configured by the user.',
+      steps: [
+        {
+          title: 'Capture text',
+          detail: 'A Windows capture agent reads the foreground app, window title, and accessible text through UI Automation.',
+        },
+        {
+          title: 'Redact and dedupe',
+          detail: 'Password fields are skipped, secrets are redacted before storage, and near-duplicate chrome is folded into one frame.',
+        },
+        {
+          title: 'Store locally',
+          detail: 'Frames land in one SQLite database with full-text search, no telemetry, and no vendor cloud.',
+        },
+        {
+          title: 'Derive and answer',
+          detail: 'Timeline, wiki facts, and Ask answers cite the frame ids behind them; search and local recall work without a model.',
+        },
+        {
+          title: 'Read-only MCP',
+          detail: 'Coding agents read the same memory through read-only MCP tools, even when the daemon is not running.',
+        },
+      ],
+      note: 'Everything is local by default. The only outbound calls are to a model endpoint you configure yourself, and remote URLs must use HTTPS.',
+    },
+    decision: {
+      title: 'Text instead of screenshots, local instead of cloud.',
+      paragraphs: [
+        'Seen stores window text, not pixels. That makes the memory searchable, small, and easy to cite, and it avoids keeping an archive of sensitive screenshots on disk. The daemon binds to 127.0.0.1 with a local API token, and the MCP surface is read-only.',
+        'The cost is platform scope and a plaintext local store. Capture is Windows-only today because it relies on UI Automation, Linux has no capture agent yet, and the SQLite file is unencrypted, so full-disk encryption matters on a shared machine.',
+      ],
+      buys:
+        'Searchable, citable memory with no screenshot archive, no vendor cloud, and model choice left to the user.',
+      costs:
+        'Windows-only capture today, a plaintext local database, and written answers or wiki pages need a configured model key or local Ollama.',
+    },
+    artifact: {
+      title: 'A capture policy evaluated against pre-registered gates.',
+      paragraphs: [
+        'Seen evaluated its capture-identity policy before launch on 450 independently labeled frame pairs with thresholds fixed in advance. On the 140-pair holdout, the accepted policy met every gate, including 1.000 merge precision and recall, 3.1 ms p95 ingest latency, and 1.000 content retention.',
+      ],
+      label: 'Pre-registered evaluation / holdout',
+      code: `protocol: phase1-capture-identity-v1
+
+pairwise merge precision   1.000   gate >= 0.93
+pairwise merge recall      1.000   gate >= 0.80
+content retention          1.000   gate >= 0.98
+ingest latency p95         3.1 ms  gate <= 50 ms
+agent UIA walk p95         624 ms  gate <= 1500 ms
+duplicate-row rate         0.000   gate <= 0.01
+self-capture rate          0.000   gate  = 0.00`,
+      caption:
+        'Holdout results from eval/RESULTS.md. The authors note that the holdout was reused after one fix and that a fresh blind set is needed before claiming generalization.',
+      link: {
+        href: 'https://github.com/haroon0x/seen/blob/main/eval/RESULTS.md',
+        label: 'Read eval/RESULTS.md',
+      },
+    },
+    limits: [
+      'Capture is Windows-only today through UI Automation. Linux has a daemon and web UI, but no capture agent yet.',
+      'The local database is plaintext, so use full-disk encryption on a shared machine. The API binds to loopback only and requires a token.',
+      'Without a model key, Ask returns retrieved evidence instead of a written answer, and wiki pages wait for a configured model.',
+    ],
+  },
+  {
+    slug: 'wake-ai',
+    order: '02',
     title: 'Wake AI',
     kicker: 'On-device AI memory',
     description: 'Private, searchable AI memory for Android.',
@@ -145,7 +262,7 @@ notifications + visible screen text
   },
   {
     slug: 'deaddrop',
-    order: '02',
+    order: '03',
     title: 'DeadDrop',
     kicker: 'Asynchronous coding agents',
     description: 'A local-first coding task inbox reachable from anywhere.',
@@ -233,7 +350,7 @@ cd worker && go build -trimpath -o deaddrop-worker .
   },
   {
     slug: 'zyquor',
-    order: '03',
+    order: '04',
     title: 'Zyquor',
     kicker: 'Local-first publishing workflow',
     description: 'A local-first X posting assistant with grounded drafts and a review queue.',
@@ -322,7 +439,7 @@ failed external post jobs are not auto-retried`,
   },
   {
     slug: 'herald',
-    order: '04',
+    order: '05',
     title: 'Herald',
     kicker: 'Local-first communication agent',
     description: 'A local-first communication agent that sends only after explicit approval.',

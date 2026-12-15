@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visual proof draft</title>
+  <style>
+    :root {
+      --ink: var(--foreground, #f2f0ea);
+      --muted: var(--muted-foreground, #b5b1a9);
+      --line: var(--border, #3d3c38);
+      --panel: var(--card, #100f0e);
+      --paper: var(--secondary, #181715);
+      --hot: var(--accent, #f04a30);
+      --on-hot: var(--accent-foreground, #070706);
+      --r: var(--radius, 0px);
+      --mono: var(--font-mono, ui-monospace, "SFMono-Regular", Menlo, monospace);
+      --sans: var(--font-sans, system-ui, -apple-system, "Segoe UI", sans-serif);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      background: var(--background, #070706);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .draft {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 0;
+      color: var(--ink);
+    }
+
+    .eyebrow, .label, .meta, .stack, .media-bar, .pin, .foot code {
+      font-family: var(--mono);
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+    }
+
+    .eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--hot);
+    }
+
+    .lede h1 {
+      max-width: 20ch;
+      margin: 0;
+      font-size: clamp(26px, 4.4vw, 38px);
+      font-weight: 650;
+      line-height: 1.04;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+
+    .dek {
+      max-width: 62ch;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
+
+    .dek.small { margin-top: 6px; font-size: 14px; }
+
+    .block {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .block-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+    }
+
+    .label.accent { color: var(--hot); }
+    .meta { color: var(--muted); font-size: 10px; letter-spacing: 0.12em; }
+
+    .home-card {
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: 24px;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .arrow { color: var(--muted); font-size: 15px; }
+
+    .home-copy { display: flex; flex-direction: column; min-width: 0; }
+
+    .home-copy h2 {
+      margin: 18px 0 0;
+      font-size: clamp(28px, 4vw, 36px);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.045em;
+    }
+
+    .home-copy p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .home-copy .stack {
+      margin-top: 14px;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+    }
+
+    .cta {
+      margin-top: 22px;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .preview {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      background: var(--panel);
+    }
+
+    .preview img, .proof-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 9px;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      background: var(--panel);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .badge .play { color: var(--hot); font-size: 9px; }
+
+    .future-card {
+      padding: 16px;
+      border: 1px dashed var(--line);
+      border-radius: var(--r);
+      background: transparent;
+    }
+
+    .future-card p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .case-head h2 {
+      margin: 10px 0 0;
+      font-size: clamp(32px, 5vw, 46px);
+      font-weight: 620;
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+    }
+
+    .proof { margin: 0; }
+
+    .proof-media {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      background: var(--panel);
+    }
+
+    .play-big {
+      position: absolute;
+      right: 16px;
+      bottom: 54px;
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 0;
+      border-radius: 999px;
+      background: var(--hot);
+      color: var(--on-hot);
+      font-size: 15px;
+      line-height: 1;
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--background) 70%, transparent);
+    }
+
+    .pin {
+      display: grid;
+      width: 24px;
+      height: 24px;
+      place-items: center;
+      border-radius: 999px;
+      background: var(--hot);
+      color: var(--on-hot);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0;
+      box-shadow: 0 0 0 3px var(--background);
+    }
+
+    .proof-media .pin { position: absolute; }
+    .proof-media .p1 { left: 8.5%; top: 88%; }
+    .proof-media .p2 { left: 33%; top: 40%; }
+    .proof-media .p3 { left: 82.5%; top: 12%; }
+
+    .media-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 16px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 0.11em;
+      line-height: 1.5;
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .legend div {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      gap: 2px 8px;
+      align-items: center;
+    }
+
+    .legend .pin { width: 22px; height: 22px; box-shadow: none; }
+
+    .legend b {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .legend span:last-child {
+      grid-column: 2;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .facts, .rules {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .facts > div, .rule {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      background: var(--panel);
+    }
+
+    .facts b, .rule b {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .facts span:last-child, .rule p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.50;
+    }
+
+    .rule .num {
+      color: var(--hot);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+    }
+
+    .foot {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .foot code {
+      padding: 2px 5px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--panel);
+      color: var(--ink);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      text-transform: none;
+    }
+
+    @media (max-width: 600px) {
+      .home-card, .legend, .facts, .rules { grid-template-columns: minmax(0, 1fr); }
+      .legend div { grid-template-columns: 24px minmax(0, 1fr); }
+      .home-card { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="draft">
+    <header class="lede">
+      <p class="eyebrow"><span class="dot"></span>Idea 02 / Real visual proof</p>
+      <h1>Let people see the product before they read the architecture.</h1>
+      <p class="dek">One real capture, short recording, or annotated screenshot per case study, plus a preview on the home card. Seen is the worked example; the other four follow the same pattern once real captures exist.</p>
+    </header>
+
+    <section class="block" aria-labelledby="draft-home-title">
+      <div class="block-head">
+        <span class="label" id="draft-home-title">A / Home work card</span>
+        <span class="meta">Seen / live preview</span>
+      </div>
+      <article class="home-card">
+        <div class="home-copy">
+          <div class="row"><span class="label">Case study 01</span><span class="arrow" aria-hidden="true">↗</span></div>
+          <h2>Seen</h2>
+          <p>Your screen, remembered locally. Searchable window text with cited answers and no screenshots.</p>
+          <p class="stack">TypeScript / Bun / SQLite / MCP</p>
+          <span class="cta">Read case study →</span>
+        </div>
+        <div class="preview">
+          <img src="../public/media/seen/poster.jpg" alt="Seen Ask view with a local recall answer" width="1280" height="618">
+          <span class="badge"><span class="play" aria-hidden="true">▶</span>36-second tour</span>
+        </div>
+      </article>
+      <div class="future-card">
+        <span class="label">Template for Wake AI, DeadDrop, Zyquor, and Herald</span>
+        <p>Keep the text card, add a 16:9 preview slot, one status or outcome chip (release, benchmark, or real capture), and an accurate alt caption.</p>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="draft-case-title">
+      <div class="block-head">
+        <span class="label" id="draft-case-title">B / Case study, proof first</span>
+        <span class="meta">Seen / /work/seen</span>
+      </div>
+      <div class="case-head">
+        <p class="label accent">Case study 01 · Local-first screen memory · v0.1.2</p>
+        <h2>Seen</h2>
+        <p class="dek small">Your screen, remembered locally. No screenshots required.</p>
+      </div>
+      <figure class="proof">
+        <div class="proof-media">
+          <img src="../public/media/seen/poster.jpg" alt="Seen Ask view showing a local recall answer and evidence panel" width="1280" height="618">
+          <span class="play-big" aria-hidden="true">▶</span>
+          <span class="pin p1" aria-hidden="true">1</span>
+          <span class="pin p2" aria-hidden="true">2</span>
+          <span class="pin p3" aria-hidden="true">3</span>
+          <div class="media-bar">
+            <span>36s product tour</span>
+            <span>Real app UI · seeded fictional data · no model configured</span>
+          </div>
+        </div>
+        <figcaption class="legend">
+          <div><span class="pin" aria-hidden="true">1</span><b>Local-only status</b><span>Bottom-left: no cloud, v0.1.2.</span></div>
+          <div><span class="pin" aria-hidden="true">2</span><b>Local recall answer</b><span>Center: retrieval with a source line.</span></div>
+          <div><span class="pin" aria-hidden="true">3</span><b>Evidence panel</b><span>Right: what was inspected.</span></div>
+        </figcaption>
+      </figure>
+      <div class="facts">
+        <div><span class="label">Format</span><b>Poster + tour</b><span>56 KB poster, 774 KB MP4, preload none.</span></div>
+        <div><span class="label">Evidence</span><b>v0.1.2 release</b><span>GitHub Releases, three tags so far.</span></div>
+        <div><span class="label">Source</span><b>eval/RESULTS.md</b><span>Pre-registered capture policy.</span></div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="draft-rules-title">
+      <div class="block-head">
+        <span class="label" id="draft-rules-title">C / Rollout rules</span>
+        <span class="meta">For all five case studies</span>
+      </div>
+      <div class="rules">
+        <div class="rule"><span class="num">01</span><b>Show the real thing</b><p>Actual UI, a short recording, or a real system schematic. No abstract filler art.</p></div>
+        <div class="rule"><span class="num">02</span><b>Label the evidence</b><p>Say what is on screen, whether data is seeded, and the version or date.</p></div>
+        <div class="rule"><span class="num">03</span><b>Keep it light</b><p>Compressed poster, lazy video with preload none, explicit width and height.</p></div>
+      </div>
+      <p class="foot">Seen is now in the portfolio at <code>/work/seen</code> with this exact preview and product tour. This draft uses its real poster frame; the numbered pins and rollout rules are the proposed pattern for the other four case studies.</p>
+    </section>
+  </main>
+</body>
+</html>

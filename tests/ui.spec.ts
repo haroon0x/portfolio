@@ -51,6 +51,16 @@ test.describe('core routes', () => {
     );
   });
 
+  test('seen case study shows its product tour and survives refresh', async ({ page }) => {
+    await page.goto('/work/seen');
+    await expect(page.getByRole('heading', { level: 1, name: /^seen$/i })).toBeVisible();
+    const tour = page.locator('video[poster="/media/seen/poster.jpg"]');
+    await expect(tour).toBeVisible();
+    await expect(tour).toHaveAttribute('preload', 'none');
+    await page.reload();
+    await expect(page.getByRole('heading', { level: 1, name: /^seen$/i })).toBeVisible();
+  });
+
   test('dead drop case study points to the working demo and blog routes resolve', async ({ page }) => {
     await page.goto('/work/deaddrop');
     await expect(page.getByRole('link', { name: /live demo/i })).toHaveAttribute(
@@ -76,6 +86,17 @@ test.describe('core routes', () => {
     expect(pdf.headers()['content-type']).toContain('application/pdf');
   });
 
+  test('copy email button copies the address and confirms inline', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const footer = page.locator('footer');
+    await footer.getByRole('button', { name: /copy email/i }).click();
+    await expect(footer.getByRole('button', { name: /^copied$/i })).toBeVisible();
+    await expect(footer.getByRole('status')).toHaveText(/copied to clipboard/i);
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe('haroonbmc0@gmail.com');
+  });
+
   test('mobile menu opens and navigates', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'mobile-only interaction');
     await page.goto('/');
@@ -83,8 +104,23 @@ test.describe('core routes', () => {
     const navigation = page.getByRole('navigation', { name: /mobile navigation/i });
     await expect(navigation).toBeVisible();
     await expect(navigation.getByRole('link', { name: /writing/i })).toBeVisible();
+    await expect(navigation.getByRole('button', { name: /copy email/i })).toBeVisible();
     await navigation.getByRole('link', { name: /open source/i }).click();
     await expect(page.getByRole('heading', { name: /open source contributions/i })).toBeVisible();
+  });
+
+  test('selected merges appear above the PR archive', async ({ page }) => {
+    await page.goto('/pull-requests');
+    const selected = page.getByRole('region', { name: /selected merges/i });
+    await expect(selected).toBeVisible();
+    await expect(selected.getByRole('link')).toHaveCount(3);
+    await expect(selected.getByRole('link', { name: /migrate global locks/i })).toHaveAttribute(
+      'href',
+      'https://github.com/vercel-labs/skills/pull/2908',
+    );
+    const selectedBox = await selected.boundingBox();
+    const controlsBox = await page.getByRole('region', { name: /pull request controls/i }).boundingBox();
+    expect(selectedBox?.y ?? Number.POSITIVE_INFINITY).toBeLessThan(controlsBox?.y ?? Number.NEGATIVE_INFINITY);
   });
 
   test('PR status filter narrows the list', async ({ page }) => {
@@ -136,7 +172,7 @@ test.describe('core routes', () => {
   test('case studies and writing have no critical accessibility violations', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
 
-    for (const path of ['/work/deaddrop', '/blog/can-an-llm-learn-someones-taste']) {
+    for (const path of ['/work/deaddrop', '/work/seen', '/blog/can-an-llm-learn-someones-taste']) {
       await page.goto(path);
       await page.waitForTimeout(300);
       const accessibilityScanResults = await new AxeBuilder({ page }).analyze();
