@@ -1,14 +1,29 @@
 {
   "prs": [
     {
-      "title": "fix(mbt): support documented driver forms and reject unknown schedule nodes",
+      "title": "fix(cloudflare): clean 500 for non-Response returns, local data/blob fetch, cf on objects, empty bodies, Float16Array codec",
       "repo": "anomalyco/tear",
-      "url": "https://github.com/anomalyco/tear/pull/112",
-      "description": "Two documented system driver forms did not work, and a typo in a schedule override passed silently. `env.advance` by `\"next\"` and by `{ns}` both failed with \"ms must be a finite...",
+      "url": "https://github.com/anomalyco/tear/pull/119",
+      "description": "I compared the Cloudflare host with the `js()` host on the in-process rig and found gaps in replies, local fetches, request shape, and codec decoding. A handler returning a stri...",
       "status": "Open",
-      "date": "Dec 13, 2026",
-      "additions": 399,
-      "deletions": 16,
+      "date": "Dec 14, 2026",
+      "additions": 341,
+      "deletions": 25,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(pbt): bound shrink work spent on duplicate candidates",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/120",
+      "description": "I found this shrinking inputs of identical elements. Plain shrink built and hashed a candidate per delete position, before counting trials or stalls. Identical elements repeat t...",
+      "status": "Open",
+      "date": "Dec 14, 2026",
+      "additions": 507,
+      "deletions": 47,
       "languages": [
         "TypeScript",
         "Rust",
@@ -19,11 +34,26 @@
       "title": "fix(det): virtualize getsid, getpgid, sched_getattr and pidfd_open on Linux",
       "repo": "anomalyco/tear",
       "url": "https://github.com/anomalyco/tear/pull/113",
-      "description": "Four syscalls leaked real host ids under tear det, and two input classes were accepted that the host kernel rejects. `getsid(0)` returned the host session id. `getpgid(0)` retur...",
+      "description": "I found four syscalls leaking host ids under tear det: `getsid(0)` returned the host session id, `getpgid(0)` the host group, and both gave `ESRCH` on the virtual pid. `sched_ge...",
       "status": "Open",
       "date": "Dec 13, 2026",
-      "additions": 1319,
-      "deletions": 57,
+      "additions": 1485,
+      "deletions": 56,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(mbt): support documented driver forms and reject unknown schedule nodes",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/112",
+      "description": "I found raw driver actions failing for `\"next\"`, `{ns}`, and hold/release with `{from, to}`, and a schedule typo passing when it should not. A raw advance with `by: \"next\"` or `...",
+      "status": "Merged",
+      "date": "Dec 13, 2026",
+      "additions": 410,
+      "deletions": 19,
       "languages": [
         "TypeScript",
         "Rust",
@@ -154,11 +184,11 @@
       "title": "fix(mbt): split AST slices per declarator and keep decorator refs",
       "repo": "anomalyco/tear",
       "url": "https://github.com/anomalyco/tear/pull/79",
-      "description": "I found three problems in the component AST splitter by running tear on itself with bun repros against `extractBrowserSlice` and `extractHostSlice`. I fixed all three here. Firs...",
-      "status": "Open",
+      "description": "I found three problems in the component AST splitter with bun repros against `extractBrowserSlice` and `extractHostSlice`, and fixed all three here. First, decorator references ...",
+      "status": "Merged",
       "date": "Dec 12, 2026",
-      "additions": 397,
-      "deletions": 23,
+      "additions": 461,
+      "deletions": 27,
       "languages": [
         "TypeScript",
         "Rust",
@@ -629,7 +659,8 @@
       "deletions": 4,
       "languages": [
         "Kotlin",
-        "Java"
+        "Java",
+        "Python"
       ]
     },
     {
@@ -1753,8 +1784,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-13T21:06:33.742Z",
-  "total": 118,
+  "lastUpdated": "2026-12-15T01:01:27.491Z",
+  "total": 120,
   "open": 22,
-  "merged": 36
+  "merged": 38
 }
