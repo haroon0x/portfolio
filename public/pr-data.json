@@ -1,6 +1,21 @@
 {
   "prs": [
     {
+      "title": "Telegram: drop open link codes on Disconnect",
+      "repo": "taskdeskdev/taskdesk",
+      "url": "https://github.com/taskdeskdev/taskdesk/pull/4116",
+      "description": "Disconnecting Telegram now forgets any open link codes, so a code created before Disconnect can no longer link a sender to a bot connected later. This matches Disconnect on the ...",
+      "status": "Open",
+      "date": "Dec 16, 2026",
+      "additions": 18,
+      "deletions": 2,
+      "languages": [
+        "TypeScript",
+        "JavaScript",
+        "Swift"
+      ]
+    },
+    {
       "title": "fix(cloudflare): clean 500 for non-Response returns, local data/blob fetch, cf on objects, empty bodies, Float16Array codec",
       "repo": "anomalyco/tear",
       "url": "https://github.com/anomalyco/tear/pull/119",
@@ -1132,7 +1147,7 @@
       "description": "Fixes #19221 **Summary:** Fixes #19221 `changeAdapterStatus` in `adapter.go` had two bugs: 1. **Swallowed errors:** When `DeployAdapter`/`UndeployAdapter` failed, the error was ...",
       "status": "Closed",
       "date": "May 11, 2026",
-      "additions": 0,
+      "additions": 17950045,
       "deletions": 0,
       "languages": [
         "Go",
@@ -1784,8 +1799,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-16T02:03:33.683Z",
-  "total": 120,
-  "open": 22,
+  "lastUpdated": "2026-12-16T16:53:49.793Z",
+  "total": 121,
+  "open": 23,
   "merged": 38
 }
