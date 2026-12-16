@@ -39,7 +39,7 @@ test.describe('core routes', () => {
     await expect(page.getByRole('link', { name: /back to the homepage/i })).toBeVisible();
   });
 
-  test('case study direct route survives refresh and links to the repository', async ({ page }) => {
+  test('project page direct route survives refresh and links to the repository', async ({ page }) => {
     await page.goto('/work/wake-ai');
     await expect(page.getByRole('heading', { level: 1, name: /wake ai/i })).toBeVisible();
     await page.reload();
@@ -51,7 +51,7 @@ test.describe('core routes', () => {
     );
   });
 
-  test('seen case study shows its product tour and survives refresh', async ({ page }) => {
+  test('seen project page shows its product tour and survives refresh', async ({ page }) => {
     await page.goto('/work/seen');
     await expect(page.getByRole('heading', { level: 1, name: /^seen$/i })).toBeVisible();
     const tour = page.locator('video[poster="/media/seen/poster.jpg"]');
@@ -61,7 +61,7 @@ test.describe('core routes', () => {
     await expect(page.getByRole('heading', { level: 1, name: /^seen$/i })).toBeVisible();
   });
 
-  test('dead drop case study points to the working demo and blog routes resolve', async ({ page }) => {
+  test('dead drop project page points to the working demo and blog routes resolve', async ({ page }) => {
     await page.goto('/work/deaddrop');
     await expect(page.getByRole('link', { name: /live demo/i })).toHaveAttribute(
       'href',
@@ -169,7 +169,7 @@ test.describe('core routes', () => {
     expect(seriousOrCritical).toEqual([]);
   });
 
-  test('case studies and writing have no critical accessibility violations', async ({ page }) => {
+  test('project pages and writing have no critical accessibility violations', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
 
     for (const path of ['/work/deaddrop', '/work/seen', '/blog/can-an-llm-learn-someones-taste']) {

@@ -1,7 +1,7 @@
 import { ArrowUpRight, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ActionLink, Heading, MonoLabel, Reveal, Section, Text, cn } from '../ds';
-import { CASE_STUDIES, OTHER_PROJECTS, PROJECT_COUNT } from '../data/projects';
+import { FEATURED_PROJECTS, OTHER_PROJECTS, PROJECT_COUNT } from '../data/projects';
 
 export default function Work() {
   return (
@@ -12,16 +12,16 @@ export default function Work() {
             Projects
           </Heading>
           <MonoLabel numeric>
-            {String(CASE_STUDIES.length).padStart(2, '0')} case studies / {String(PROJECT_COUNT).padStart(2, '0')} projects
+            {String(PROJECT_COUNT).padStart(2, '0')} projects
           </MonoLabel>
         </Reveal>
 
         <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:gap-x-16 lg:gap-y-14">
-          {CASE_STUDIES.map((study, index) => {
-            const hasPreview = Boolean(study.preview);
+          {FEATURED_PROJECTS.map((project, index) => {
+            const hasPreview = Boolean(project.preview);
             return (
               <Reveal
-                key={study.slug}
+                key={project.slug}
                 as="article"
                 amount={0.15}
                 y={12}
@@ -29,7 +29,7 @@ export default function Work() {
                 className={cn('h-full', hasPreview && 'sm:col-span-2')}
               >
                 <Link
-                  to={`/work/${study.slug}`}
+                  to={`/work/${project.slug}`}
                   className={cn(
                     'group flex h-full min-w-0 flex-col border-t border-border pt-5 transition-colors duration-300 hover:border-accent focus-visible:border-accent',
                     hasPreview && 'gap-6 lg:grid lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-10',
@@ -38,7 +38,7 @@ export default function Work() {
                   <div className="flex min-w-0 flex-1 flex-col">
                     <div className="flex items-center justify-between gap-4">
                       <MonoLabel size="sm" tracking="tight" numeric>
-                        Case study {study.order}
+                        {project.order}
                       </MonoLabel>
                       <ArrowUpRight
                         aria-hidden="true"
@@ -50,25 +50,25 @@ export default function Work() {
                       size="heading"
                       className="mt-5 text-text-primary transition-colors duration-300 group-hover:text-accent sm:mt-7"
                     >
-                      {study.title}
+                      {project.title}
                     </Heading>
                     <Text size="base" tone="secondary" className="mt-3 max-w-md">
-                      {study.description}
+                      {project.description}
                     </Text>
                     <MonoLabel as="p" size="xs" tracking="tight" className="mt-4">
-                      {study.stack.join(' / ')}
+                      {project.stack.join(' / ')}
                     </MonoLabel>
                     <span className="mt-auto flex items-center gap-2 pt-8 font-mono text-label uppercase tracking-label text-text-secondary transition-colors duration-300 group-hover:text-accent">
-                      Read case study
+                      View project
                       <span aria-hidden="true">→</span>
                     </span>
                   </div>
 
-                  {study.preview && (
+                  {project.preview && (
                     <div className="relative min-w-0 self-start overflow-hidden border border-border bg-surface transition-colors duration-300 group-hover:border-border-strong lg:self-center">
                       <img
-                        src={study.preview.image}
-                        alt={study.preview.alt}
+                        src={project.preview.image}
+                        alt={project.preview.alt}
                         width={1280}
                         height={618}
                         loading="lazy"
@@ -77,7 +77,7 @@ export default function Work() {
                       />
                       <span className="absolute left-3 top-3 inline-flex items-center gap-2 border border-border-strong bg-background/85 px-2.5 py-1.5 font-mono text-label-xs uppercase tracking-label text-text-primary backdrop-blur-sm">
                         <Play className="h-3 w-3 fill-current text-accent" aria-hidden="true" />
-                        {study.preview.label}
+                        {project.preview.label}
                       </span>
                     </div>
                   )}
@@ -94,7 +94,7 @@ export default function Work() {
           </Reveal>
           <div className="mt-6 grid border-t border-border sm:grid-cols-2 sm:gap-x-12">
             {OTHER_PROJECTS.map((project, archiveIndex) => {
-              const index = archiveIndex + CASE_STUDIES.length;
+              const index = archiveIndex + FEATURED_PROJECTS.length;
               return (
                 <Reveal
                   key={project.href}

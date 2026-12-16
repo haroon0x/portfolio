@@ -40,8 +40,8 @@ Display sizes are fluid `clamp()` tokens carrying their own line-height and trac
 | `text-hero` | 3.1→7rem | the home h1 |
 | `text-display` | 2.6→7rem | page h1, Footer h2 |
 | `text-title` | 2.4→5.6rem | "Where the work landed" |
-| `text-subtitle` | 2.25→5rem | section h2, lead case study |
-| `text-heading` | 2→4rem | case-study h3 |
+| `text-subtitle` | 2.25→5rem | section h2, lead project page |
+| `text-heading` | 2→4rem | project page h3 |
 | `text-section` | 1.5→1.875rem | sub-heads |
 | `text-subsection` | 1.125→1.25rem | repository heads |
 | `text-quote`, `text-quote-lead` | — | the pull quote and its emphasis |
@@ -82,7 +82,7 @@ the primitives, so it cannot drift.
 | `ControlChip` | filter, sort and CTA pill. `pressed` drives the accent-muted state; `variant="solid"` fills. |
 | `Stat` / `StatValue` / `StatDefinition` | the number-plus-label pair. `StatDefinition` emits `dt`/`dd` with the value visually first. |
 | `StatusText` / `statusClass` | maps `Merged` / `Open` / `Closed` to its status colour. |
-| `DetailItem` / `DetailList` | the `dt`/`dd` pairs and mono proof lists in case studies. |
+| `DetailItem` / `DetailList` | the `dt`/`dd` pairs and mono proof lists on project pages. |
 | `SearchField` | labelled search input with its icon; forwards a ref. |
 | `Reveal` | wraps framer-motion. `trigger="view"` for scroll reveals, `"mount"` for page entry. |
 

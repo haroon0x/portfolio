@@ -40,7 +40,7 @@ Three content systems feed the UI:
 
 | Content | Source | Rendered by |
 |---|---|---|
-| Case studies + other projects | `src/data/projects.ts` | `Work`, `CaseStudy` |
+| Selected projects + other projects | `src/data/projects.ts` | `Work`, `Project` |
 | Writing | `src/data/posts.ts` | `Blog`, `BlogPost` |
 | Selected merged PRs | `src/data/selectedMerges.ts` | `SelectedMerges` above the archive |
 | Route metadata | `src/data/route-manifest.json` | `App`, `generate-static-routes.cjs` |
@@ -89,7 +89,7 @@ There is no test runner besides Playwright, no formatter config, and no pre-comm
 │   ├── swarm-cursors.js        vendored 158 KB "swarm rebuild" overlay, manual start from hero button
 │   ├── video/                  saul-intro.{webm,mp4} hero film, saul-poster.webp
 │   ├── audio/                  let-it-happen-loop.mp4 looping site audio
-│   ├── media/seen/             Seen product-tour poster and demo video for the Seen case study
+│   ├── media/seen/             Seen product-tour poster and demo video for the Seen project page
 │   ├── og-card.png, og-image.svg, favicon.svg
 │   ├── hands-960.webp          source bitmap that AsciiHands samples into glyphs at runtime
 │   ├── resume.pdf              the résumé linked from Work (copy of the latest root PDF)
@@ -108,14 +108,14 @@ There is no test runner besides Playwright, no formatter config, and no pre-comm
 │   ├── index.css               theme colour variables, @font-face, global resets/utilities
 │   ├── data/
 │   │   ├── prData.ts           PR types, schema validation, fetch cache, curation rule
-│   │   ├── projects.ts         case studies + compact project index content
+│   │   ├── projects.ts         featured project pages + compact project index content
 │   │   ├── selectedMerges.ts   three curated merged PRs featured above the archive
 │   │   ├── posts.ts            essay content and metadata
 │   │   └── route-manifest.json single source for prerendered routes and metadata
 │   ├── ds/                     design-system primitives (barrel: src/ds/index.ts)
 │   ├── components/             page sections and effects
 │   ├── lib/                    dither scene math + web worker, programmatic scroll helper
-│   └── pages/                  Home, Blog, BlogPost, CaseStudy, PullRequests, NotFound
+│   └── pages/                  Home, Blog, BlogPost, Project, PullRequests, NotFound
 ├── tests/ui.spec.ts            route/a11y/mobile-menu/PR-filter smoke tests
 ├── plans/                      historical redesign plans (003–007 DONE), audits
 ├── design/DESIGN_SYSTEM.md     visual spec: palette, type, motion, imagery, rules
@@ -139,7 +139,7 @@ There is no test runner besides Playwright, no formatter config, and no pre-comm
 1. `vite build` → `dist/` (hashed assets, vendor chunks: react / framer-motion / lucide)
 2. `vite build --ssr src/entry-server.tsx --outDir dist-ssr` → Node module exporting `render(url, prData)`
 3. `node scripts/generate-static-routes.cjs` → for every entry in `src/data/route-manifest.json`
-   (home, `/pull-requests`, `/blog`, the essay URL, and five `/work/*` case studies):
+   (home, `/pull-requests`, `/blog`, the essay URL, and five `/work/*` project pages):
    - calls `render(pathname, prData)` (`renderToString` + `StaticRouter`)
    - injects the rendered HTML into `<div id="root">`
    - rewrites title, description, canonical, robots, OG/Twitter title+description+URL, JSON-LD
@@ -176,7 +176,7 @@ and JSON-LD in sync for client-side navigation (the prerendered HTML handles fir
 | `/pull-requests` | `pages/PullRequests.tsx` | yes | the main data page |
 | `/blog` | `pages/Blog.tsx` | yes | writing index; reads `POSTS` |
 | `/blog/can-an-llm-learn-someones-taste` | `pages/BlogPost.tsx` | yes | essay page; `BlogPosting` structured data |
-| `/work/seen`, `/work/wake-ai`, `/work/deaddrop`, `/work/zyquor`, `/work/herald` | `pages/CaseStudy.tsx` | yes | case studies; `TechArticle` structured data. Seen also renders a poster-backed demo video above the sections |
+| `/work/seen`, `/work/wake-ai`, `/work/deaddrop`, `/work/zyquor`, `/work/herald` | `pages/Project.tsx` | yes | project pages; `TechArticle` structured data. Seen also renders a poster-backed demo video above the sections |
 | `/blog/:slug` or `/work/:slug` unknown | `pages/NotFound.tsx` | `noindex, nofollow` | client-rendered 404 metadata; wildcard rewrites fall back to the SPA |
 | anything else | `pages/NotFound.tsx` | `noindex, nofollow` | rendered client-side, Render rewrites only known prefixes |
 
@@ -360,7 +360,7 @@ Privacy model: no IP, route, or referrer stored; only a random id and first-seen
   Render's live service headers only update after the service is synced to `render.yaml` or the
   same rules are added in the Render dashboard.
 - Analytics: Google tag `G-EHVPNSB7K1` in `index.html` (no consent UI).
-- SEO surface: `robots.txt`, `sitemap.xml` (home, four case studies, PR archive, writing index
+- SEO surface: `robots.txt`, `sitemap.xml` (home, five project pages, PR archive, writing index
   and essay), `llms.txt` and `llms-full.txt` (curated summaries for LLM crawlers), OG image at
   `public/og-card.png`, canonical to `https://haroon0x.dev`.
 
@@ -373,8 +373,8 @@ Privacy model: no IP, route, or referrer stored; only a random id and first-seen
 - `.github/workflows/fetch-prs.yml` — daily 06:00 UTC and manual: runs the fetcher, then
   auto-commits `public/pr-data.json` to `main` as `chore: update PR data`.
 - `tests/ui.spec.ts` covers: home renders + axe serious/critical, direct `/pull-requests`
-  refresh, 404 page, case study and blog direct routes, resume PDF link, mobile menu
-  navigation, merged-only filter, favicon/OG availability, and PR/case-study/blog a11y.
+  refresh, 404 page, project page and blog direct routes, resume PDF link, mobile menu
+  navigation, merged-only filter, favicon/OG availability, and PR/project/blog a11y.
   It asserts against content, not dataset size.
 - Playwright config runs against `npm run preview` on `127.0.0.1:4173`, chromium + Pixel 7.
 - Repo guidance says do **not** add or modify tests unless explicitly requested.
@@ -436,7 +436,7 @@ Behavioural things that will bite if ignored:
 | I want to… | Do this |
 |---|---|
 | Change the accent colour | edit `--color-accent*` in `.theme-dark` in `src/index.css` |
-| Add a case study | add a `CaseStudy` to `CASE_STUDIES` in `src/data/projects.ts` (optional `preview`/`visual` assets under `public/media/`), add its route to `route-manifest.json`, `render.yaml`, `public/_redirects`, `sitemap.xml`, and the `llms` files |
+| Add a project page | add a `Project` to `FEATURED_PROJECTS` in `src/data/projects.ts` (optional `preview`/`visual` assets under `public/media/`), add its route to `route-manifest.json`, `render.yaml`, `public/_redirects`, `sitemap.xml`, and the `llms` files |
 | Add a compact project | add a `ProjectSummary` to `OTHER_PROJECTS` in `src/data/projects.ts`; mirror in the `llms` files if notable |
 | Add a writing post | add a `Post` to `POSTS` in `src/data/posts.ts`, add its URL to `route-manifest.json`, `render.yaml`, `public/_redirects`, `sitemap.xml`, and the `llms` files |
 | Check links after a build | `npm run build && npm run check:links` (external anchors are checked; LinkedIn bot-protection 999 is a warning) |

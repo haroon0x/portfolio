@@ -60,7 +60,7 @@ export default function Blog() {
           <Reveal amount={0.15} y={12}>
             <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4">
               <ActionLink to="/#work" hover="accent">
-                Read the case studies
+                See the projects
               </ActionLink>
               <ActionLink to="/pull-requests" hover="accent">
                 Browse the open-source archive

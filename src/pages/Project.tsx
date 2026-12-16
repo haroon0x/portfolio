@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { ActionLink, Heading, MonoLabel, Reveal, Section, Text, cn } from '../ds';
-import { CASE_STUDIES, getCaseStudy } from '../data/projects';
+import { FEATURED_PROJECTS, getProject } from '../data/projects';
 import NotFound from './NotFound';
 
 const SECTION_LINKS = [
@@ -14,15 +14,15 @@ const SECTION_LINKS = [
 
 const sectionLayout = 'grid gap-6 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12';
 
-export default function CaseStudy() {
+export default function Project() {
   const { slug } = useParams();
-  const study = getCaseStudy(slug);
+  const project = getProject(slug);
 
-  if (!study) return <NotFound />;
+  if (!project) return <NotFound />;
 
-  const currentIndex = CASE_STUDIES.findIndex((item) => item.slug === study.slug);
-  const previous = CASE_STUDIES[(currentIndex - 1 + CASE_STUDIES.length) % CASE_STUDIES.length];
-  const next = CASE_STUDIES[(currentIndex + 1) % CASE_STUDIES.length];
+  const currentIndex = FEATURED_PROJECTS.findIndex((item) => item.slug === project.slug);
+  const previous = FEATURED_PROJECTS[(currentIndex - 1 + FEATURED_PROJECTS.length) % FEATURED_PROJECTS.length];
+  const next = FEATURED_PROJECTS[(currentIndex + 1) % FEATURED_PROJECTS.length];
 
   return (
     <div className="mx-auto w-full max-w-[72rem]">
@@ -39,57 +39,57 @@ export default function CaseStudy() {
 
             <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
               <MonoLabel as="p" tone="accent" tracking="wide">
-                Case study {study.order}
+                {project.order}
               </MonoLabel>
               <span className="h-px w-6 bg-border-strong" aria-hidden="true" />
               <MonoLabel as="p" tracking="wide">
-                {study.kicker}
+                {project.kicker}
               </MonoLabel>
               <MonoLabel as="p" tracking="tight" className="sm:ml-auto">
-                {study.status}
+                {project.status}
               </MonoLabel>
             </div>
 
             <Heading level={1} size="display" className="mt-6 max-w-4xl">
-              {study.title}
+              {project.title}
             </Heading>
             <Text size="lead" tone="primary" className="mt-7 max-w-3xl">
-              {study.headline}
+              {project.headline}
             </Text>
             <Text size="base" tone="secondary" className="mt-4 max-w-2xl">
-              {study.intro}
+              {project.intro}
             </Text>
 
             <MonoLabel as="p" size="xs" tracking="tight" className="mt-7">
-              {study.stack.join(' / ')}
+              {project.stack.join(' / ')}
             </MonoLabel>
 
             <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
-              <ActionLink href={study.links.repo} hover="accent" tone="primary">
+              <ActionLink href={project.links.repo} hover="accent" tone="primary">
                 Repository
               </ActionLink>
-              {study.links.demo && (
-                <ActionLink href={study.links.demo} hover="accent" tone="accent">
-                  {study.links.demoLabel ?? 'Live demo'}
+              {project.links.demo && (
+                <ActionLink href={project.links.demo} hover="accent" tone="accent">
+                  {project.links.demoLabel ?? 'Live demo'}
                 </ActionLink>
               )}
             </div>
           </Reveal>
 
-          {study.visual && (
+          {project.visual && (
             <Reveal amount={0.1} y={12} className="mt-10 sm:mt-12">
               <figure>
                 <div className="overflow-hidden border border-border bg-surface">
-                  {study.visual.video ? (
+                  {project.visual.video ? (
                     <video
                       controls
                       playsInline
                       preload="none"
-                      src={study.visual.video}
-                      poster={study.visual.poster}
+                      src={project.visual.video}
+                      poster={project.visual.poster}
                       width={1280}
                       height={618}
-                      aria-label={study.visual.alt}
+                      aria-label={project.visual.alt}
                       className="block h-auto w-full"
                     >
                       <track
@@ -99,12 +99,12 @@ export default function CaseStudy() {
                         label="English captions"
                         default
                       />
-                      <a href={study.visual.video}>Download the product tour</a>
+                      <a href={project.visual.video}>Download the product tour</a>
                     </video>
                   ) : (
                     <img
-                      src={study.visual.poster}
-                      alt={study.visual.alt}
+                      src={project.visual.poster}
+                      alt={project.visual.alt}
                       width={1280}
                       height={618}
                       loading="lazy"
@@ -114,9 +114,9 @@ export default function CaseStudy() {
                   )}
                 </div>
                 <figcaption className="mt-3 flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
-                  <p className="max-w-2xl text-sm leading-6 text-text-muted">{study.visual.caption}</p>
+                  <p className="max-w-2xl text-sm leading-6 text-text-muted">{project.visual.caption}</p>
                   <MonoLabel as="span" size="xs" tracking="tight">
-                    {study.visual.label}
+                    {project.visual.label}
                   </MonoLabel>
                 </figcaption>
               </figure>
@@ -125,7 +125,7 @@ export default function CaseStudy() {
 
           <nav
             aria-label="On this page"
-            className={cn('flex flex-wrap gap-x-6 gap-y-0 border-y border-border', study.visual ? 'mt-8 sm:mt-10' : 'mt-10 sm:mt-12')}
+            className={cn('flex flex-wrap gap-x-6 gap-y-0 border-y border-border', project.visual ? 'mt-8 sm:mt-10' : 'mt-10 sm:mt-12')}
           >
             {SECTION_LINKS.map((item) => (
               <a
@@ -154,10 +154,10 @@ export default function CaseStudy() {
             </MonoLabel>
             <div>
               <Heading level={2} size="section" id="problem-title" className="max-w-2xl">
-                {study.problem.title}
+                {project.problem.title}
               </Heading>
               <div className="mt-5 max-w-2xl space-y-4">
-                {study.problem.paragraphs.map((paragraph) => (
+                {project.problem.paragraphs.map((paragraph) => (
                   <Text key={paragraph} size="base">
                     {paragraph}
                   </Text>
@@ -179,19 +179,19 @@ export default function CaseStudy() {
             </MonoLabel>
             <div>
               <Heading level={2} size="section" id="architecture-title" className="max-w-2xl">
-                {study.architecture.title}
+                {project.architecture.title}
               </Heading>
               <Text size="base" className="mt-5 max-w-2xl">
-                {study.architecture.intro}
+                {project.architecture.intro}
               </Text>
 
               <ol className="mt-8 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
-                {study.architecture.steps.map((step, index) => (
+                {project.architecture.steps.map((step, index) => (
                   <li
                     key={step.title}
                     className={cn(
                       'flex h-full flex-col bg-background p-5',
-                      index === study.architecture.steps.length - 1 && 'sm:col-span-2 lg:col-span-1',
+                      index === project.architecture.steps.length - 1 && 'sm:col-span-2 lg:col-span-1',
                     )}
                   >
                     <span className="flex items-center gap-3">
@@ -207,7 +207,7 @@ export default function CaseStudy() {
               </ol>
 
               <p className="mt-4 max-w-3xl font-mono text-label leading-5 tracking-label-tight text-text-muted">
-                {study.architecture.note}
+                {project.architecture.note}
               </p>
             </div>
           </Reveal>
@@ -225,10 +225,10 @@ export default function CaseStudy() {
             </MonoLabel>
             <div>
               <Heading level={2} size="section" id="decision-title" className="max-w-2xl">
-                {study.decision.title}
+                {project.decision.title}
               </Heading>
               <div className="mt-5 max-w-2xl space-y-4">
-                {study.decision.paragraphs.map((paragraph) => (
+                {project.decision.paragraphs.map((paragraph) => (
                   <Text key={paragraph} size="base">
                     {paragraph}
                   </Text>
@@ -240,13 +240,13 @@ export default function CaseStudy() {
                   <MonoLabel as="p" tone="accent" tracking="wide">
                     What it buys
                   </MonoLabel>
-                  <p className="mt-3 text-sm leading-6 text-text-secondary">{study.decision.buys}</p>
+                  <p className="mt-3 text-sm leading-6 text-text-secondary">{project.decision.buys}</p>
                 </div>
                 <div className="bg-background p-5 sm:p-6">
                   <MonoLabel as="p" tracking="wide">
                     What it costs
                   </MonoLabel>
-                  <p className="mt-3 text-sm leading-6 text-text-secondary">{study.decision.costs}</p>
+                  <p className="mt-3 text-sm leading-6 text-text-secondary">{project.decision.costs}</p>
                 </div>
               </div>
             </div>
@@ -265,10 +265,10 @@ export default function CaseStudy() {
             </MonoLabel>
             <div>
               <Heading level={2} size="section" id="artifact-title" className="max-w-2xl">
-                {study.artifact.title}
+                {project.artifact.title}
               </Heading>
               <div className="mt-5 max-w-2xl space-y-4">
-                {study.artifact.paragraphs.map((paragraph) => (
+                {project.artifact.paragraphs.map((paragraph) => (
                   <Text key={paragraph} size="base">
                     {paragraph}
                   </Text>
@@ -281,22 +281,22 @@ export default function CaseStudy() {
                     Verified artifact
                   </MonoLabel>
                   <MonoLabel as="span" size="xs" tracking="tight">
-                    {study.artifact.label}
+                    {project.artifact.label}
                   </MonoLabel>
                 </div>
                 <pre
                   role="region"
                   tabIndex={0}
-                  aria-label={`${study.title} verified artifact`}
+                  aria-label={`${project.title} verified artifact`}
                   className="overflow-x-auto p-4 font-mono text-label leading-6 text-text-secondary focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent sm:p-6"
                 >
-                  <code>{study.artifact.code}</code>
+                  <code>{project.artifact.code}</code>
                 </pre>
                 <figcaption className="border-t border-border px-4 py-4 text-sm leading-6 text-text-muted sm:px-5">
-                  <p>{study.artifact.caption}</p>
-                  {study.artifact.link && (
-                    <ActionLink href={study.artifact.link.href} size="sm" tone="accent" className="mt-3">
-                      {study.artifact.link.label}
+                  <p>{project.artifact.caption}</p>
+                  {project.artifact.link && (
+                    <ActionLink href={project.artifact.link.href} size="sm" tone="accent" className="mt-3">
+                      {project.artifact.link.label}
                     </ActionLink>
                   )}
                 </figcaption>
@@ -320,7 +320,7 @@ export default function CaseStudy() {
                 What it does not do yet.
               </Heading>
               <ul className="mt-7 max-w-2xl border-t border-border">
-                {study.limits.map((limit, index) => (
+                {project.limits.map((limit, index) => (
                   <li key={limit} className="flex gap-4 border-b border-border py-4">
                     <MonoLabel as="span" size="sm" tracking="tight" numeric className="mt-1 shrink-0">
                       {String(index + 1).padStart(2, '0')}
@@ -336,7 +336,7 @@ export default function CaseStudy() {
         </Section>
 
         <Section className="border-t border-border py-8 sm:py-10">
-          <nav aria-label="Case studies" className="grid gap-px border border-border bg-border sm:grid-cols-3">
+          <nav aria-label="More projects" className="grid gap-px border border-border bg-border sm:grid-cols-3">
             <Link
               to={`/work/${previous.slug}`}
               className="group flex min-h-24 flex-col justify-between gap-4 bg-background p-5 transition-colors duration-fast hover:bg-surface"

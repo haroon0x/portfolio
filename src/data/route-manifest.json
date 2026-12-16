@@ -35,7 +35,7 @@
     {
       "pathname": "/work/seen",
       "output": "work/seen/index.html",
-      "title": "Seen case study | Muhammed Haroon",
+      "title": "Seen | Muhammed Haroon",
       "description": "How Seen captures foreground window text on Windows, redacts it locally, stores it in SQLite, and answers questions with cited frames.",
       "schemaType": "TechArticle",
       "headline": "Seen: Your screen, remembered locally. No screenshots required.",
@@ -44,7 +44,7 @@
     {
       "pathname": "/work/wake-ai",
       "output": "work/wake-ai/index.html",
-      "title": "Wake AI case study | Muhammed Haroon",
+      "title": "Wake AI | Muhammed Haroon",
       "description": "How Wake AI captures, embeds, and retrieves private on-device memory on Android, with cited answers and local-first guardrails.",
       "schemaType": "TechArticle",
       "headline": "Wake AI: Private, searchable memory for what your phone already saw.",
@@ -53,7 +53,7 @@
     {
       "pathname": "/work/deaddrop",
       "output": "work/deaddrop/index.html",
-      "title": "DeadDrop case study | Muhammed Haroon",
+      "title": "DeadDrop | Muhammed Haroon",
       "description": "Inside DeadDrop: a self-hosted task inbox for local coding agents with outbound polling, disposable Git worktrees, and worker-verified receipts.",
       "schemaType": "TechArticle",
       "headline": "DeadDrop: Leave a coding task from anywhere. Come back to evidence and a patch.",
@@ -62,7 +62,7 @@
     {
       "pathname": "/work/zyquor",
       "output": "work/zyquor/index.html",
-      "title": "Zyquor case study | Muhammed Haroon",
+      "title": "Zyquor | Muhammed Haroon",
       "description": "How Zyquor drafts from grounded sources and keeps a human approval gate before posting to X through a dedicated browser profile.",
       "schemaType": "TechArticle",
       "headline": "Zyquor: A review queue between a model and your X account.",
@@ -71,7 +71,7 @@
     {
       "pathname": "/work/herald",
       "output": "work/herald/index.html",
-      "title": "Herald case study | Muhammed Haroon",
+      "title": "Herald | Muhammed Haroon",
       "description": "How Herald turns plain-language instructions into typed, approval-gated actions while a local model stays outside the trust boundary.",
       "schemaType": "TechArticle",
       "headline": "Herald: An agent that can read your mail and still cannot speak for you.",

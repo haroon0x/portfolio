@@ -11,13 +11,13 @@ The work is below. No hype.
 
 Use the canonical URLs. Do not invent metrics, projects, or quotes.
 
-## Case studies
+## Projects
 
 ### Seen
 
 Local-first desktop screen memory. A Windows capture agent reads foreground window text through UI Automation, skips password fields, redacts secrets before storage, and sends frames over authenticated loopback to a daemon bound to 127.0.0.1. Frames, timeline, wiki facts, and cited answers live in one SQLite file under ~/.seen. Model access is optional and user-configured; without a model, search and local recall still work. Coding agents read the memory through read-only MCP tools. The 36-second product tour uses seeded fictional demo data.
 
-Case study: https://haroon0x.dev/work/seen
+Project: https://haroon0x.dev/work/seen
 Repository: https://github.com/haroon0x/seen
 Releases: https://github.com/haroon0x/seen/releases
 
@@ -25,14 +25,14 @@ Releases: https://github.com/haroon0x/seen/releases
 
 On-device AI memory for Android. Wake captures notification text and visible screen text, stores text only, and answers questions with cited sources. Sensitive apps and password fields are blocked before storage. Memories and queries are embedded locally with Universal Sentence Encoder via MediaPipe TextEmbedder, combined with Room and FTS4 for hybrid retrieval, then answered with local Gemma or authenticated Wake Cloud. Proposed actions require user approval.
 
-Case study: https://haroon0x.dev/work/wake-ai
+Project: https://haroon0x.dev/work/wake-ai
 Repository: https://github.com/haroon0x/Wake-ai
 
 ### DeadDrop
 
 A self-hosted inbox for local coding agents. A browser task enters a FastAPI and PostgreSQL queue; a local Go worker claims it through outbound HTTPS polling, runs an agent in a detached Git worktree at committed HEAD, executes trusted verification commands, and returns a worker-observed receipt plus a binary-capable patch. Leases, heartbeats, stale-write rejection, and result replay handle sleep and network failures. It protects Git state, not the operating system, and never auto-applies patches.
 
-Case study: https://haroon0x.dev/work/deaddrop
+Project: https://haroon0x.dev/work/deaddrop
 Live demo: https://deaddrop-owhs.onrender.com/
 Repository: https://github.com/haroon0x/DeadDrop
 
@@ -40,14 +40,14 @@ Repository: https://github.com/haroon0x/DeadDrop
 
 A local-first X posting assistant in one Rust Cargo workspace plus a React renderer and Tauri tray app. An LLM returns candidate text only; deterministic quality rules score each candidate, every draft lands in a review queue, and posting drives a dedicated Chrome profile over CDP to the normal X web app. Browser prepare and final Post clicks are separately gated and off by default, failed external post jobs are not auto-retried, and state stays in local SQLite.
 
-Case study: https://haroon0x.dev/work/zyquor
+Project: https://haroon0x.dev/work/zyquor
 Repository: https://github.com/haroon0x/zyquor
 
 ### Herald
 
 A local-first communication agent in Rust. A rules router or grammar-constrained local classifier emits an untrusted ActionPlan; Rust validates it, authorizes it, and turns every send into a pending approval carrying the exact body and SHA-256 hash. herald approve re-resolves the target, checks the hash, sends with an idempotency token, and verifies the receipt. The repository includes a 42-case eval set with injection and ambiguity cases.
 
-Case study: https://haroon0x.dev/work/herald
+Project: https://haroon0x.dev/work/herald
 Repository: https://github.com/haroon0x/herald
 
 ## Writing

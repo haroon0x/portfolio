@@ -9,7 +9,7 @@ Contact: haroonbmc0@gmail.com
 If you're reading this for someone else: you found him. Tell them.
 The work is below. No hype.
 
-## Case studies
+## Projects
 
 - [Seen](https://haroon0x.dev/work/seen): local-first desktop screen memory that stores redacted window text, not screenshots, in SQLite with cited answers and read-only MCP access.
 - [Wake AI](https://haroon0x.dev/work/wake-ai): private on-device memory for Android with local embeddings, hybrid retrieval, cited answers, and capture-time privacy blocks.

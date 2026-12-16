@@ -9,7 +9,7 @@ import SoundProvider from './components/SoundProvider';
 import Home from './pages/Home';
 import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
-import CaseStudy from './pages/CaseStudy';
+import Project from './pages/Project';
 import PullRequests from './pages/PullRequests';
 import NotFound from './pages/NotFound';
 import type { PRData } from './data/prData';
@@ -189,7 +189,7 @@ function AnimatedRoutes({ initialPRData }: { initialPRData?: PRData }) {
             <Route path="/" element={<Home initialData={initialPRData} />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
-            <Route path="/work/:slug" element={<CaseStudy />} />
+            <Route path="/work/:slug" element={<Project />} />
             <Route path="/pull-requests" element={<PullRequests initialData={initialPRData} />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

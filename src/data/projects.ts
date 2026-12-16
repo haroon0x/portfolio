@@ -1,15 +1,15 @@
-export interface CaseStudyStep {
+export interface ProjectStep {
   title: string;
   detail: string;
 }
 
-export interface CaseStudyPreview {
+export interface ProjectPreview {
   image: string;
   alt: string;
   label: string;
 }
 
-export interface CaseStudyVisual {
+export interface ProjectVisual {
   poster: string;
   video?: string;
   alt: string;
@@ -17,7 +17,7 @@ export interface CaseStudyVisual {
   label: string;
 }
 
-export interface CaseStudy {
+export interface Project {
   slug: string;
   order: string;
   title: string;
@@ -27,8 +27,8 @@ export interface CaseStudy {
   intro: string;
   stack: string[];
   status: string;
-  preview?: CaseStudyPreview;
-  visual?: CaseStudyVisual;
+  preview?: ProjectPreview;
+  visual?: ProjectVisual;
   links: {
     repo: string;
     demo?: string;
@@ -41,7 +41,7 @@ export interface CaseStudy {
   architecture: {
     title: string;
     intro: string;
-    steps: CaseStudyStep[];
+    steps: ProjectStep[];
     note: string;
   };
   decision: {
@@ -72,7 +72,7 @@ export interface ProjectSummary {
   status?: string;
 }
 
-export const CASE_STUDIES: CaseStudy[] = [
+export const FEATURED_PROJECTS: Project[] = [
   {
     slug: 'seen',
     order: '01',
@@ -602,8 +602,8 @@ export const OTHER_PROJECTS: ProjectSummary[] = [
   },
 ];
 
-export const PROJECT_COUNT = CASE_STUDIES.length + OTHER_PROJECTS.length;
+export const PROJECT_COUNT = FEATURED_PROJECTS.length + OTHER_PROJECTS.length;
 
-export function getCaseStudy(slug: string | undefined) {
-  return CASE_STUDIES.find((study) => study.slug === slug);
+export function getProject(slug: string | undefined) {
+  return FEATURED_PROJECTS.find((project) => project.slug === slug);
 }
