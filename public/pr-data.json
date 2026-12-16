@@ -252,7 +252,7 @@
       "languages": [
         "TypeScript",
         "MDX",
-        "Swift"
+        "Kotlin"
       ]
     },
     {
@@ -267,7 +267,7 @@
       "languages": [
         "TypeScript",
         "MDX",
-        "Swift"
+        "Kotlin"
       ]
     },
     {
@@ -282,7 +282,7 @@
       "languages": [
         "TypeScript",
         "MDX",
-        "Swift"
+        "Kotlin"
       ]
     },
     {
@@ -381,7 +381,7 @@
       "languages": [
         "TypeScript",
         "MDX",
-        "Swift"
+        "Kotlin"
       ]
     },
     {
@@ -396,7 +396,7 @@
       "languages": [
         "TypeScript",
         "MDX",
-        "Swift"
+        "Kotlin"
       ]
     },
     {
@@ -411,7 +411,7 @@
       "languages": [
         "TypeScript",
         "MDX",
-        "Swift"
+        "Kotlin"
       ]
     },
     {
@@ -426,7 +426,7 @@
       "languages": [
         "TypeScript",
         "MDX",
-        "Swift"
+        "Kotlin"
       ]
     },
     {
@@ -441,7 +441,7 @@
       "languages": [
         "TypeScript",
         "MDX",
-        "Swift"
+        "Kotlin"
       ]
     },
     {
@@ -1784,7 +1784,7 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-15T01:01:27.491Z",
+  "lastUpdated": "2026-12-16T02:03:33.683Z",
   "total": 120,
   "open": 22,
   "merged": 38
