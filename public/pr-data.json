@@ -1,11 +1,71 @@
 {
   "prs": [
     {
+      "title": "docs: consolidate environment variable reference (#56)",
+      "repo": "AgentPhone-AI/agentphone-mcp",
+      "url": "https://github.com/AgentPhone-AI/agentphone-mcp/pull/157",
+      "description": "Closes #56 Consolidate the README environment variable sections into one reference covering runtime settings and script overrides. Add the missing OAuth issuer and Inspector set...",
+      "status": "Open",
+      "date": "Dec 17, 2026",
+      "additions": 38,
+      "deletions": 33,
+      "languages": [
+        "TypeScript",
+        "JavaScript",
+        "Dockerfile"
+      ]
+    },
+    {
+      "title": "fix: drop legacy-peer-deps and document dependency overrides (#57)",
+      "repo": "AgentPhone-AI/agentphone-mcp",
+      "url": "https://github.com/AgentPhone-AI/agentphone-mcp/pull/156",
+      "description": "Closes #57. - Remove `.npmrc` (`legacy-peer-deps=true`). The langchain peers that motivated it are optional in mcp-use 1.34.8, and npm now resolves the required React/Router pee...",
+      "status": "Open",
+      "date": "Dec 17, 2026",
+      "additions": 106,
+      "deletions": 3,
+      "languages": [
+        "TypeScript",
+        "JavaScript",
+        "Dockerfile"
+      ]
+    },
+    {
+      "title": "docs: document manage_contact destructiveHint tradeoff (#58)",
+      "repo": "AgentPhone-AI/agentphone-mcp",
+      "url": "https://github.com/AgentPhone-AI/agentphone-mcp/pull/155",
+      "description": "Closes #58. `manage_contact` keeps create, update, and delete in one tool per the earlier product decision to avoid adding tools. Because `action=delete` is irreversible, the to...",
+      "status": "Open",
+      "date": "Dec 17, 2026",
+      "additions": 26,
+      "deletions": 3,
+      "languages": [
+        "TypeScript",
+        "JavaScript",
+        "Dockerfile"
+      ]
+    },
+    {
+      "title": "Providers: never reuse a removed account id (#3886)",
+      "repo": "taskdeskdev/taskdesk",
+      "url": "https://github.com/taskdeskdev/taskdesk/pull/4192",
+      "description": "Fixes #3886. ## What changes for the person - Removing a numbered Codex or Antigravity account now leaves its id permanently retired, so adding another account never inherits th...",
+      "status": "Closed",
+      "date": "Dec 16, 2026",
+      "additions": 855,
+      "deletions": 21,
+      "languages": [
+        "TypeScript",
+        "JavaScript",
+        "Swift"
+      ]
+    },
+    {
       "title": "Telegram: drop open link codes on Disconnect",
       "repo": "taskdeskdev/taskdesk",
       "url": "https://github.com/taskdeskdev/taskdesk/pull/4116",
       "description": "Disconnecting Telegram now forgets any open link codes, so a code created before Disconnect can no longer link a sender to a bot connected later. This matches Disconnect on the ...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Dec 16, 2026",
       "additions": 18,
       "deletions": 2,
@@ -436,8 +496,8 @@
       "description": "# fix(server): storage cleanup no longer keeps worktrees for clean ignored clones ## Problem Storage cleanup keeps a merged, settled worktree forever when it finds a nested Git ...",
       "status": "Open",
       "date": "Dec 5, 2026",
-      "additions": 687,
-      "deletions": 100,
+      "additions": 782,
+      "deletions": 119,
       "languages": [
         "TypeScript",
         "MDX",
@@ -1799,8 +1859,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-16T16:53:49.793Z",
-  "total": 121,
-  "open": 23,
+  "lastUpdated": "2026-12-17T12:40:30.009Z",
+  "total": 125,
+  "open": 25,
   "merged": 38
 }
