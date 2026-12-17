@@ -79,7 +79,7 @@ There is no test runner besides Playwright, no formatter config, and no pre-comm
 ├── tsconfig*.json              strict TS, noUnusedLocals/Parameters, bundler resolution
 ├── playwright.config.ts        chromium + Pixel 7, baseURL :4173, preview server
 ├── render.yaml                 Render static-site blueprint (build, cache, rewrites)
-├── Agents.md                   repo rules for agents (resume, mobile, point to this file)
+├── Agents.md                   repo rules for agents (local resume files, mobile, point to this file)
 ├── README.md                   product/hosting/visitor-counter overview
 ├── PR_DATA_README.md           PR pipeline docs (partly stale, see §6.5)
 ├── systems.md                  this file
@@ -92,7 +92,6 @@ There is no test runner besides Playwright, no formatter config, and no pre-comm
 │   ├── media/seen/             Seen product-tour poster and demo video for the Seen project page
 │   ├── og-card.png, og-image.svg, favicon.svg
 │   ├── hands-960.webp          source bitmap that AsciiHands samples into glyphs at runtime
-│   ├── resume.pdf              the résumé linked from Work (copy of the latest root PDF)
 │   ├── llms.txt, llms-full.txt, robots.txt, sitemap.xml
 │   ├── _redirects              host-level rewrite mirror for non-Render hosts
 │   └── _headers                host-level cache header mirror for Netlify-style hosts
@@ -124,8 +123,7 @@ There is no test runner besides Playwright, no formatter config, and no pre-comm
 │   ├── workflows/frontend-quality.yml  lint, type-check, build, e2e on PR/push main
 │   └── copilot-instructions.md         agent conventions for this repo
 ├── .commandcode/               pre-existing harness config (taste.md, settings.json)
-├── visitor-counter/            separate Cloudflare Worker + Durable Object (not part of the site build)
-└── resume.html                 legacy résumé HTML at repo root (see gotchas)
+└── visitor-counter/            separate Cloudflare Worker + Durable Object (not part of the site build)
 ```
 
 ---
@@ -373,7 +371,7 @@ Privacy model: no IP, route, or referrer stored; only a random id and first-seen
 - `.github/workflows/fetch-prs.yml` — daily 06:00 UTC and manual: runs the fetcher, then
   auto-commits `public/pr-data.json` to `main` as `chore: update PR data`.
 - `tests/ui.spec.ts` covers: home renders + axe serious/critical, direct `/pull-requests`
-  refresh, 404 page, project page and blog direct routes, resume PDF link, mobile menu
+  refresh, 404 page, project page and blog direct routes, external resume link, mobile menu
   navigation, merged-only filter, favicon/OG availability, and PR/project/blog a11y.
   It asserts against content, not dataset size.
 - Playwright config runs against `npm run preview` on `127.0.0.1:4173`, chromium + Pixel 7.
@@ -400,9 +398,8 @@ Behavioural things that will bite if ignored:
    Never `bg-neutral-800` or hex literals in components.
 7. **No code comments** by repo convention (`.github/copilot-instructions.md`). Rationale goes
    in docs like this one.
-8. **Do not commit or add `resume.html`** (`Agents.md`). It is nonetheless tracked at the repo
-   root today. Work links directly to `/resume.pdf`, so copy the updated root PDF to
-   `public/resume.pdf` whenever the résumé changes.
+8. **Do not commit or add resume files** (`Agents.md`). Resume sources, PDFs, and `.pdfgen.mjs`
+   stay local and gitignored; the Work section links to an external Drive URL instead.
 9. **Mobile-first and responsive** is a stated requirement; the CSS enforces 44px targets under
    640px and hides horizontal overflow.
 10. **`console.*` is stripped from production** builds via terser; do not rely on it for
@@ -423,7 +420,6 @@ Behavioural things that will bite if ignored:
 | `PR_DATA_README.md` | "Adding new PRs" / "Configuration" describe a removed `prUrls`/`topRepos` flow |
 | PR descriptions | Fetcher stores raw PR body; UI strips only some markdown, so rows can show `[link](url)` and leftover `Summary` / `Description` headings |
 | Org grid | At `xl` the first card spans two columns, so 14 cards make 15 cells in a 4-column grid and the last row keeps one empty cell (no filler element) |
-| `resume.html` | Tracked at repo root despite the Agents.md rule; `public/resume.pdf` is a manual copy of the latest root PDF |
 | `AppErrorBoundary` | Uses raw Tailwind sizes/copy rather than design-system primitives |
 | `Blog` | Content is a typed `POSTS` array in `src/data/posts.ts`; there is no markdown/CMS pipeline yet |
 | Render headers | The live Render service has served `max-age=0, s-maxage=300` for assets; verify the dashboard or sync the Blueprint after cache rule changes |
@@ -461,6 +457,6 @@ Behavioural things that will bite if ignored:
 | `PR_DATA_README.md` | PR pipeline (see §6.5 for stale parts) |
 | `design/DESIGN_SYSTEM.md` | visual spec and design rationale |
 | `src/ds/README.md` | design-system component API and usage rules |
-| `Agents.md` | repo rules for agents (resume, mobile) |
+| `Agents.md` | repo rules for agents (local resume files, mobile) |
 | `.github/copilot-instructions.md` | broader agent conventions and gates |
 | `plans/README.md` | history of the redesign work and what was rejected |

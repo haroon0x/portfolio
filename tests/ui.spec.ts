@@ -77,13 +77,16 @@ test.describe('core routes', () => {
     await expect(page.getByRole('heading', { level: 1, name: /can an llm learn someone/i })).toBeVisible();
   });
 
-  test('resume link serves the self-hosted PDF', async ({ page, request }) => {
+  test('resume link opens the external Drive file', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    await expect(page.getByRole('link', { name: /résumé/i })).toHaveAttribute('href', '/resume.pdf');
-    const pdf = await request.get('/resume.pdf');
-    expect(pdf.ok()).toBeTruthy();
-    expect(pdf.headers()['content-type']).toContain('application/pdf');
+    const resumeLink = page.getByRole('link', { name: /résumé/i });
+    await expect(resumeLink).toHaveAttribute(
+      'href',
+      'https://drive.google.com/file/d/149ruPOd_Mi8v53TbwwFXum6EfYQrNk4h/view',
+    );
+    await expect(resumeLink).toHaveAttribute('target', '_blank');
+    await expect(resumeLink).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
   test('copy email button copies the address and confirms inline', async ({ page, context }) => {

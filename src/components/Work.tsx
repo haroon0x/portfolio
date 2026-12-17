@@ -180,7 +180,7 @@ export default function Work() {
             </dl>
 
             <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4">
-              <ActionLink href="/resume.pdf" hover="accent" aria-label="Open résumé as PDF">
+              <ActionLink href="https://drive.google.com/file/d/149ruPOd_Mi8v53TbwwFXum6EfYQrNk4h/view" hover="accent" aria-label="Open résumé as PDF">
                 Résumé / PDF
               </ActionLink>
             </div>

@@ -1,3 +1,3 @@
-- Do not commit or add the resume html file
+- Do not commit or add resume files (`resume.html`, `haroon-resume.html`, `Muhammed-Haroon-Resume.pdf`, `public/resume.pdf`, `.pdfgen.mjs`); they are local-only and gitignored. The site links to an external Drive URL.
 - the website should be highly mobile friendly and responsive.
 - Read systems.md for the codebase map (architecture, data flow, where things live, gotchas) before changing code.

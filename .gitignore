@@ -40,5 +40,9 @@ test-results/
 # Generated knowledge graph
 graphify-out/
 
-# Resume
+# Resume (local only)
 haroon-resume.html
+resume.html
+Muhammed-Haroon-Resume.pdf
+public/resume.pdf
+.pdfgen.mjs
