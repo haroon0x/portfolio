@@ -21,6 +21,9 @@ services:
         name: Cache-Control
         value: public, max-age=604800, stale-while-revalidate=86400
     routes:
+      - type: redirect
+        source: /resume.pdf
+        destination: https://drive.google.com/file/d/149ruPOd_Mi8v53TbwwFXum6EfYQrNk4h/view
       - type: rewrite
         source: /blog
         destination: /blog/index.html

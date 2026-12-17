@@ -93,7 +93,7 @@ There is no test runner besides Playwright, no formatter config, and no pre-comm
 │   ├── og-card.png, og-image.svg, favicon.svg
 │   ├── hands-960.webp          source bitmap that AsciiHands samples into glyphs at runtime
 │   ├── llms.txt, llms-full.txt, robots.txt, sitemap.xml
-│   ├── _redirects              host-level rewrite mirror for non-Render hosts
+│   ├── _redirects              host-level redirect/rewrite mirror for non-Render hosts
 │   └── _headers                host-level cache header mirror for Netlify-style hosts
 ├── scripts/
 │   ├── fetch-prs.cjs           GitHub author search → public/pr-data.json
