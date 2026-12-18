@@ -399,10 +399,10 @@ Behavioural things that will bite if ignored:
 7. **No code comments** by repo convention (`.github/copilot-instructions.md`). Rationale goes
    in docs like this one.
 8. **Do not commit or add resume files** (`Agents.md`). Resume sources, PDFs, and `.pdfgen.mjs`
-   stay local and gitignored; the Work section links to an external Drive URL instead. Render
-   never deletes files from older deploys, so `scripts/write-resume-tombstone.cjs` writes a small
-   "resume has moved" PDF to `dist/resume.pdf` on every build to overwrite the stale copy, and
-   `/resume.pdf` is redirected to the Drive URL for hosts that support the redirect rules.
+   stay local and gitignored; the Work section links to an external Drive URL instead.
+   `/resume.pdf` redirects to that Drive URL via route rules (dashboard on Render,
+   `render.yaml` and `_redirects` elsewhere). Keep that path absent from the build output,
+   because an existing file takes precedence over redirect rules.
 9. **Mobile-first and responsive** is a stated requirement; the CSS enforces 44px targets under
    640px and hides horizontal overflow.
 10. **`console.*` is stripped from production** builds via terser; do not rely on it for
