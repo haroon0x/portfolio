@@ -1,6 +1,36 @@
 {
   "prs": [
     {
+      "title": "Server browser: refuse non-admin people on site route changes (#4069)",
+      "repo": "taskdeskdev/taskdesk",
+      "url": "https://github.com/taskdeskdev/taskdesk/pull/4634",
+      "description": "Refs #4069. ## What changes for the person - `POST /api/browser/routes` now refuses a non-admin person with 403 before reading the body or changing the server-wide site-to-exit ...",
+      "status": "Open",
+      "date": "Dec 17, 2026",
+      "additions": 57,
+      "deletions": 0,
+      "languages": [
+        "TypeScript",
+        "JavaScript",
+        "Swift"
+      ]
+    },
+    {
+      "title": "Inbox search: match attachments from earlier messages (#4527)",
+      "repo": "taskdeskdev/taskdesk",
+      "url": "https://github.com/taskdeskdev/taskdesk/pull/4539",
+      "description": "Fixes #4527. ## What changes for the person - Inbox list rows now carry a boolean attachment-presence summary for the whole conversation. - `has:attachment` and `-has:attachment...",
+      "status": "Closed",
+      "date": "Dec 17, 2026",
+      "additions": 53,
+      "deletions": 9,
+      "languages": [
+        "TypeScript",
+        "JavaScript",
+        "Swift"
+      ]
+    },
+    {
       "title": "docs: consolidate environment variable reference (#56)",
       "repo": "AgentPhone-AI/agentphone-mcp",
       "url": "https://github.com/AgentPhone-AI/agentphone-mcp/pull/157",
@@ -496,8 +526,8 @@
       "description": "# fix(server): storage cleanup no longer keeps worktrees for clean ignored clones ## Problem Storage cleanup keeps a merged, settled worktree forever when it finds a nested Git ...",
       "status": "Open",
       "date": "Dec 5, 2026",
-      "additions": 782,
-      "deletions": 119,
+      "additions": 620,
+      "deletions": 17,
       "languages": [
         "TypeScript",
         "MDX",
@@ -1207,7 +1237,7 @@
       "description": "Fixes #19221 **Summary:** Fixes #19221 `changeAdapterStatus` in `adapter.go` had two bugs: 1. **Swallowed errors:** When `DeployAdapter`/`UndeployAdapter` failed, the error was ...",
       "status": "Closed",
       "date": "May 11, 2026",
-      "additions": 17950045,
+      "additions": 0,
       "deletions": 0,
       "languages": [
         "Go",
@@ -1859,8 +1889,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-17T12:40:30.009Z",
-  "total": 125,
-  "open": 25,
+  "lastUpdated": "2026-12-18T12:16:31.494Z",
+  "total": 127,
+  "open": 26,
   "merged": 38
 }
