@@ -1,9 +1,369 @@
 {
   "prs": [
     {
+      "title": "fix(kotlin): align host transport and serve loop with Rust/TS",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/273",
+      "description": "I fixed a set of Kotlin host transport and serve loop divergences from Rust and TypeScript, plus review follow-ups. - A set `TEAR_CHANNEL_ADDR` that is not a usable loopback TCP...",
+      "status": "Merged",
+      "date": "Dec 19, 2026",
+      "additions": 872,
+      "deletions": 74,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(det): virtualize Linux gettid and thread proc views",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/272",
+      "description": "I tightened the Linux thread id and `/proc` thread virtualization in commit `2dbeb5a` on top of `fa1759e`. The changes: - Replaced the vtid map spinlock with a lock-free per-slo...",
+      "status": "Open",
+      "date": "Dec 19, 2026",
+      "additions": 3494,
+      "deletions": 174,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(cloudflare): stream HTTP responses in both directions",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/271",
+      "description": "I fixed the Cloudflare host's streamed HTTP responses and hardened the turns around them. The original commit fixed both directions: streamed fake-service responses now become s...",
+      "status": "Merged",
+      "date": "Dec 19, 2026",
+      "additions": 1456,
+      "deletions": 106,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(kotlin): strict frame UTF-8, UTF-8 label order and Linux Android SDK path",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/270",
+      "description": "I fixed three Kotlin host parity bugs and added a regression test for a fourth that was already fixed on `dev`. `BoundedLineReader` decoded each line with replacement decoding, ...",
+      "status": "Merged",
+      "date": "Dec 19, 2026",
+      "additions": 91,
+      "deletions": 5,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(cloudflare): round-trip Error values and shared ArrayBuffer views",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/269",
+      "description": "I fixed two deferred structured-clone codec gaps in the Cloudflare host and aligned decoded Error properties with workerd. Errors round-trip with standard constructor kinds, cor...",
+      "status": "Open",
+      "date": "Dec 19, 2026",
+      "additions": 642,
+      "deletions": 39,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(det): return virtual PIDs from fork and posix_spawn and translate waits",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/268",
+      "description": "I fixed the fork/spawn virtual pid split and the follow-up review defects, and the branch now keeps process-group, session, pid-map, history, and SIGCHLD wrapper state consisten...",
+      "status": "Open",
+      "date": "Dec 19, 2026",
+      "additions": 5623,
+      "deletions": 135,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "perf(export): skip audio loading during size estimates",
+      "repo": "CapSoftware/Cap",
+      "url": "https://github.com/CapSoftware/Cap/pull/5998",
+      "description": "## Why Size estimates only sample video. They still decoded every referenced timeline music file and scheduled key and click input sounds before sampling, then discarded both be...",
+      "status": "Open",
+      "date": "Dec 19, 2026",
+      "additions": 94,
+      "deletions": 8,
+      "languages": [
+        "Rust",
+        "TypeScript",
+        "Python"
+      ]
+    },
+    {
+      "title": "fix(det): keep ambient TEAR_SEED and TEAR_TIMER_MODE from overriding existing SHM",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/267",
+      "description": "Ambient environment variables could overwrite an existing tear SHM page on direct preload usage, descendants could carry them, and `tear det exec --shm` ignored `--timer-mode` o...",
+      "status": "Merged",
+      "date": "Dec 19, 2026",
+      "additions": 739,
+      "deletions": 31,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(cli): validate --out before running commands and write reports atomically",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/266",
+      "description": "I added a read-only preflight for `--out` before report commands run, so an unusable destination exits 3 without changing files. It rejects empty paths, existing directories, tr...",
+      "status": "Merged",
+      "date": "Dec 19, 2026",
+      "additions": 1485,
+      "deletions": 38,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(mbt): attribute system test events to node test and type snapshots by node",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/265",
+      "description": "Two TypeScript system-test mismatches between what the docs/types promised and what the engine delivered. 1. Test-emitted events were attributed to the first host. `mbt/typescri...",
+      "status": "Merged",
+      "date": "Dec 19, 2026",
+      "additions": 169,
+      "deletions": 42,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "perf(export): reuse cursor timelines for size estimates",
+      "repo": "CapSoftware/Cap",
+      "url": "https://github.com/CapSoftware/Cap/pull/5996",
+      "description": "## Why The export dialog rebuilds the trailing cursor timeline for every size estimate. On a 60-minute recording with the default trailing cursor, that rebuild takes about 4 sec...",
+      "status": "Open",
+      "date": "Dec 19, 2026",
+      "additions": 274,
+      "deletions": 27,
+      "languages": [
+        "Rust",
+        "TypeScript",
+        "Python"
+      ]
+    },
+    {
+      "title": "perf(web): pass dashboard folders once instead of per Cap",
+      "repo": "CapSoftware/Cap",
+      "url": "https://github.com/CapSoftware/Cap/pull/5944",
+      "description": "## Why Removing a duplicated folder list from every video row cuts the dashboard props payload by 85% on a default page with 30 folders. | Videos × folders | Before | After | Re...",
+      "status": "Open",
+      "date": "Dec 18, 2026",
+      "additions": 134,
+      "deletions": 4,
+      "languages": [
+        "Rust",
+        "TypeScript",
+        "Python"
+      ]
+    },
+    {
+      "title": "fix(cli): let explicit property kind override pin --from verdict",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/258",
+      "description": "Follow-up to #257. I put the two post-merge review fixes onto current dev so this branch contains only them and not the already merged #257 changes. `tear pin --from <rec> --kin...",
+      "status": "Merged",
+      "date": "Dec 18, 2026",
+      "additions": 268,
+      "deletions": 9,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(cli): refuse export and pin outcomes that contradict bug intent or the recording",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/257",
+      "description": "Two replay-outcome validation gaps in `tear export` and `tear pin`: 1. Single-file export ignored bug intent. With a passing replay and `--plant-bug` or `--bug-name`, `tear expo...",
+      "status": "Merged",
+      "date": "Dec 18, 2026",
+      "additions": 686,
+      "deletions": 78,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(cli,book): repair checkout scaffolds and correct stale docs",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/256",
+      "description": "I fixed the review conditions on this PR and rebased the branch onto current dev. - Checkout scaffolds: `tear init` for `--kind test` and `--kind host` now overrides both `@tear...",
+      "status": "Merged",
+      "date": "Dec 18, 2026",
+      "additions": 136,
+      "deletions": 58,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(cli): bound doctor probes past grandchildren holding output",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/253",
+      "description": "`tear doctor` could hang past `TEAR_DOCTOR_TIMEOUT_MS` when a probe command started a background process that inherited its output pipes. The wait loop bounded the direct child,...",
+      "status": "Merged",
+      "date": "Dec 18, 2026",
+      "additions": 228,
+      "deletions": 51,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(schedule): bound PCT depth in the engine, wire and CLI",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/254",
+      "description": "`--schedule pct:N` accepted any 32-bit depth and the scheduler loops ran `N - 1` times per step even though only a few change points fit. A huge depth hung the run. Repro: `tear...",
+      "status": "Merged",
+      "date": "Dec 18, 2026",
+      "additions": 443,
+      "deletions": 44,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "Scheduled jobs: keep a routine about whole through the task API",
+      "repo": "dreamshiftdev/dreamshift",
+      "url": "https://github.com/dreamshiftdev/dreamshift/pull/5125",
+      "description": "## What changes The task API passes a routine's `about` through the 200-character limit in two places with a raw `slice(0, 200)`: `repeatOf` for a new task's Repeat, and the `na...",
+      "status": "Merged",
+      "date": "Dec 18, 2026",
+      "additions": 19,
+      "deletions": 2,
+      "languages": [
+        "TypeScript",
+        "JavaScript",
+        "Swift"
+      ]
+    },
+    {
+      "title": "Tests: keep local accounts tests off macOS security (#3466)",
+      "repo": "dreamshiftdev/dreamshift",
+      "url": "https://github.com/dreamshiftdev/dreamshift/pull/5079",
+      "description": "Fixes #3466. ## What changes for the person - Keeps `server/localaccounts.test.ts` off the real macOS Keychain: a fake `security` script is first on PATH and records calls, whil...",
+      "status": "Merged",
+      "date": "Dec 18, 2026",
+      "additions": 30,
+      "deletions": 4,
+      "languages": [
+        "TypeScript",
+        "JavaScript",
+        "Swift"
+      ]
+    },
+    {
+      "title": "fix(det): lock --shm during det exec and validate the program before touching SHM",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/251",
+      "description": "Two `tear det exec` problems with `--shm` files: 1. Two concurrent launches on one `--shm` path could interleave and corrupt each other's run. `tear det exec` now takes an exclu...",
+      "status": "Merged",
+      "date": "Dec 18, 2026",
+      "additions": 1484,
+      "deletions": 23,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(tear-run): make stderr echo and tail linear",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/249",
+      "description": "`tear test --host-stderr` got quadratic on long host output lines. The stderr echo reader in `crates/tear-run/src/host_link/process.rs` appended 4 KiB chunks to a line buffer an...",
+      "status": "Merged",
+      "date": "Dec 18, 2026",
+      "additions": 280,
+      "deletions": 25,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(cli): serialize pin updates and write exports atomically",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/250",
+      "description": "Three concurrent CLI file problems: 1. Two `tear pin` processes on one pins file silently lost an update. Pin add, update, and remove now hold an exclusive lock on a persistent ...",
+      "status": "Merged",
+      "date": "Dec 18, 2026",
+      "additions": 1442,
+      "deletions": 104,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(protocol): reject lone surrogates and bound frame depth and stream ids in TS frames",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/248",
+      "description": "I narrowed this PR to the parts that already match Rust, with `pushLine` back to plain pass-through: - Lone surrogate escapes and raw lone surrogates are rejected in decoded fra...",
+      "status": "Merged",
+      "date": "Dec 18, 2026",
+      "additions": 670,
+      "deletions": 152,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(cli): validate recording manifests and separate view info verdict",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/247",
+      "description": "`tear view --info` accepted garbage manifests and reported its own copied trial verdict where the command verdict belongs. `read_manifest` in `crates/tear-cli/src/recording.rs` ...",
+      "status": "Open",
+      "date": "Dec 18, 2026",
+      "additions": 380,
+      "deletions": 57,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
       "title": "Server browser: refuse non-admin people on site route changes (#4069)",
-      "repo": "taskdeskdev/taskdesk",
-      "url": "https://github.com/taskdeskdev/taskdesk/pull/4634",
+      "repo": "dreamshiftdev/dreamshift",
+      "url": "https://github.com/dreamshiftdev/dreamshift/pull/4634",
       "description": "Refs #4069. ## What changes for the person - `POST /api/browser/routes` now refuses a non-admin person with 403 before reading the body or changing the server-wide site-to-exit ...",
       "status": "Open",
       "date": "Dec 17, 2026",
@@ -17,8 +377,8 @@
     },
     {
       "title": "Inbox search: match attachments from earlier messages (#4527)",
-      "repo": "taskdeskdev/taskdesk",
-      "url": "https://github.com/taskdeskdev/taskdesk/pull/4539",
+      "repo": "dreamshiftdev/dreamshift",
+      "url": "https://github.com/dreamshiftdev/dreamshift/pull/4539",
       "description": "Fixes #4527. ## What changes for the person - Inbox list rows now carry a boolean attachment-presence summary for the whole conversation. - `has:attachment` and `-has:attachment...",
       "status": "Closed",
       "date": "Dec 17, 2026",
@@ -77,8 +437,8 @@
     },
     {
       "title": "Providers: never reuse a removed account id (#3886)",
-      "repo": "taskdeskdev/taskdesk",
-      "url": "https://github.com/taskdeskdev/taskdesk/pull/4192",
+      "repo": "dreamshiftdev/dreamshift",
+      "url": "https://github.com/dreamshiftdev/dreamshift/pull/4192",
       "description": "Fixes #3886. ## What changes for the person - Removing a numbered Codex or Antigravity account now leaves its id permanently retired, so adding another account never inherits th...",
       "status": "Closed",
       "date": "Dec 16, 2026",
@@ -92,8 +452,8 @@
     },
     {
       "title": "Telegram: drop open link codes on Disconnect",
-      "repo": "taskdeskdev/taskdesk",
-      "url": "https://github.com/taskdeskdev/taskdesk/pull/4116",
+      "repo": "dreamshiftdev/dreamshift",
+      "url": "https://github.com/dreamshiftdev/dreamshift/pull/4116",
       "description": "Disconnecting Telegram now forgets any open link codes, so a code created before Disconnect can no longer link a sender to a bot connected later. This matches Disconnect on the ...",
       "status": "Closed",
       "date": "Dec 16, 2026",
@@ -106,29 +466,14 @@
       ]
     },
     {
-      "title": "fix(cloudflare): clean 500 for non-Response returns, local data/blob fetch, cf on objects, empty bodies, Float16Array codec",
-      "repo": "anomalyco/tear",
-      "url": "https://github.com/anomalyco/tear/pull/119",
-      "description": "I compared the Cloudflare host with the `js()` host on the in-process rig and found gaps in replies, local fetches, request shape, and codec decoding. A handler returning a stri...",
-      "status": "Open",
-      "date": "Dec 14, 2026",
-      "additions": 341,
-      "deletions": 25,
-      "languages": [
-        "TypeScript",
-        "Rust",
-        "C"
-      ]
-    },
-    {
       "title": "fix(pbt): bound shrink work spent on duplicate candidates",
       "repo": "anomalyco/tear",
       "url": "https://github.com/anomalyco/tear/pull/120",
       "description": "I found this shrinking inputs of identical elements. Plain shrink built and hashed a candidate per delete position, before counting trials or stalls. Identical elements repeat t...",
-      "status": "Open",
+      "status": "Merged",
       "date": "Dec 14, 2026",
-      "additions": 507,
-      "deletions": 47,
+      "additions": 623,
+      "deletions": 49,
       "languages": [
         "TypeScript",
         "Rust",
@@ -136,14 +481,14 @@
       ]
     },
     {
-      "title": "fix(det): virtualize getsid, getpgid, sched_getattr and pidfd_open on Linux",
+      "title": "fix(cloudflare): clean 500 for non-Response returns, local data/blob fetch, cf on objects, empty bodies, Float16Array codec",
       "repo": "anomalyco/tear",
-      "url": "https://github.com/anomalyco/tear/pull/113",
-      "description": "I found four syscalls leaking host ids under tear det: `getsid(0)` returned the host session id, `getpgid(0)` the host group, and both gave `ESRCH` on the virtual pid. `sched_ge...",
-      "status": "Open",
-      "date": "Dec 13, 2026",
-      "additions": 1485,
-      "deletions": 56,
+      "url": "https://github.com/anomalyco/tear/pull/119",
+      "description": "I compared the Cloudflare host with workerd around replies, local fetches, request shape, and codec decoding. A handler returning a string or `undefined` crashed on `res.status`...",
+      "status": "Merged",
+      "date": "Dec 14, 2026",
+      "additions": 491,
+      "deletions": 30,
       "languages": [
         "TypeScript",
         "Rust",
@@ -159,6 +504,21 @@
       "date": "Dec 13, 2026",
       "additions": 410,
       "deletions": 19,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(det): virtualize getsid, getpgid, sched_getattr and pidfd_open on Linux",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/113",
+      "description": "I found four syscalls leaking host ids under tear det: `getsid(0)` returned the host session id, `getpgid(0)` the host group, and both gave `ESRCH` on the virtual pid. `sched_ge...",
+      "status": "Merged",
+      "date": "Dec 13, 2026",
+      "additions": 1579,
+      "deletions": 56,
       "languages": [
         "TypeScript",
         "Rust",
@@ -524,7 +884,7 @@
       "repo": "pingdotgg/t3code",
       "url": "https://github.com/pingdotgg/t3code/pull/49495",
       "description": "# fix(server): storage cleanup no longer keeps worktrees for clean ignored clones ## Problem Storage cleanup keeps a merged, settled worktree forever when it finds a nested Git ...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Dec 5, 2026",
       "additions": 620,
       "deletions": 17,
@@ -1237,7 +1597,7 @@
       "description": "Fixes #19221 **Summary:** Fixes #19221 `changeAdapterStatus` in `adapter.go` had two bugs: 1. **Swallowed errors:** When `DeployAdapter`/`UndeployAdapter` failed, the error was ...",
       "status": "Closed",
       "date": "May 11, 2026",
-      "additions": 0,
+      "additions": 17950045,
       "deletions": 0,
       "languages": [
         "Go",
@@ -1889,8 +2249,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-18T12:16:31.494Z",
-  "total": 127,
-  "open": 26,
-  "merged": 38
+  "lastUpdated": "2026-12-19T11:42:06.250Z",
+  "total": 151,
+  "open": 29,
+  "merged": 58
 }
