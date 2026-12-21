@@ -854,7 +854,7 @@
       "repo": "pingdotgg/t3code",
       "url": "https://github.com/pingdotgg/t3code/pull/49985",
       "description": "## Why Fixes #49896. `t3 service install` and `t3 up` fetch the pinned runtime from public GitHub even when a managed policy sets an update mirror or turns updates off. `t3 upda...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Dec 6, 2026",
       "additions": 258,
       "deletions": 14,
@@ -2249,8 +2249,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-20T11:50:26.631Z",
+  "lastUpdated": "2026-12-21T14:38:59.694Z",
   "total": 151,
-  "open": 29,
+  "open": 28,
   "merged": 58
 }
