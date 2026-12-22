@@ -1,6 +1,36 @@
 {
   "prs": [
     {
+      "title": "fix(cloudflare): report unanswered requests at quiet",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/331",
+      "description": "I fixed the Cloudflare host silently treating a hung Worker or Durable Object handler as quiet. Before, a handler waiting on `await new Promise(() => {})` left the inbound reque...",
+      "status": "Open",
+      "date": "Dec 22, 2026",
+      "additions": 658,
+      "deletions": 9,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(cloudflare): honor wrangler main and binding overrides",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/330",
+      "description": "I fixed the Cloudflare host's `wrangler.toml` option handling, duplicate binding checks, and main path validation. - A `main` option supplies a missing `main` in a `wrangler.tom...",
+      "status": "Merged",
+      "date": "Dec 22, 2026",
+      "additions": 436,
+      "deletions": 55,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
       "title": "fix(kotlin): align host transport and serve loop with Rust/TS",
       "repo": "anomalyco/tear",
       "url": "https://github.com/anomalyco/tear/pull/273",
@@ -19,11 +49,11 @@
       "title": "fix(det): virtualize Linux gettid and thread proc views",
       "repo": "anomalyco/tear",
       "url": "https://github.com/anomalyco/tear/pull/272",
-      "description": "I tightened the Linux thread id and `/proc` thread virtualization in commit `2dbeb5a` on top of `fa1759e`. The changes: - Replaced the vtid map spinlock with a lock-free per-slo...",
+      "description": "I addressed the seven remaining maintainer findings on `db78776` in commit `67c0452`. **Changes** - **High-fd test portability:** `mode_fd_ops` raises `RLIMIT_NOFILE` soft to ha...",
       "status": "Open",
       "date": "Dec 19, 2026",
-      "additions": 3494,
-      "deletions": 174,
+      "additions": 5686,
+      "deletions": 243,
       "languages": [
         "TypeScript",
         "Rust",
@@ -82,8 +112,8 @@
       "description": "I fixed the fork/spawn virtual pid split and the follow-up review defects, and the branch now keeps process-group, session, pid-map, history, and SIGCHLD wrapper state consisten...",
       "status": "Open",
       "date": "Dec 19, 2026",
-      "additions": 5623,
-      "deletions": 135,
+      "additions": 6627,
+      "deletions": 150,
       "languages": [
         "TypeScript",
         "Rust",
@@ -1597,7 +1627,7 @@
       "description": "Fixes #19221 **Summary:** Fixes #19221 `changeAdapterStatus` in `adapter.go` had two bugs: 1. **Swallowed errors:** When `DeployAdapter`/`UndeployAdapter` failed, the error was ...",
       "status": "Closed",
       "date": "May 11, 2026",
-      "additions": 0,
+      "additions": 17950045,
       "deletions": 0,
       "languages": [
         "Go",
@@ -2249,8 +2279,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-21T14:38:59.694Z",
-  "total": 151,
-  "open": 28,
-  "merged": 58
+  "lastUpdated": "2026-12-22T13:43:33.894Z",
+  "total": 153,
+  "open": 29,
+  "merged": 59
 }
