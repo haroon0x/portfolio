@@ -200,7 +200,7 @@
       "repo": "CapSoftware/Cap",
       "url": "https://github.com/CapSoftware/Cap/pull/5944",
       "description": "## Why Removing a duplicated folder list from every video row cuts the dashboard props payload by 85% on a default page with 30 folders. | Videos × folders | Before | After | Re...",
-      "status": "Open",
+      "status": "Merged",
       "date": "Dec 18, 2026",
       "additions": 134,
       "deletions": 4,
@@ -1627,7 +1627,7 @@
       "description": "Fixes #19221 **Summary:** Fixes #19221 `changeAdapterStatus` in `adapter.go` had two bugs: 1. **Swallowed errors:** When `DeployAdapter`/`UndeployAdapter` failed, the error was ...",
       "status": "Closed",
       "date": "May 11, 2026",
-      "additions": 0,
+      "additions": 17950045,
       "deletions": 0,
       "languages": [
         "Go",
@@ -2279,8 +2279,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-24T13:31:18.614Z",
+  "lastUpdated": "2026-12-25T13:21:05.108Z",
   "total": 153,
-  "open": 27,
-  "merged": 60
+  "open": 26,
+  "merged": 61
 }
