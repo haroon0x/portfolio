@@ -395,7 +395,7 @@
       "repo": "dreamshiftdev/dreamshift",
       "url": "https://github.com/dreamshiftdev/dreamshift/pull/4634",
       "description": "Refs #4069. ## What changes for the person - `POST /api/browser/routes` now refuses a non-admin person with 403 before reading the body or changing the server-wide site-to-exit ...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Dec 17, 2026",
       "additions": 57,
       "deletions": 0,
@@ -2279,8 +2279,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-26T12:41:04.201Z",
+  "lastUpdated": "2026-12-28T15:56:12.569Z",
   "total": 153,
-  "open": 26,
+  "open": 25,
   "merged": 61
 }
