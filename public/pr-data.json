@@ -331,21 +331,6 @@
       ]
     },
     {
-      "title": "fix(cli): validate recording manifests and separate view info verdict",
-      "repo": "anomalyco/tear",
-      "url": "https://github.com/anomalyco/tear/pull/247",
-      "description": "`tear view --info` accepted garbage manifests and reported its own copied trial verdict where the command verdict belongs. `read_manifest` in `crates/tear-cli/src/recording.rs` ...",
-      "status": "Open",
-      "date": "Dec 18, 2026",
-      "additions": 380,
-      "deletions": 57,
-      "languages": [
-        "TypeScript",
-        "Rust",
-        "C"
-      ]
-    },
-    {
       "title": "fix(protocol): reject lone surrogates and bound frame depth and stream ids in TS frames",
       "repo": "anomalyco/tear",
       "url": "https://github.com/anomalyco/tear/pull/248",
@@ -361,14 +346,14 @@
       ]
     },
     {
-      "title": "fix(tear-run): make stderr echo and tail linear",
+      "title": "fix(cli): validate recording manifests and separate view info verdict",
       "repo": "anomalyco/tear",
-      "url": "https://github.com/anomalyco/tear/pull/249",
-      "description": "`tear test --host-stderr` got quadratic on long host output lines. The stderr echo reader in `crates/tear-run/src/host_link/process.rs` appended 4 KiB chunks to a line buffer an...",
-      "status": "Merged",
+      "url": "https://github.com/anomalyco/tear/pull/247",
+      "description": "`tear view --info` accepted garbage manifests and reported its own copied trial verdict where the command verdict belongs. `read_manifest` in `crates/tear-cli/src/recording.rs` ...",
+      "status": "Open",
       "date": "Dec 18, 2026",
-      "additions": 280,
-      "deletions": 25,
+      "additions": 380,
+      "deletions": 57,
       "languages": [
         "TypeScript",
         "Rust",
@@ -384,6 +369,21 @@
       "date": "Dec 18, 2026",
       "additions": 1442,
       "deletions": 104,
+      "languages": [
+        "TypeScript",
+        "Rust",
+        "C"
+      ]
+    },
+    {
+      "title": "fix(tear-run): make stderr echo and tail linear",
+      "repo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear/pull/249",
+      "description": "`tear test --host-stderr` got quadratic on long host output lines. The stderr echo reader in `crates/tear-run/src/host_link/process.rs` appended 4 KiB chunks to a line buffer an...",
+      "status": "Merged",
+      "date": "Dec 18, 2026",
+      "additions": 280,
+      "deletions": 25,
       "languages": [
         "TypeScript",
         "Rust",
@@ -1627,7 +1627,7 @@
       "description": "Fixes #19221 **Summary:** Fixes #19221 `changeAdapterStatus` in `adapter.go` had two bugs: 1. **Swallowed errors:** When `DeployAdapter`/`UndeployAdapter` failed, the error was ...",
       "status": "Closed",
       "date": "May 11, 2026",
-      "additions": 0,
+      "additions": 17950045,
       "deletions": 0,
       "languages": [
         "Go",
@@ -2279,7 +2279,7 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-28T15:56:12.569Z",
+  "lastUpdated": "2026-12-29T14:45:44.675Z",
   "total": 153,
   "open": 25,
   "merged": 61
