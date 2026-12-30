@@ -1,6 +1,21 @@
 {
   "prs": [
     {
+      "title": "feat(core): add stateless HTTP mode as the default",
+      "repo": "kubeflow/mcp-server",
+      "url": "https://github.com/kubeflow/mcp-server/pull/907",
+      "description": "Streamable HTTP now defaults to stateless mode, so multiple replicas can serve MCP requests without sticky sessions. This implements the ROADMAP Phase 4 item: \"stateless HTTP mo...",
+      "status": "Open",
+      "date": "Dec 30, 2026",
+      "additions": 223,
+      "deletions": 0,
+      "languages": [
+        "Python",
+        "Makefile",
+        "Dockerfile"
+      ]
+    },
+    {
       "title": "fix(cloudflare): report unanswered requests at quiet",
       "repo": "anomalyco/tear",
       "url": "https://github.com/anomalyco/tear/pull/331",
@@ -455,7 +470,7 @@
       "repo": "AgentPhone-AI/agentphone-mcp",
       "url": "https://github.com/AgentPhone-AI/agentphone-mcp/pull/155",
       "description": "Closes #58. `manage_contact` keeps create, update, and delete in one tool per the earlier product decision to avoid adding tools. Because `action=delete` is irreversible, the to...",
-      "status": "Open",
+      "status": "Closed",
       "date": "Dec 17, 2026",
       "additions": 26,
       "deletions": 3,
@@ -1627,7 +1642,7 @@
       "description": "Fixes #19221 **Summary:** Fixes #19221 `changeAdapterStatus` in `adapter.go` had two bugs: 1. **Swallowed errors:** When `DeployAdapter`/`UndeployAdapter` failed, the error was ...",
       "status": "Closed",
       "date": "May 11, 2026",
-      "additions": 17950045,
+      "additions": 0,
       "deletions": 0,
       "languages": [
         "Go",
@@ -2279,8 +2294,8 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-29T14:45:44.675Z",
-  "total": 153,
+  "lastUpdated": "2026-12-30T13:53:42.305Z",
+  "total": 154,
   "open": 25,
   "merged": 61
 }
