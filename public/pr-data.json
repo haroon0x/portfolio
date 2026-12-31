@@ -7,8 +7,8 @@
       "description": "Streamable HTTP now defaults to stateless mode, so multiple replicas can serve MCP requests without sticky sessions. This implements the ROADMAP Phase 4 item: \"stateless HTTP mo...",
       "status": "Open",
       "date": "Dec 30, 2026",
-      "additions": 223,
-      "deletions": 0,
+      "additions": 236,
+      "deletions": 4,
       "languages": [
         "Python",
         "Makefile",
@@ -2294,7 +2294,7 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-30T13:53:42.305Z",
+  "lastUpdated": "2026-12-31T14:05:41.063Z",
   "total": 154,
   "open": 25,
   "merged": 61
